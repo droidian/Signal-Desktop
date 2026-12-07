@@ -1,28 +1,33 @@
 // Copyright 2023 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useCallback, useState, useEffect, useRef } from 'react';
+import {
+  useCallback,
+  useState,
+  useEffect,
+  useRef,
+  type JSX,
+  type MouseEvent,
+} from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import classnames from 'classnames';
+import classNames from 'classnames';
 import { changeDpiBlob } from 'changedpi';
 import lodash from 'lodash';
 
-import { SignalService as Proto } from '../protobuf/index.std.js';
-import type { SaveAttachmentActionCreatorType } from '../state/ducks/conversations.preload.js';
-import { UsernameLinkState } from '../state/ducks/usernameEnums.std.js';
-import { ToastType } from '../types/Toast.dom.js';
-import type { ShowToastAction } from '../state/ducks/toast.preload.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { IMAGE_PNG } from '../types/MIME.std.js';
-import { strictAssert } from '../util/assert.std.js';
-import { drop } from '../util/drop.std.js';
-import { splitText } from '../util/splitText.std.js';
-import { loadImage } from '../util/loadImage.std.js';
-import { Button, ButtonVariant } from './Button.dom.js';
-import { ConfirmationDialog } from './ConfirmationDialog.dom.js';
-import { Spinner } from './Spinner.dom.js';
-import { BrandedQRCode } from './BrandedQRCode.dom.js';
-import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.js';
+import { SignalService as Proto } from '../protobuf/index.std.ts';
+import { UsernameLinkState } from '../state/ducks/usernameEnums.std.ts';
+import { ToastType } from '../types/Toast.dom.tsx';
+import type { ShowToastAction } from '../state/ducks/toast.preload.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { strictAssert } from '../util/assert.std.ts';
+import { drop } from '../util/drop.std.ts';
+import { splitText } from '../util/splitText.std.ts';
+import { loadImage } from '../util/loadImage.std.ts';
+import { Button, ButtonVariant } from './Button.dom.tsx';
+import { Spinner } from './Spinner.dom.tsx';
+import { BrandedQRCode } from './BrandedQRCode.dom.tsx';
+import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
+import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
 
 const { noop } = lodash;
 
@@ -36,7 +41,10 @@ export type PropsType = Readonly<{
 
   setUsernameLinkColor: (colorId: number) => void;
   resetUsernameLink: () => void;
-  saveAttachment: SaveAttachmentActionCreatorType;
+  saveAttachmentToDisk: (options: {
+    data: { type: 'bytes'; bytes: Iterable<Uint8Array<ArrayBuffer>> };
+    name: string;
+  }) => void;
   showToast: ShowToastAction;
   onBack: () => void;
 }>;
@@ -55,7 +63,7 @@ const DEFAULT_PRESET: ColorMapEntryType = {
   tint: '#ecf0fb',
 };
 
-export const COLOR_MAP: ReadonlyMap<number, ColorMapEntryType> = new Map([
+const COLOR_MAP: ReadonlyMap<number, ColorMapEntryType> = new Map([
   [ColorEnum.BLUE, DEFAULT_PRESET],
   [ColorEnum.WHITE, { fg: '#000000', bg: '#ffffff', tint: '#f5f5f5' }],
   [ColorEnum.GREY, { fg: '#464852', bg: '#6a6c75', tint: '#f0f0f1' }],
@@ -65,8 +73,6 @@ export const COLOR_MAP: ReadonlyMap<number, ColorMapEntryType> = new Map([
   [ColorEnum.PINK, { fg: '#bb617b', bg: '#f77099', tint: '#fef1f5' }],
   [ColorEnum.PURPLE, { fg: '#7651c5', bg: '#a183d4', tint: '#f5f3fb' }],
 ]);
-
-const CLASS = 'UsernameLinkEditor';
 
 export const PRINT_WIDTH = 424;
 export const PRINT_HEIGHT = 576;
@@ -214,8 +220,7 @@ type GenerateImageURLOptionsType = Readonly<{
   colorId: number;
 }>;
 
-// Exported for testing
-export async function _generateImageBlob({
+async function _generateImageBlob({
   link,
   username,
   hint,
@@ -320,10 +325,8 @@ function UsernameLinkColorRadio({
   isSelected,
   onSelect,
 }: UsernameLinkColorRadioPropsType): JSX.Element {
-  const className = `${CLASS}__colors__radio`;
-
   const onClick = useCallback(
-    (e: React.MouseEvent) => {
+    (e: MouseEvent) => {
       e.preventDefault();
       onSelect(colorId);
     },
@@ -346,8 +349,8 @@ function UsernameLinkColorRadio({
   return (
     <button
       ref={onRef}
-      className={classnames(className, {
-        [`${className}--white-bg`]: isWhiteBackground,
+      className={classNames('UsernameLinkEditor__colors__radio', {
+        'UsernameLinkEditor__colors__radio--white-bg': isWhiteBackground,
       })}
       type="button"
       aria-label={i18n('icu:UsernameLinkModalBody__color__radio', {
@@ -377,13 +380,11 @@ function UsernameLinkColors({
   onSave,
   onCancel,
 }: UsernameLinkColorsPropsType): JSX.Element {
-  const className = `${CLASS}__colors`;
-
   const normalizedValue = value === ColorEnum.UNKNOWN ? ColorEnum.BLUE : value;
 
   return (
-    <div className={className}>
-      <div className={`${className}__grid`}>
+    <div>
+      <div className="UsernameLinkEditor__colors__grid">
         {[...COLOR_MAP.entries()].map(([colorId, { fg, bg }], index) => {
           return (
             <UsernameLinkColorRadio
@@ -427,12 +428,12 @@ export function UsernameLinkEditor({
 
   setUsernameLinkColor,
   resetUsernameLink,
-  saveAttachment,
+  saveAttachmentToDisk,
   showToast,
 
   onBack,
 }: PropsType): JSX.Element {
-  const [pngData, setPngData] = useState<Uint8Array | undefined>();
+  const [pngData, setPngData] = useState<Uint8Array<ArrayBuffer> | undefined>();
   const [showColors, setShowColors] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [recoveryModalVisibility, setRecoveryModalVisibility] = useState(
@@ -485,33 +486,39 @@ export function UsernameLinkEditor({
     return () => {
       isAborted = true;
     };
-  }, [i18n, link, username, colorId, bgColor, fgColor]);
+  }, [
+    i18n,
+    link,
+    username,
+    colorId,
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+    bgColor,
+    fgColor,
+  ]);
 
   const onSave = useCallback(
-    (e: React.MouseEvent) => {
+    (e: MouseEvent) => {
       e.preventDefault();
       if (!pngData) {
         return;
       }
 
-      saveAttachment({
-        data: pngData,
-        fileName: 'signal-username-qr-code.png',
-        contentType: IMAGE_PNG,
-        size: pngData.length,
+      saveAttachmentToDisk({
+        data: { type: 'bytes', bytes: [pngData] },
+        name: 'signal-username-qr-code.png',
       });
     },
-    [saveAttachment, pngData]
+    [saveAttachmentToDisk, pngData]
   );
 
-  const onStartColorChange = useCallback((e: React.MouseEvent) => {
+  const onStartColorChange = useCallback((e: MouseEvent) => {
     e.preventDefault();
 
     setShowColors(true);
   }, []);
 
   const onCopyLink = useCallback(
-    (e: React.MouseEvent) => {
+    (e: MouseEvent) => {
       e.preventDefault();
       if (link) {
         drop(window.navigator.clipboard.writeText(link));
@@ -522,7 +529,7 @@ export function UsernameLinkEditor({
   );
 
   const onCopyUsername = useCallback(
-    (e: React.MouseEvent) => {
+    (e: MouseEvent) => {
       e.preventDefault();
       drop(window.navigator.clipboard.writeText(username));
       showToast({ toastType: ToastType.CopiedUsername });
@@ -545,10 +552,6 @@ export function UsernameLinkEditor({
 
   const onClickReset = useCallback(() => {
     setConfirmReset(true);
-  }, []);
-
-  const onCancelReset = useCallback(() => {
-    setConfirmReset(false);
   }, []);
 
   const onConfirmReset = useCallback(() => {
@@ -576,6 +579,7 @@ export function UsernameLinkEditor({
       return;
     }
 
+    // oxlint-disable-next-line react/set-state-in-effect
     setShowError(true);
   }, [usernameLinkState]);
 
@@ -587,6 +591,7 @@ export function UsernameLinkEditor({
   const isResettingLink = usernameLinkCorrupted || !isReady;
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     setRecoveryModalVisibility(x => {
       // Initial mount shouldn't show the modal
       if (x === RecoveryModalVisibility.NotMounted || isResettingLink) {
@@ -597,17 +602,22 @@ export function UsernameLinkEditor({
     });
   }, [isResettingLink]);
 
-  const tryClose = useRef<() => void | undefined>();
+  const tryClose = useRef<(() => void) | null>(null);
   const [confirmDiscardModal, confirmDiscardIf] = useConfirmDiscard({
     i18n,
     name: 'UsernameLinkEditor',
     tryClose,
+    // @ts-expect-error ConfirmationDialog migration: Needs title
+    title: null,
+    // @ts-expect-error ConfirmationDialog migration: Needs description
+    description: null,
   });
 
   const onTryClose = useCallback(() => {
     const onDiscard = noop;
     confirmDiscardIf(showColors && colorId !== initialColorId, onDiscard);
   }, [colorId, confirmDiscardIf, initialColorId, showColors]);
+  // oxlint-disable-next-line react/refs
   tryClose.current = onTryClose;
   const onUsernameLinkColorCancel = useCallback(() => {
     const onDiscard = () => {
@@ -626,9 +636,9 @@ export function UsernameLinkEditor({
 
   const info = (
     <>
-      <div className={classnames(`${CLASS}__actions`)}>
+      <div className="UsernameLinkEditor__actions">
         <button
-          className={`${CLASS}__actions__save`}
+          className="UsernameLinkEditor__actions__save"
           type="button"
           disabled={!link || isResettingLink}
           onClick={onSave}
@@ -638,7 +648,7 @@ export function UsernameLinkEditor({
         </button>
 
         <button
-          className={`${CLASS}__actions__color`}
+          className="UsernameLinkEditor__actions__color"
           type="button"
           onClick={onStartColorChange}
         >
@@ -647,17 +657,17 @@ export function UsernameLinkEditor({
         </button>
       </div>
 
-      <div className={classnames(`${CLASS}__link`)}>
+      <div className="UsernameLinkEditor__link">
         <button
-          className={classnames(`${CLASS}__link__icon`)}
+          className="UsernameLinkEditor__link__icon"
           type="button"
           disabled={!link || isResettingLink}
           onClick={onCopyLink}
           aria-label={i18n('icu:UsernameLinkModalBody__copy')}
         />
         <div
-          className={classnames(`${CLASS}__link__text`, {
-            [`${CLASS}__link__text--resetting`]: isResettingLink,
+          className={classNames('UsernameLinkEditor__link__text', {
+            'UsernameLinkEditor__link__text--resetting': isResettingLink,
           })}
         >
           {isResettingLink
@@ -666,12 +676,12 @@ export function UsernameLinkEditor({
         </div>
       </div>
 
-      <div className={classnames(`${CLASS}__help`)}>
+      <div className="UsernameLinkEditor__help">
         {i18n('icu:UsernameLinkModalBody__help')}
       </div>
 
       <button
-        className={classnames(`${CLASS}__reset`)}
+        className="UsernameLinkEditor__reset"
         type="button"
         onClick={onClickReset}
       >
@@ -684,7 +694,7 @@ export function UsernameLinkEditor({
   if (isReady && link) {
     linkImage = (
       <svg
-        className={`${CLASS}__card__qr__blotches`}
+        className="UsernameLinkEditor__card__qr__blotches"
         viewBox="0 0 16 16"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -693,38 +703,40 @@ export function UsernameLinkEditor({
       </svg>
     );
   } else if (usernameLinkState === UsernameLinkState.Error) {
-    linkImage = <i className={`${CLASS}__card__qr__error-icon`} />;
+    linkImage = <i className="UsernameLinkEditor__card__qr__error-icon" />;
   } else {
     linkImage = (
       <Spinner
-        moduleClassName={`${CLASS}__card__qr__spinner`}
+        className="UsernameLinkEditor__card__qr__spinner"
         svgSize="small"
       />
     );
   }
 
   return (
-    <div className={`${CLASS}__container`}>
-      <div className={CLASS}>
+    <div className="UsernameLinkEditor__container">
+      <div className="UsernameLinkEditor">
         <div
-          className={classnames(`${CLASS}__card`, {
-            [`${CLASS}__card--shadow`]: isWhiteBackground,
+          className={classNames('UsernameLinkEditor__card', {
+            'UsernameLinkEditor__card--shadow': isWhiteBackground,
           })}
           ref={onCardRef}
         >
-          <div className={`${CLASS}__card__qr`}>{linkImage}</div>
-          <div className={`${CLASS}__card__username`}>
+          <div className="UsernameLinkEditor__card__qr">{linkImage}</div>
+          <div className="UsernameLinkEditor__card__username">
             {showColors ? (
-              <div className={`${CLASS}__card__username__text`}>{username}</div>
+              <div className="UsernameLinkEditor__card__username__text">
+                {username}
+              </div>
             ) : (
               <button
-                className={`${CLASS}__card__username__copy__button`}
+                className="UsernameLinkEditor__card__username__copy__button"
                 type="button"
                 onClick={onCopyUsername}
                 aria-label={i18n('icu:UsernameLinkModalBody__copy')}
               >
                 <i />
-                <div className={`${CLASS}__card__username__text`}>
+                <div className="UsernameLinkEditor__card__username__text">
                   {username}
                 </div>
               </button>
@@ -732,53 +744,47 @@ export function UsernameLinkEditor({
           </div>
         </div>
 
-        {confirmReset && (
-          <ConfirmationDialog
-            i18n={i18n}
-            dialogName="UsernameLinkModal__confirm-reset"
-            onClose={onCancelReset}
-            actions={[
-              {
-                action: onConfirmReset,
-                style: 'negative',
-                text: i18n('icu:UsernameLinkModalBody__reset'),
-              },
-            ]}
+        <AxoConfirmDialog.Root
+          open={confirmReset}
+          onOpenChange={setConfirmReset}
+          // @ts-expect-error ConfirmationDialog migration: Needs title
+          title={null}
+          description={i18n('icu:UsernameLinkModalBody__reset__confirm')}
+        >
+          <AxoConfirmDialog.Cancel />
+          <AxoConfirmDialog.Action
+            variant="strong-destructive"
+            onClick={onConfirmReset}
           >
-            {i18n('icu:UsernameLinkModalBody__reset__confirm')}
-          </ConfirmationDialog>
-        )}
+            {i18n('icu:UsernameLinkModalBody__reset')}
+          </AxoConfirmDialog.Action>
+        </AxoConfirmDialog.Root>
 
-        {showError && (
-          <ConfirmationDialog
-            i18n={i18n}
-            dialogName="UsernameLinkModal__error"
-            onClose={onCloseError}
-            cancelButtonVariant={ButtonVariant.Secondary}
-            cancelText={i18n('icu:cancel')}
-            actions={[
-              {
-                action: onConfirmReset,
-                style: 'affirmative',
-                text: i18n('icu:UsernameLinkModalBody__error__fix-now'),
-              },
-            ]}
+        <AxoConfirmDialog.Root
+          open={showError}
+          onCancel={onCloseError}
+          // @ts-expect-error ConfirmationDialog migration: Needs title
+          title={null}
+          description={i18n('icu:UsernameLinkModalBody__error__text')}
+        >
+          <AxoConfirmDialog.Cancel />
+          <AxoConfirmDialog.Action
+            variant="strong-primary"
+            onClick={onConfirmReset}
           >
-            {i18n('icu:UsernameLinkModalBody__error__text')}
-          </ConfirmationDialog>
-        )}
+            {i18n('icu:UsernameLinkModalBody__error__fix-now')}
+          </AxoConfirmDialog.Action>
+        </AxoConfirmDialog.Root>
 
-        {recoveryModalVisibility === RecoveryModalVisibility.Open && (
-          <ConfirmationDialog
-            i18n={i18n}
-            dialogName="UsernameLinkModal__error"
-            onClose={onRecoveryModalClose}
-            cancelButtonVariant={ButtonVariant.Secondary}
-            cancelText={i18n('icu:ok')}
-          >
-            {i18n('icu:UsernameLinkModalBody__recovered__text')}
-          </ConfirmationDialog>
-        )}
+        <AxoConfirmDialog.Root
+          open={recoveryModalVisibility === RecoveryModalVisibility.Open}
+          onOpenChange={onRecoveryModalClose}
+          // @ts-expect-error ConfirmationDialog migration: Needs title
+          title={null}
+          description={i18n('icu:UsernameLinkModalBody__recovered__text')}
+        >
+          <AxoConfirmDialog.Ok />
+        </AxoConfirmDialog.Root>
 
         {showColors ? (
           <UsernameLinkColors

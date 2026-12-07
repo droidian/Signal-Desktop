@@ -1,22 +1,22 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useMemo } from 'react';
+import { useMemo, type JSX } from 'react';
 
-import { CurveType, Image } from './Image.dom.js';
-import { StagedGenericAttachment } from './StagedGenericAttachment.dom.js';
-import { StagedPlaceholderAttachment } from './StagedPlaceholderAttachment.dom.js';
-import type { LocalizerType } from '../../types/Util.std.js';
+import { CurveType, Image } from './Image.dom.tsx';
+import { StagedGenericAttachment } from './StagedGenericAttachment.dom.tsx';
+import { StagedPlaceholderAttachment } from './StagedPlaceholderAttachment.dom.tsx';
+import type { LocalizerType } from '../../types/Util.std.ts';
 import type {
   AttachmentForUIType,
   AttachmentDraftType,
-} from '../../types/Attachment.std.js';
+} from '../../types/Attachment.std.ts';
 import {
   areAllAttachmentsVisual,
-  canDisplayImage,
+  areDimensionsDisplayable,
   isImageAttachment,
   isVideoAttachment,
-} from '../../util/Attachment.std.js';
+} from '../../util/Attachment.std.ts';
 
 export type Props<T extends AttachmentForUIType | AttachmentDraftType> =
   Readonly<{
@@ -80,10 +80,13 @@ export function AttachmentList<
     return null;
   }
 
-  const allVisualAttachments = areAllAttachmentsVisual(attachments);
+  const allVisualAttachments = areAllAttachmentsVisual(
+    attachmentsForUI,
+    'transcodable'
+  );
 
   return (
-    <div className="module-attachments">
+    <div>
       {onClose && attachments.length > 1 ? (
         <div className="module-attachments__header">
           <button
@@ -97,7 +100,8 @@ export function AttachmentList<
       <div className="module-attachments__rail">
         {attachments.map((attachment, index) => {
           const url = getUrl(attachment);
-          const forUI = attachmentsForUI[index];
+          // oxlint-disable-next-line typescript/no-non-null-assertion
+          const forUI = attachmentsForUI[index]!;
 
           const key =
             attachment.clientUuid ||
@@ -106,12 +110,12 @@ export function AttachmentList<
             attachment.fileName ||
             index;
 
-          const isImage = isImageAttachment(attachment);
-          const isVideo = isVideoAttachment(attachment);
+          const isImage = isImageAttachment(forUI);
+          const isVideo = isVideoAttachment(forUI, 'transcodable');
           const closeAttachment = () => onCloseAttachment(attachment);
 
           if (
-            (isImage && canDisplayImage([attachment])) ||
+            (isImage && areDimensionsDisplayable(forUI)) ||
             isVideo ||
             attachment.pending
           ) {
@@ -161,7 +165,7 @@ export function AttachmentList<
           return (
             <StagedGenericAttachment
               key={key}
-              attachment={attachment}
+              attachment={forUI}
               i18n={i18n}
               onClose={closeAttachment}
             />

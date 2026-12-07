@@ -1,105 +1,114 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { v4 as generateUuid } from 'uuid';
+import { Readable } from 'node:stream';
 
-import { createLogger } from '../logging/log.std.js';
-import type {
-  AttachmentType,
-  InMemoryAttachmentDraftType,
-} from '../types/Attachment.std.js';
+import { createLogger } from '../logging/log.std.ts';
+import type { AttachmentDraftType } from '../types/Attachment.std.ts';
 import {
-  getMaximumOutgoingAttachmentSizeInKb,
+  getAttachmentSizeLimit,
   getRenderDetailsForLimit,
-  KIBIBYTE,
-} from '../types/AttachmentSize.std.js';
-import * as Errors from '../types/errors.std.js';
-import { getValue as getRemoteConfigValue } from '../RemoteConfig.dom.js';
-import { fileToBytes } from './fileToBytes.std.js';
-import { handleImageAttachment } from './handleImageAttachment.preload.js';
-import { handleVideoAttachment } from './handleVideoAttachment.preload.js';
-import { isHeic, stringToMIMEType } from '../types/MIME.std.js';
-import { ToastType } from '../types/Toast.dom.js';
+  isAttachmentTooLarge,
+} from '../types/AttachmentSize.std.ts';
+import * as Errors from '../types/errors.std.ts';
+import { getValue as getRemoteConfigValue } from '../RemoteConfig.dom.ts';
+import { handleImageAttachment } from './handleImageAttachment.preload.ts';
+import { handleVideoAttachment } from './handleVideoAttachment.preload.ts';
+import { isHeic, stringToMIMEType, VIDEO_MP4 } from '../types/MIME.std.ts';
 import {
   isImageTypeSupported,
-  isVideoTypeSupported,
-} from './GoogleChrome.std.js';
-import { getAttachmentCiphertextSize } from './AttachmentCrypto.std.js';
-import { MediaTier } from '../types/AttachmentDownload.std.js';
+  isVideoTypeTranscodable,
+} from './GoogleChrome.std.ts';
+import { ToastType } from '../types/Toast.dom.tsx';
+import { TranscodingTargetQuality } from '../types/transcoding.std.ts';
+import { isVideoAttachment } from './Attachment.std.ts';
+import { strictAssert } from './assert.std.ts';
+import { writeNewDraftStream, deleteDraftFile } from './migrations.preload.ts';
+import { getMaxVideoDuration } from './getTranscodingOptions.preload.ts';
 
 const log = createLogger('processAttachment');
 
 export async function processAttachment(
   file: File,
-  options: { generateScreenshot: boolean; flags: number | null }
-): Promise<InMemoryAttachmentDraftType | void> {
-  const fileType = stringToMIMEType(file.type);
+  options: {
+    generateScreenshot: boolean;
+    flags: number | null;
+    clientUuid: string;
+    disableTranscoding?: boolean;
+  }
+): Promise<AttachmentDraftType | undefined> {
+  let fileType = stringToMIMEType(file.type);
 
-  let attachment: InMemoryAttachmentDraftType;
+  let attachment: AttachmentDraftType | undefined;
+  let plaintextSize = file.size;
   try {
-    if (isImageTypeSupported(fileType) || isHeic(fileType, file.name)) {
-      attachment = await handleImageAttachment(file);
-    } else if (isVideoTypeSupported(fileType)) {
-      attachment = await handleVideoAttachment(file, options);
-    } else {
-      const data = await fileToBytes(file);
-      attachment = {
-        clientUuid: generateUuid(),
-        contentType: fileType,
-        data,
-        fileName: file.name,
-        path: file.name,
-        pending: false,
-        size: data.byteLength,
-      };
+    if (options.disableTranscoding) {
+      // Used only in StoryCreator
+    } else if (isImageTypeSupported(fileType) || isHeic(fileType, file.name)) {
+      attachment = await handleImageAttachment(file, options);
+    } else if (isVideoTypeTranscodable(fileType)) {
+      ({ attachment, transcodedStandardSize: plaintextSize } =
+        await handleVideoAttachment(file, options));
+
+      const maxVideoDuration = getMaxVideoDuration(
+        TranscodingTargetQuality.Standard
+      );
+
+      if (
+        !attachment.pending &&
+        attachment.duration != null &&
+        attachment.duration > maxVideoDuration
+      ) {
+        window.reduxActions.toast.showToast({
+          toastType: ToastType.VideoFileDuration,
+          parameters: {
+            maxDuration: maxVideoDuration,
+          },
+        });
+        await deleteDraftFile(attachment.path);
+        return undefined;
+      }
+
+      fileType = VIDEO_MP4;
     }
   } catch (e) {
     log.error(
       `Was unable to generate thumbnail for fileType ${fileType}`,
       Errors.toLogFormat(e)
     );
-    const data = await fileToBytes(file);
+  }
+
+  if (attachment == null) {
     attachment = {
-      clientUuid: generateUuid(),
+      ...(await writeNewDraftStream(Readable.from(file.stream()), file.size)),
+      clientUuid: options.clientUuid,
       contentType: fileType,
-      data,
       fileName: file.name,
-      path: file.name,
       pending: false,
-      size: data.byteLength,
     };
   }
 
-  try {
-    if (isAttachmentSizeOkay(attachment)) {
-      return attachment;
-    }
-  } catch (error) {
-    log.error(
-      'Error ensuring that image is properly sized:',
-      Errors.toLogFormat(error)
-    );
-
-    throw error;
-  }
-}
-
-function isAttachmentSizeOkay(attachment: Readonly<AttachmentType>): boolean {
-  const limitKb = getMaximumOutgoingAttachmentSizeInKb(getRemoteConfigValue);
-  const limitBytes =
-    getMaximumOutgoingAttachmentSizeInKb(getRemoteConfigValue) * KIBIBYTE;
-
-  const paddedAndEncryptedSize = getAttachmentCiphertextSize({
-    unpaddedPlaintextSize: attachment.size,
-    mediaTier: MediaTier.STANDARD,
+  const sizeLimit = getAttachmentSizeLimit({
+    contentType: fileType,
+    getRemoteConfigValue,
   });
-  if (paddedAndEncryptedSize > limitBytes) {
+
+  if (
+    isAttachmentTooLarge({
+      plaintextSize,
+      ciphertextLimit: sizeLimit,
+    })
+  ) {
     window.reduxActions.toast.showToast({
-      toastType: ToastType.FileSize,
-      parameters: getRenderDetailsForLimit(limitKb),
+      toastType: isVideoAttachment(attachment)
+        ? ToastType.VideoFileSize
+        : ToastType.FileSize,
+      parameters: getRenderDetailsForLimit(sizeLimit),
     });
-    return false;
+    strictAssert(!attachment.pending, "processed attachment can't be pending");
+    await deleteDraftFile(attachment.path);
+    return undefined;
   }
 
-  return true;
+  return attachment;
 }

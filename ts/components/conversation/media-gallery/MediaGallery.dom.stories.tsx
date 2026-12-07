@@ -1,13 +1,16 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback, type JSX } from 'react';
 import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
-import type { MediaTabType } from '../../../types/MediaItem.std.js';
-import type { Props } from './MediaGallery.dom.js';
-import { MediaGallery } from './MediaGallery.dom.js';
-import { PanelHeader } from './PanelHeader.dom.js';
+import type {
+  MediaTabType,
+  MediaSortOrderType,
+} from '../../../types/MediaItem.std.ts';
+import type { Props } from './MediaGallery.dom.tsx';
+import { MediaGallery } from './MediaGallery.dom.tsx';
+import { PanelHeader } from './PanelHeader.dom.tsx';
 import {
   createPreparedMediaItems,
   createRandomDocuments,
@@ -15,8 +18,8 @@ import {
   createRandomAudio,
   createRandomLinks,
   days,
-} from './utils/mocks.std.js';
-import { MediaItem } from './utils/storybook.dom.js';
+} from '../../../test-helpers/mediaGalleryMocks.std.ts';
+import { MediaItem } from '../../../test-helpers/mediaGalleryStorybook.dom.tsx';
 
 const { i18n } = window.SignalContext;
 
@@ -39,10 +42,12 @@ const createProps = (overrideProps: Partial<Props> = {}): Props => ({
   links: overrideProps.links || [],
   documents: overrideProps.documents || [],
   tab: overrideProps.tab || 'media',
+  sortOrder: overrideProps.sortOrder || 'date',
 
   initialLoad: action('initialLoad'),
   loadMore: action('loadMore'),
   saveAttachment: action('saveAttachment'),
+  pushPanelForConversation: action('pushPanelForConversation'),
   playAudio: action('playAudio'),
   showLightbox: action('showLightbox'),
   kickOffAttachmentDownload: action('kickOffAttachmentDownload'),
@@ -53,6 +58,7 @@ const createProps = (overrideProps: Partial<Props> = {}): Props => ({
 
 function Panel(props: Props): JSX.Element {
   const [tab, setTab] = useState<MediaTabType>(props.tab);
+  const [sortOrder, setSortOrder] = useState<MediaSortOrderType>('date');
 
   const [loading, setLoading] = useState(false);
 
@@ -70,19 +76,36 @@ function Panel(props: Props): JSX.Element {
   );
 
   return (
-    <div>
-      <PanelHeader i18n={i18n} tab={tab} setTab={setTab} />
-      <MediaGallery
-        {...props}
-        tab={tab}
-        loading={loading}
-        loadMore={loadMore}
-      />
+    <div className="ConversationPanel">
+      <div className="ConversationPanel__header">
+        <button
+          aria-label={i18n('icu:goBack')}
+          className="ConversationPanel__header__back-button"
+          type="button"
+        />
+        <PanelHeader
+          i18n={i18n}
+          tab={tab}
+          setTab={setTab}
+          sortOrder={sortOrder}
+          setSortOrder={setSortOrder}
+        />
+      </div>
+      <div className="ConversationPanel__body">
+        <MediaGallery
+          {...props}
+          tab={tab}
+          loading={loading}
+          loadMore={loadMore}
+          sortOrder={sortOrder}
+        />
+      </div>
     </div>
   );
 }
 
 export function Populated(): JSX.Element {
+  // oxlint-disable-next-line react/purity
   const documents = createRandomDocuments(Date.now() - days(5), days(5));
   const media = createPreparedMediaItems(createRandomMedia);
   const props = createProps({ documents, media });
@@ -105,9 +128,13 @@ export function NoMedia(): JSX.Element {
 }
 
 export function OneEach(): JSX.Element {
+  // oxlint-disable-next-line react/purity
   const media = createRandomMedia(Date.now(), days(1)).slice(0, 1);
+  // oxlint-disable-next-line react/purity
   const audio = createRandomAudio(Date.now(), days(1)).slice(0, 1);
+  // oxlint-disable-next-line react/purity
   const documents = createRandomDocuments(Date.now(), days(1)).slice(0, 1);
+  // oxlint-disable-next-line react/purity
   const links = createRandomLinks(Date.now(), days(1)).slice(0, 1);
 
   const props = createProps({ documents, audio, media, links });

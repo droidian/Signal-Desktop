@@ -1,23 +1,23 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useState } from 'react';
+import { useState, type JSX } from 'react';
 import classNames from 'classnames';
-import type { ConversationType } from '../state/ducks/conversations.preload.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import type { MyStoryType, StoryViewType } from '../types/Stories.std.js';
-import type { ShowToastAction } from '../state/ducks/toast.preload.js';
-import { Avatar, AvatarSize } from './Avatar.dom.js';
-import { HasStories, ResolvedSendStatus } from '../types/Stories.std.js';
-import { MessageTimestamp } from './conversation/MessageTimestamp.dom.js';
-import { StoriesAddStoryButton } from './StoriesAddStoryButton.dom.js';
-import { StoryImage } from './StoryImage.dom.js';
-import { getAvatarColor } from '../types/Colors.std.js';
-import { reduceStorySendStatus } from '../util/resolveStorySendStatus.std.js';
+import type { ConversationType } from '../state/ducks/conversations.preload.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import type { MyStoryType, StoryViewType } from '../types/Stories.std.ts';
+import type { ShowToastAction } from '../state/ducks/toast.preload.ts';
+import { Avatar, AvatarSize } from './Avatar.dom.tsx';
+import { HasStories, ResolvedSendStatus } from '../types/Stories.std.ts';
+import { MessageTimestamp } from './conversation/MessageTimestamp.dom.tsx';
+import { StoriesAddStoryButton } from './StoriesAddStoryButton.dom.tsx';
+import { StoryImage } from './StoryImage.dom.tsx';
+import { getAvatarColor } from '../types/Avatar.std.ts';
+import { reduceStorySendStatus } from '../util/resolveStorySendStatus.std.ts';
 
 export type PropsType = {
   i18n: LocalizerType;
-  maxAttachmentSizeInKb: number;
+  maxAttachmentVideoSize: number;
   me: ConversationType;
   myStories: Array<MyStoryType>;
   onAddStory: () => unknown;
@@ -28,12 +28,13 @@ export type PropsType = {
 };
 
 function getNewestMyStory(story: MyStoryType): StoryViewType {
-  return story.stories[0];
+  // oxlint-disable-next-line typescript/no-non-null-assertion
+  return story.stories[0]!;
 }
 
 export function MyStoryButton({
   i18n,
-  maxAttachmentSizeInKb,
+  maxAttachmentVideoSize,
   me,
   myStories,
   onAddStory,
@@ -45,48 +46,54 @@ export function MyStoryButton({
   const [active, setActive] = useState(false);
 
   const newestStory = myStories.length
-    ? getNewestMyStory(myStories[0])
+    ? // oxlint-disable-next-line typescript/no-non-null-assertion
+      getNewestMyStory(myStories[0]!)
     : undefined;
 
-  const { avatarUrl, color, profileName, sharedGroupNames, title } = me;
+  const { avatarUrl, color, profileName, title } = me;
 
   if (!newestStory) {
     return (
       <StoriesAddStoryButton
         i18n={i18n}
-        maxAttachmentSizeInKb={maxAttachmentSizeInKb}
-        moduleClassName="StoryListItem StoryListItem--active-opactiy"
+        maxAttachmentVideoSize={maxAttachmentVideoSize}
         onAddStory={onAddStory}
         showToast={showToast}
       >
-        <div className="MyStories__avatar-container">
-          <Avatar
-            avatarUrl={avatarUrl}
-            badge={undefined}
-            color={getAvatarColor(color)}
-            conversationType="direct"
-            i18n={i18n}
-            profileName={profileName}
-            sharedGroupNames={sharedGroupNames}
-            size={AvatarSize.FORTY_EIGHT}
-            title={title}
-          />
-          <div className="MyStories__avatar__add-story" />
-        </div>
-        <div className="StoryListItem__info">
-          <div className="StoryListItem__info--title">
-            {i18n('icu:Stories__mine')}
+        <button
+          type="button"
+          aria-label={i18n('icu:Stories__add')}
+          className="StoryListItem__button"
+        >
+          <div className="MyStories__avatar-container">
+            <Avatar
+              avatarUrl={avatarUrl}
+              badge={undefined}
+              color={getAvatarColor(color)}
+              conversationType="direct"
+              i18n={i18n}
+              profileName={profileName}
+              size={AvatarSize.FORTY_EIGHT}
+              title={title}
+            />
+            <div className="MyStories__avatar__add-story" />
           </div>
-          <div className="StoryListItem__info--timestamp">
-            {i18n('icu:Stories__add')}
+          <div className="StoryListItem__info">
+            <div className="StoryListItem__info--title">
+              {i18n('icu:Stories__mine')}
+            </div>
+            <div className="StoryListItem__info--timestamp">
+              {i18n('icu:Stories__add')}
+            </div>
           </div>
-        </div>
+        </button>
       </StoriesAddStoryButton>
     );
   }
 
   const hasMultiple = myStories.length
-    ? myStories[0].stories.length > 1
+    ? // oxlint-disable-next-line typescript/no-non-null-assertion
+      myStories[0]!.stories.length > 1
     : false;
 
   const reducedSendStatus: ResolvedSendStatus = myStories.reduce(
@@ -105,25 +112,29 @@ export function MyStoryButton({
       <div className="MyStories__avatar-container">
         <StoriesAddStoryButton
           i18n={i18n}
-          maxAttachmentSizeInKb={maxAttachmentSizeInKb}
-          moduleClassName="StoryListItem--active-opacity"
+          maxAttachmentVideoSize={maxAttachmentVideoSize}
           onAddStory={onAddStory}
           showToast={showToast}
           onContextMenuShowingChanged={setActive}
         >
-          <Avatar
-            avatarUrl={avatarUrl}
-            badge={undefined}
-            color={getAvatarColor(color)}
-            conversationType="direct"
-            i18n={i18n}
-            profileName={profileName}
-            sharedGroupNames={sharedGroupNames}
-            size={AvatarSize.FORTY_EIGHT}
-            storyRing={HasStories.Read}
-            title={title}
-          />
-          <div className="MyStories__avatar__add-story" />
+          <button
+            type="button"
+            aria-label={i18n('icu:Stories__add')}
+            className="MyStories__avatar-button StoryListItem--active-opacity"
+          >
+            <Avatar
+              avatarUrl={avatarUrl}
+              badge={undefined}
+              color={getAvatarColor(color)}
+              conversationType="direct"
+              i18n={i18n}
+              profileName={profileName}
+              size={AvatarSize.FORTY_EIGHT}
+              storyRing={HasStories.Read}
+              title={title}
+            />
+            <div className="MyStories__avatar__add-story" />
+          </button>
         </StoriesAddStoryButton>
       </div>
       <div
@@ -162,7 +173,7 @@ export function MyStoryButton({
             <MessageTimestamp
               i18n={i18n}
               isRelativeTime
-              module="StoryListItem__info--timestamp"
+              className="StoryListItem__info--timestamp"
               timestamp={newestStory.timestamp}
             />
           )}
@@ -181,7 +192,7 @@ export function MyStoryButton({
             isMe
             isThumbnail
             label=""
-            moduleClassName="StoryListItem__previews--image"
+            className="StoryListItem__previews--image"
             queueStoryDownload={queueStoryDownload}
             storyId={newestStory.messageId}
             onMediaPlaybackStart={onMediaPlaybackStart}

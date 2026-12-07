@@ -1,35 +1,33 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { AttachmentType } from '../types/Attachment.std.js';
-import type { LinkPreviewWithHydratedData } from '../types/message/LinkPreviews.std.js';
-import type { QuotedMessageType } from '../model-types.d.ts';
-import { createLogger } from '../logging/log.std.js';
-import { SafetyNumberChangeSource } from '../types/SafetyNumberChangeSource.std.js';
-import { blockSendUntilConversationsAreVerified } from './blockSendUntilConversationsAreVerified.dom.js';
+import type { AttachmentType } from '../types/Attachment.std.ts';
+import type { LinkPreviewType } from '../types/message/LinkPreviews.std.ts';
+import type { QuotedMessageType } from '../model-types.std.ts';
+import { createLogger } from '../logging/log.std.ts';
+import { SafetyNumberChangeSource } from '../types/SafetyNumberChangeSource.std.ts';
+import { blockSendUntilConversationsAreVerified } from './blockSendUntilConversationsAreVerified.dom.ts';
 import {
   getMessageIdForLogging,
   getConversationIdForLogging,
-} from './idForLogging.preload.js';
-import { isNotNil } from './isNotNil.std.js';
-import { resetLinkPreview } from '../services/LinkPreview.preload.js';
-import { getRecipientsByConversation } from './getRecipientsByConversation.dom.js';
-import type { EmbeddedContactWithHydratedAvatar } from '../types/EmbeddedContact.std.js';
-import type { DraftBodyRanges } from '../types/BodyRange.std.js';
-import type { StickerWithHydratedData } from '../types/Stickers.preload.js';
-import { drop } from './drop.std.js';
+} from './idForLogging.preload.ts';
+import { missingCaseError } from './missingCaseError.std.ts';
+import { isNotNil } from './isNotNil.std.ts';
 import {
-  loadAttachmentData,
-  loadContactData,
-  loadPreviewData,
-  loadStickerData,
-} from './migrations.preload.js';
-import { toLogFormat } from '../types/errors.std.js';
+  resetLinkPreview,
+  transferLinkPreviewDraftToDisk,
+} from '../services/LinkPreview.preload.ts';
+import { getRecipientsByConversation } from './getRecipientsByConversation.dom.ts';
+import type { EmbeddedContactType } from '../types/EmbeddedContact.std.ts';
+import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
+import type { StickerType } from '../types/Stickers.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { toLogFormat } from '../types/errors.std.ts';
 import {
   sortByMessageOrder,
   type ForwardMessageData,
-} from '../types/ForwardDraft.std.js';
-import { canForward } from '../state/selectors/message.preload.js';
+} from '../types/ForwardDraft.std.ts';
+import { canForward } from '../state/selectors/message.preload.ts';
 
 const log = createLogger('maybeForwardMessages');
 
@@ -57,7 +55,8 @@ export async function maybeForwardMessages(
 
   const cannotSend = conversations.some(
     conversation =>
-      conversation?.get('announcementsOnly') && !conversation.areWeAdmin()
+      conversation?.get('terminated') ||
+      (conversation?.get('announcementsOnly') && !conversation.areWeAdmin())
   );
   if (cannotSend) {
     throw new Error('Cannot send to group');
@@ -80,7 +79,7 @@ export async function maybeForwardMessages(
     return false;
   }
 
-  const sendMessageOptions = { dontClearDraft: true };
+  const sendMessageOptions = { dontClearDraft: true, isForwarding: true };
   const baseTimestamp = Date.now();
 
   let timestampOffset = 0;
@@ -112,20 +111,21 @@ export async function maybeForwardMessages(
         attachments: Array<AttachmentType>;
         body: string | undefined;
         bodyRanges?: DraftBodyRanges;
-        contact?: Array<EmbeddedContactWithHydratedAvatar>;
-        preview?: Array<LinkPreviewWithHydratedData>;
+        contact?: Array<EmbeddedContactType>;
+        preview?: Array<LinkPreviewType>;
         quote?: QuotedMessageType;
-        sticker?: StickerWithHydratedData;
+        sticker?: StickerType;
       };
 
-      if (sticker) {
-        const stickerWithData = await loadStickerData(sticker);
-        const stickerNoPath = stickerWithData
+      if (sticker?.data?.path) {
+        const reusedSticker = sticker
           ? {
-              ...stickerWithData,
+              ...sticker,
               data: {
-                ...stickerWithData.data,
-                path: undefined,
+                ...sticker.data,
+                reuseToken: await DataWriter.protectAttachmentPathFromDeletion({
+                  path: sticker.data.path,
+                }),
               },
             }
           : undefined;
@@ -133,24 +133,50 @@ export async function maybeForwardMessages(
         enqueuedMessage = {
           body: undefined,
           attachments: [],
-          sticker: stickerNoPath,
+          sticker: reusedSticker,
         };
       } else if (contact?.length) {
-        const contactWithHydratedAvatar = await loadContactData(contact);
         enqueuedMessage = {
           body: undefined,
           attachments: [],
-          contact: contactWithHydratedAvatar,
+          contact: await Promise.all(
+            contact.map(async single => {
+              if (!single.avatar?.avatar?.path) {
+                return single;
+              }
+              return {
+                ...single,
+                avatar: {
+                  ...single.avatar,
+                  avatar: {
+                    ...single.avatar.avatar,
+                    reuseToken:
+                      await DataWriter.protectAttachmentPathFromDeletion({
+                        path: single.avatar.avatar.path,
+                      }),
+                  },
+                },
+              };
+            })
+          ),
         };
       } else {
-        const preview = await loadPreviewData([...previews]);
-        const attachmentsWithData = await Promise.all(
-          (attachments || []).map(async item => ({
-            ...(await loadAttachmentData(item)),
-            path: undefined,
-          }))
+        const reusedAttachments = await Promise.all(
+          (attachments || []).map(async item => {
+            return {
+              ...item,
+              thumbnail: undefined,
+              thumbnailFromBackup: undefined,
+              screenshot: undefined,
+              reuseToken: item.path
+                ? await DataWriter.protectAttachmentPathFromDeletion({
+                    path: item.path,
+                  })
+                : undefined,
+            };
+          })
         );
-        const attachmentsToSend = attachmentsWithData.filter(
+        const attachmentsToSend = reusedAttachments.filter(
           (attachment: Partial<AttachmentType>) =>
             attachmentLookup.has(
               `${attachment.fileName}/${attachment.contentType}`
@@ -161,7 +187,17 @@ export async function maybeForwardMessages(
           body: messageBody || undefined,
           bodyRanges,
           attachments: attachmentsToSend,
-          preview,
+          preview: await Promise.all(
+            previews?.map(async item => {
+              if (item.type === 'draft') {
+                return transferLinkPreviewDraftToDisk(item.preview);
+              }
+              if (item.type === 'original') {
+                return item.preview;
+              }
+              throw missingCaseError(item);
+            })
+          ),
         };
       }
 
@@ -175,23 +211,39 @@ export async function maybeForwardMessages(
   );
 
   // Actually send the messages
-  conversations.forEach(conversation => {
-    if (conversation == null) {
-      return;
-    }
+  await Promise.all(
+    conversations.map(async conversation => {
+      if (conversation == null) {
+        return;
+      }
 
-    sortedMessages.forEach(entry => {
-      const timestamp = baseTimestamp + timestampOffset;
-      timestampOffset += 1;
+      const stats = await DataReader.getConversationMessageStats({
+        conversationId: conversation.id,
+        // Not used for computing `hasUserInitiatedMessages`
+        includeStoryReplies: false,
+      });
+      // Post a universal disappearing timer notification in case we will
+      // need to set the timer.
+      await conversation.queueJob('maybeSetPendingUniversalTimer', async () =>
+        conversation.maybeSetPendingUniversalTimer(
+          stats.hasUserInitiatedMessages
+        )
+      );
 
-      const { enqueuedMessage, originalMessage } = entry;
-      drop(
-        conversation
-          .enqueueMessageForSend(enqueuedMessage, {
-            ...sendMessageOptions,
-            timestamp,
-          })
-          .catch(error => {
+      await Promise.all(
+        sortedMessages.map(async entry => {
+          // Note: there should be no awaits between here...
+          const timestamp = baseTimestamp + timestampOffset;
+          timestampOffset += 1;
+
+          const { enqueuedMessage, originalMessage } = entry;
+          try {
+            // ...and here to ensure that messgaes are sent in the right order.
+            await conversation.enqueueMessageForSend(enqueuedMessage, {
+              ...sendMessageOptions,
+              timestamp,
+            });
+          } catch (error) {
             log.error(
               'maybeForwardMessage: message send error',
               getConversationIdForLogging(conversation.attributes),
@@ -200,10 +252,11 @@ export async function maybeForwardMessages(
                 : '(new message)',
               toLogFormat(error)
             );
-          })
+          }
+        })
       );
-    });
-  });
+    })
+  );
 
   // Cancel any link still pending, even if it didn't make it into the message
   resetLinkPreview();

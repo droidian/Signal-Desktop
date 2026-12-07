@@ -1,4 +1,73 @@
 {
+  "icu:AxoAlertDialog.Cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:AxoAlertDialog.Ok": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:AxoButton.Pending": {
+    "messageformat": "ಬಾಕಿ ಇದೆ"
+  },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "ಹ್ಯೂ"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "ಸ್ಯಾಚುರೇಶನ್"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "ತಿಳಿಬಣ್ಣ"
+  },
+  "icu:AxoDialog.Back": {
+    "messageformat": "ಹಿಂದಕ್ಕೆ"
+  },
+  "icu:AxoDialog.Close": {
+    "messageformat": "ಮುಚ್ಚಿ"
+  },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "ಲೋಡ್ ಆಗುತ್ತಿದೆ"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "ಪ್ಲೇ ಮಾಡಿ"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "ಸ್ಥಗಿತಗೊಳಿಸಿ"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "ಡೌನ್ ಲೋಡ್ ರದ್ದು ಮಾಡಿ"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "ಕಳುಹಿಸಿ"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "ತಲುಪಿಸಲಾಗಿದೆ"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "ಓದಿರುವುದು"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "ಕಳುಹಿಸುವುದನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "ಕಳುಹಿಸಲು ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "ಲೋಡ್ ಆಗುತ್ತಿದೆ"
+  },
+  "icu:AxoTextField.Clear": {
+    "messageformat": "ತೆರವುಗೊಳಿಸಿ"
+  },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "ಗುಂಪಿಗೆ ಸೇರಿಸಿ"
   },
@@ -44,6 +113,18 @@
   "icu:Preferences__DonateTitle": {
     "messageformat": "Signal ಗೆ ದಾನ ಮಾಡಿ"
   },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "<bold>ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನಗಳು</bold> ನಿಮ್ಮ ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ಸಾಧನಗಳಲ್ಲಿ ನಿಮ್ಮ Signal ಖಾತೆ ಮತ್ತು ಮೆಸೇಜ್‌ಗಳನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ನಿಮಗೆ ಅವಕಾಶ ನೀಡುತ್ತವೆ."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "ನೀವು ಡೆಸ್ಕ್‌ಟಾಪ್, ಟ್ಯಾಬ್ಲೆಟ್ ಅಥವಾ ಹೆಚ್ಚುವರಿ ಫೋನ್ ಅನ್ನು ಲಿಂಕ್ ಮಾಡಬಹುದು."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "ನಿಮ್ಮ ಪ್ರಾಥಮಿಕ ಸಾಧನವು ನೀವು ಲಿಂಕ್ ಮಾಡಿರುವ ಸಾಧನಗಳನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ, ನೀವು ಗರಿಷ್ಠ 5 ಸಾಧನಗಳನ್ನು ಲಿಂಕ್ ಮಾಡಬಹುದು."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "ಖಾತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು Signal ಸುರಕ್ಷಿತ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ನಿಮ್ಮ ಪ್ರಾಥಮಿಕ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ನಿರ್ವಹಿಸಬಹುದು."
+  },
   "icu:sentMediaQualityStandard": {
     "messageformat": "ಪ್ರಮಾಣಿತ"
   },
@@ -70,6 +151,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "ತಿಳಿದಿಲ್ಲದ ಸಂಪರ್ಕ"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "ಖಾತೆಯನ್ನು ಅಳಿಸಿ"
   },
   "icu:unknownContactShort": {
     "messageformat": "ತಿಳಿದಿಲ್ಲ"
@@ -206,9 +290,6 @@
   "icu:viewMenuToggleDevTools": {
     "messageformat": "ಡೆವಲಪರ್ ಟೂಲ್‌ಗಳನ್ನು ಟಾಗಲ್ ಮಾಡಿ"
   },
-  "icu:viewMenuOpenCallingDevTools": {
-    "messageformat": "ಕರೆಗಳಿಗೆ ಸಂಬಂಧಿಸಿದ ಡೆವಲಪರ್ ಟೂಲ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"
-  },
   "icu:menuSetupAsNewDevice": {
     "messageformat": "ಹೊಸ ಸಾಧನವನ್ನಾಗಿ ಸೆಟಪ್ ಮಾಡಿ"
   },
@@ -220,6 +301,12 @@
   },
   "icu:messageContextMenuButton": {
     "messageformat": "ಇನ್ನಷ್ಟು ಕ್ರಮಗಳು"
+  },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ"
   },
   "icu:contextMenuCopyLink": {
     "messageformat": "ಲಿಂಕ್ ನಕಲಿಸಿ"
@@ -241,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "ಆರ್ಕೈವ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳು"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "ಇನ್ನಷ್ಟು ಕ್ರಮಗಳು"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "ಚಾಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ"
@@ -299,8 +389,8 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "ಎಲ್ಲ ಚಾಟ್ ಗಳು"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "{maxCount,number}+"
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} ಓದದಿರುವ ಸಂದೇಶ} other {{count,number} ಓದದಿರುವ ಸಂದೇಶಗಳು}}"
   },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "ಎಲ್ಲವನ್ನು ಓದಿದೆ ಎಂದು ಗುರುತು ಮಾಡಿ"
@@ -344,9 +434,6 @@
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "{count,number} ಓದಿಲ್ಲ"
   },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "ಓದಿಲ್ಲ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ"
-  },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "ಚಾಟ್‌‌ ಗಳು"
   },
@@ -358,9 +445,6 @@
   },
   "icu:NavTabs__ItemLabel--Settings": {
     "messageformat": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
-  },
-  "icu:NavTabs__ItemLabel--Profile": {
-    "messageformat": "ಪ್ರೊಫೈಲ್"
   },
   "icu:NavSidebar__BackButtonLabel": {
     "messageformat": "ಹಿಂದಕ್ಕೆ"
@@ -440,17 +524,8 @@
   "icu:unpinConversation": {
     "messageformat": "ಚಾಟ್ ಅನ್‌ಪಿನ್ ಮಾಡಿ"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "ನೀವು ಕೇವಲ ಗರಿಷ್ಠ 4 ಚಾಟ್‌ಗಳನ್ನು ಪಿನ್ ಮಾಡಬಹುದು"
-  },
-  "icu:loadingMessages--other": {
-    "messageformat": "{daysAgo, plural, one {1 ದಿನದ ಹಿಂದಿನಿಂದ ಮೆಸೇಜ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...} other {{daysAgo,number} ದಿನಗಳ ಹಿಂದಿನಿಂದ ಮೆಸೇಜ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...}}"
-  },
-  "icu:loadingMessages--yesterday": {
-    "messageformat": "ನಿನ್ನೆಯಿಂದ ಮೆಸೇಜ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
-  },
-  "icu:loadingMessages--today": {
-    "messageformat": "ಇಂದಿನಿಂದ ಮೆಸೇಜ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {ನೀವು ಗರಿಷ್ಠ {maxPinnedConversations,number} ಚಾಟ್‍ ಅನ್ನು ಮಾತ್ರ ಪಿನ್ ಮಾಡಬಹುದು} other {ನೀವು ಗರಿಷ್ಠ {maxPinnedConversations,number} ಚಾಟ್‍‌ಗಳನ್ನು ಮಾತ್ರ ಪಿನ್ ಮಾಡಬಹುದು}}"
   },
   "icu:view": {
     "messageformat": "ವೀಕ್ಷಿಸಿ"
@@ -539,6 +614,9 @@
   "icu:debugLogExplanation": {
     "messageformat": "ನೀವು ಸಲ್ಲಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ, ನಿಮ್ಮ ಲಾಗ್ ಅನ್ನು 30 ದಿನಗಳ ಕಾಲ ಅನನ್ಯ, ಅಪ್ರಕಟಿತ URL ನಲ್ಲಿ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ. ನೀವದನ್ನು ಮೊದಲು ಸ್ಥಳೀಯವಾಗಿ ಸೇವ್ ಮಾಡಬಹುದು."
   },
+  "icu:debugLogExplanation--close": {
+    "messageformat": "ಕೊಡುಗೆದಾರರು ವೀಕ್ಷಿಸಲು ಈ ಲಾಗ್ ಅನ್ನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸಾರ್ವಜನಿಕವಾಗಿ ಪೋಸ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ. ಸಲ್ಲಿಸುವ ಮೊದಲು ನೀವು ಅದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು."
+  },
   "icu:debugLogError": {
     "messageformat": "ಅಪ್‌ಲೋಡ್ ಮಾಡುವಲ್ಲಿ ಏನೋ ತಪ್ಪಾಗಿದೆ! ದಯವಿಟ್ಟು support@signal.org ಗೆ ಇಮೇಲ್ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಲಾಗ್ ಅನ್ನು ಟೆಕ್ಸ್ಟ್ ಫೈಲ್ ಆಗಿ ಲಗತ್ತಿಸಿ."
   },
@@ -572,16 +650,82 @@
   "icu:SafetyNumberViewer__clearVerification": {
     "messageformat": "ದೃಢೀಕರಣವನ್ನು ತೆರವುಗೊಳಿಸಿ"
   },
-  "icu:SafetyNumberViewer__hint": {
-    "messageformat": "{name} ಅವರೊಂದಿಗೆ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ದೃಢೀಕರಿಸಲು, ಮೇಲಿನ ಸಂಖ್ಯೆಗಳನ್ನು ಅವರ ಸಾಧನದೊಂದಿಗೆ ಹೋಲಿಕೆ ಮಾಡಿ. ಅವರು ಕೂಡಾ ತಮ್ಮ ಸಾಧನದೊಂದಿಗೆ ನಿಮ್ಮ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಬಹುದು."
+  "icu:SafetyNumberViewer__hint-v2": {
+    "messageformat": "{name} ಅವರೊಂದಿಗೆ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ದೃಢೀಕರಿಸಲು, ಮೇಲಿನ ಸಂಖ್ಯೆಗಳನ್ನು ಅವರ ಸಾಧನದೊಂದಿಗೆ ಹೋಲಿಕೆ ಮಾಡಿ. ಅವರು ತಮ್ಮ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಬಹುದು."
   },
   "icu:SafetyNumberViewer__learn_more": {
     "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__title": {
+    "messageformat": "ಸ್ವಯಂಚಾಲಿತ ಕೀ ದೃಢೀಕರಣ"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--idle": {
+    "messageformat": "ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--running": {
+    "messageformat": "ಎನ್‌ಕ್ರಿಪ್ಶನ್ ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ..."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--ok": {
+    "messageformat": "ಎನ್‌ಕ್ರಿಪ್ಶನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--fail": {
+    "messageformat": "ಸ್ವಯಂ-ದೃಢೀಕರಣ ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__hint": {
+    "messageformat": "ಎಲ್ಲಾ ಚಾಟ್‌ಗಳಿಗೆ ಸ್ವಯಂ-ದೃಢೀಕರಣ ಲಭ್ಯವಿಲ್ಲ."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__learn_more": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--ok__title": {
+    "messageformat": "ಈ ಚಾಟ್‌ಗೆ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು ಸ್ವಯಂ-ದೃಢೀಕರಿಸಲಾಗಿದೆ "
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--ok__body-2": {
+    "messageformat": "ನೀವು ಫೋನ್ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಕನೆಕ್ಟ್ ಆಗಿರುವ ಜನರಿಗೆ, ಕೀ ಟ್ರಾನ್ಸ್‌ಪರೆನ್ಸಿ ಎಂಬ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಬಳಸಿಕೊಂಡು ಕನೆಕ್ಷನ್ ಸುರಕ್ಷಿತವಾಗಿದೆಯೇ ಎಂದು Signal ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದೃಢೀಕರಿಸುತ್ತದೆ. ಹೆಚ್ಚುವರಿ ಭದ್ರತೆಗಾಗಿ, ಹಿಂದಿನ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿರುವ ಸಂಖ್ಯೆಗಳನ್ನು ಹೋಲಿಕೆ ಮಾಡುವ ಮೂಲಕ ಅಥವಾ ಅವರ ಸಾಧನದಲ್ಲಿರುವ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ಹಸ್ತಚಾಲಿತವಾಗಿ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--fail__title-2": {
+    "messageformat": "ಈ ಚಾಟ್‌ಗೆ ಸ್ವಯಂ-ದೃಢೀಕರಣ ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--fail__body-2": {
+    "messageformat": "ಈ ಚಾಟ್‌ಗಾಗಿ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು Signal ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. {name} ಅವರು ತಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಅಥವಾ ಅವರ ಫೋನ್ ಸಂಖ್ಯೆಯ ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿರುವುದರಿಂದ ಹೀಗೆ ಆಗಿರಬಹುದು. ಹಿಂದಿನ ಸ್ಕ್ರೀನ್‌ನ ಸಂಖ್ಯೆಗಳನ್ನು ಹೋಲಿಕೆ ಮಾಡುವ ಮೂಲಕ ಅಥವಾ ಅವರ ಸಾಧನದಲ್ಲಿನ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು ಹಸ್ತಚಾಲಿತವಾಗಿ ದೃಢೀಕರಿಸಿ."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
+    "messageformat": "ನೀವು ಫೋನ್ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಯಾರೊಂದಿಗಾದರೂ ಸಂಪರ್ಕಗೊಂಡಿರುವ ಚಾಟ್‌ಗಳಲ್ಲಿ Signal ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು ದೃಢೀಕರಿಸಬಹುದು. ಚಾಟ್ ಅನ್ನು ಯೂಸರ್‌ನೇಮ್ ಅಥವಾ ಸಾಮಾನ್ಯ ಗುಂಪಿನೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿದ್ದರೆ, ಹಿಂದಿನ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿರುವ ಸಂಖ್ಯೆಗಳನ್ನು ಹೋಲಿಕೆ ಮಾಡುವ ಮೂಲಕ ಅಥವಾ ಅವರ ಸಾಧನದಲ್ಲಿ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ."
   },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "ನೀವು ಈ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮೆಸೇಜ್‌ಗಳನ್ನು ವಿನಿಮಯ ಮಾಡಿದ ಬಳಿಕ ಅವರೊಂದಿಗ ಒಂದು ಸುರಕ್ಷಾ ಸಂಖ್ಯೆಯನ್ನು ರಚಿಸಲಾಗುತ್ತದೆ."
   },
   "icu:SafetyNumberNotReady__learn-more": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಸ್ವಯಂಚಾಲಿತ ಕೀ ದೃಢೀಕರಣವು ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ. ನಮಗೆ ಸುಧಾರಿಸುವುದಕ್ಕೆ ಸಹಾಯ ಮಾಡಲು ವರದಿಯನ್ನು ಸಲ್ಲಿಸಬೇಕೇ?"
+  },
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "ನಿಮ್ಮ ಡೀಬಗ್ ಲಾಗ್‌ಗಳನ್ನು ಸೇರಿಸುವುದರಿಂದ ಸಮಸ್ಯೆಯನ್ನು ಪತ್ತೆಹಚ್ಚಲು ಮತ್ತು ಸರಿಪಡಿಸಲು ನಮಗೆ ಸಹಾಯವಾಗುತ್ತದೆ ಮತ್ತು ಗುರುತಿಸುವ ರೀತಿಯ ಮಾಹಿತಿಯನ್ನು ಅದು ಹೊಂದಿರುವುದಿಲ್ಲ. ಹಂಚಿಕೊಳ್ಳುವುದು ಐಚ್ಛಿಕವಾಗಿದೆ."
+  },
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "ಡೀಬಗ್ ಲಾಗ್ ಸೇರಿಸಿ"
+  },
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
+    "messageformat": "ವೀಕ್ಷಿಸಿ"
+  },
+  "icu:KeyTransparencyErrorDialog__Submit": {
+    "messageformat": "ಸಲ್ಲಿಸಿ"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "ಇಲ್ಲ, ಧನ್ಯವಾದಗಳು"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Title": {
+    "messageformat": "Signal ಈಗ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು ಸ್ವಯಂ-ದೃಢೀಕರಿಸಬಲ್ಲದು"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Description-v2": {
+    "messageformat": "<paragraph>ನೀವು ಫೋನ್ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಕನೆಕ್ಟ್ ಆಗಿರುವ ಸಂಪರ್ಕಗಳಿಗೆ, ಕೀ ಟ್ರಾನ್ಸ್‌ಪರೆನ್ಸಿ ಎಂಬ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಬಳಸಿಕೊಂಡು ಕನೆಕ್ಷನ್ ಸುರಕ್ಷಿತವಾಗಿದೆಯೇ ಎಂದು Signal ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದೃಢೀಕರಿಸುತ್ತದೆ</paragraph>.<paragraph>ಹೆಚ್ಚಿನ ಭದ್ರತೆಗಾಗಿ, ನೀವು ಈಗಲೂ QR ಕೋಡ್ ಬಳಸಿಕೊಂಡು ಅಥವಾ ಸುರಕ್ಷಾ ಸಂಖ್ಯೆಗಳನ್ನು ಹೋಲಿಕೆ ಮಾಡುವ ಮೂಲಕ ಕನೆಕ್ಷನ್‌ಗಳನ್ನು ಮ್ಯಾನುವಲ್ ಆಗಿ ದೃಢೀಕರಿಸಬಹುದು.</paragraph>"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:KeyTransparencyOnboardingDialog__LearnMore": {
     "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
   },
   "icu:verified": {
@@ -595,18 +739,6 @@
   },
   "icu:media": {
     "messageformat": "ಮಾಧ್ಯಮ"
-  },
-  "icu:mediaEmptyState": {
-    "messageformat": "ನೀವು ಈ ಚಾಟ್‌ನಲ್ಲಿ ಯಾವುದೇ ಮೀಡಿಯಾವನ್ನು ಹೊಂದಿಲ್ಲ"
-  },
-  "icu:allMedia": {
-    "messageformat": "ಎಲ್ಲಾ ಮೀಡಿಯಾ"
-  },
-  "icu:documents": {
-    "messageformat": "ದಾಖಲೆಗಳು"
-  },
-  "icu:documentsEmptyState": {
-    "messageformat": "ಈ ಚಾಟ್‌ನಲ್ಲಿ ನೀವು ಯಾವುದೇ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಹೊಂದಿಲ್ಲ"
   },
   "icu:today": {
     "messageformat": "ಇಂದು"
@@ -647,9 +779,6 @@
   "icu:Toast__ActionLabel--SubmitLog": {
     "messageformat": "ಲಾಗ್ ಸಲ್ಲಿಸಿ"
   },
-  "icu:Toast--FailedToSendWithEndorsements": {
-    "messageformat": "Failed to send message with endorsements"
-  },
   "icu:Toast--SQLError": {
     "messageformat": "ಡೇಟಾಬೇಸ್ ದೋಷ: ನಿಮ್ಮ ಲಾಗ್‌ಗಳನ್ನು ದಯವಿಟ್ಟು ಹಂಚಿಕೊಳ್ಳಿ."
   },
@@ -674,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "{chatFolderName} ಫೋಲ್ಡರ್ ಸೇರಿಸಲಾಗಿದೆ"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "ಹೊಸ ಸಾಧನ \"{name}\" ಅನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" ಅನ್ ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "ಸಾಧನದ ಹೆಸರನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "ಮೆಸೇಜ್ ಸಿಂಕ್ ಮಾಡುವುದು ಪೂರ್ಣಗೊಂಡಿದೆ"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "ಫೈಲ್ ಗಳ ಜೊತೆಗೆ ಫೊಟೋ ಮತ್ತು ವಿಡಿಯೋಗಳನ್ನು ನೀವು ಆಯ್ಕೆ ಮಾಡಲಾಗುವುದಿಲ್ಲ."
   },
@@ -683,8 +824,14 @@
   "icu:maximumAttachments": {
     "messageformat": "ಈ ಸಂದೇಶಕ್ಕೆ ನೀವು ಇನ್ನಷ್ಟು ಲಗತ್ತುಗಳನ್ನು ಸೇರಿಸಲಾಗದು."
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "ಕ್ಷಮಿಸಿ, ಆಯ್ಕೆಮಾಡಿದ ಕಡತ ಸಂದೇಶದ ಗಾತ್ರ ನಿರ್ಬಂಧಗಳನ್ನು ಮೀರಿದೆ. {limit,number} {units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "ಈ ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿರುವುದರಿಂದ ಅದನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. {limit,number}{units} ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ನೀವು ಕಳುಹಿಸಬಹುದು."
+  },
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "ಈ ವೀಡಿಯೊ ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿರುವುದರಿಂದ ಇದನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ನೀವು {limit,number}{units} ವರೆಗಿನ ವೀಡಿಯೊ ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸಬಹುದು."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "ವೀಡಿಯೊ {maxDuration} ಗಿಂತ ಉದ್ದವಾಗಿರುವುದರಿಂದ ಅದನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "ಆಯ್ಕೆಮಾಡಿದ ಲಗತ್ತನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."
@@ -706,6 +853,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ."
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "ನಿಮ್ಮ ಸಾಧನದ ದಿನಾಂಕವು ನಿಖರವಾಗಿಲ್ಲ. ನಿಮ್ಮ ಗಡಿಯಾರವನ್ನು ಸರಿಹೊಂದಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ. ನಿಮ್ಮ ಸಾಧನದ ದಿನಾಂಕ ಮತ್ತು ಸಮಯವು:"
   },
   "icu:submitDebugLog": {
     "messageformat": "ಡೀಬಗ್ ಲಾಗ್"
@@ -742,12 +892,6 @@
   },
   "icu:screenShareWindow": {
     "messageformat": "ಸ್ಕ್ರೀನ್ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ"
-  },
-  "icu:callingDeveloperTools": {
-    "messageformat": "ಕರೆಗಳಿಗೆ ಸಂಬಂಧಿಸಿದ ಡೆವಲಪರ್ ಟೂಲ್‌ಗಳು"
-  },
-  "icu:callingDeveloperToolsDescription": {
-    "messageformat": "ಚಾಲ್ತಿಯಲ್ಲಿರುವ ಕರೆಗಳಿಂದ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ಅನ್ನು ಪ್ರದರ್ಶಿಸಲು ಡೆವಲಪ್‌ಮೆಂಟ್ ಸಮಯದಲ್ಲಿ ಈ ವಿಂಡೋವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ."
   },
   "icu:speech": {
     "messageformat": "ಮಾತು"
@@ -821,6 +965,9 @@
   "icu:whatsNew": {
     "messageformat": "ಈ ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ {whatsNew} ನೋಡಿ"
   },
+  "icu:signalNonProfit": {
+    "messageformat": "Signal ಲಾಭರಹಿತ ಸಂಸ್ಥೆಯಾಗಿದೆ"
+  },
   "icu:viewReleaseNotes": {
     "messageformat": "ಹೊಸತೇನು"
   },
@@ -835,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "ಸಂದೇಶ ಕಳುಹಿಸಿ"
-  },
-  "icu:home": {
-    "messageformat": "ಹೋಮ್"
-  },
-  "icu:work": {
-    "messageformat": "ಕೆಲಸ"
-  },
-  "icu:mobile": {
-    "messageformat": "ಮೊಬೈಲ್"
-  },
-  "icu:email": {
-    "messageformat": "ಇಮೇಲ್"
-  },
-  "icu:phone": {
-    "messageformat": "ಫೋನ್"
-  },
-  "icu:address": {
-    "messageformat": "ವಿಳಾಸ"
   },
   "icu:poBox": {
     "messageformat": "ಅಂಚೆ ಪೆಟ್ಟಿಗೆ ಸಂಖ್ಯೆ"
@@ -931,6 +1060,9 @@
   },
   "icu:mute": {
     "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "icu:muted": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಲಾಗಿದೆ"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Signal ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. <retryUpdateButton>ಅಪ್‌ಡೇಟ್ ಅನ್ನು ಮರುಪ್ರಯತ್ನಿಸಿ</retryUpdateButton> ಅಥವಾ ಅದನ್ನು ಹಸ್ತಚಾಲಿತವಾಗಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು {url}ಗೆ ಭೇಟಿ ನೀಡಿ. ನಂತರ, ಈ ಸಮಸ್ಯೆಯ ಬಗ್ಗೆ <contactSupportLink>ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ</contactSupportLink>"
@@ -1046,6 +1178,12 @@
   "icu:AboutContactModal__system-contact": {
     "messageformat": "{name} ಅವರು ನಿಮ್ಮ ಸಿಸ್ಟಂ ಸಂಪರ್ಕಗಳಲ್ಲಿದ್ದಾರೆ"
   },
+  "icu:AboutContactModal__add-member-label": {
+    "messageformat": "ಸದಸ್ಯರ ಲೇಬಲ್ ಸೇರಿಸಿ"
+  },
+  "icu:AboutContactModal__your-qr-code": {
+    "messageformat": "ನಿಮ್ಮ QR ಕೋಡ್"
+  },
   "icu:NotePreviewModal__Title": {
     "messageformat": "ಟಿಪ್ಪಣಿ"
   },
@@ -1098,10 +1236,10 @@
     "messageformat": "ಮಾಹಿತಿ"
   },
   "icu:MessageContextMenu__PinMessage": {
-    "messageformat": "ಮೆಸೇಜ್ ಅನ್ನು ಪಿನ್ ಮಾಡಿ"
+    "messageformat": "PIN"
   },
   "icu:MessageContextMenu__UnpinMessage": {
-    "messageformat": "Unpin message"
+    "messageformat": "ಅನ್‌ಪಿನ್"
   },
   "icu:Poll__end-poll": {
     "messageformat": "ಸಮೀಕ್ಷೆಯನ್ನು ಕೊನೆಗೊಳಿಸಿ"
@@ -1193,6 +1331,9 @@
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "ಈ ಚಾಟ್‌ನಲ್ಲಿರುವ ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ."
   },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "ಈ ಚಾಟ್‌ನಲ್ಲಿರುವ ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ. ನೀವು ಈಗಲೂ ಈ ಗುಂಪಿನ ಸದಸ್ಯರಾಗಿರುತ್ತೀರಿ."
+  },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "ಗ್ರೂಪ್ ಅನ್ನು ತೊರೆಯಿರಿ"
   },
@@ -1220,9 +1361,6 @@
   "icu:PinMessageDialog__Title": {
     "messageformat": "ಈ ಅವಧಿಗಾಗಿ ಮೆಸೇಜ್ ಅನ್ನು ಪಿನ್ ಮಾಡಿ..."
   },
-  "icu:PinMessageDialog__Close": {
-    "messageformat": "ಮುಚ್ಚಿ"
-  },
   "icu:PinMessageDialog__Option--TIME_24_HOURS": {
     "messageformat": "24 ಗಂಟೆಗಳು"
   },
@@ -1241,6 +1379,21 @@
   "icu:PinMessageDialog__Pin": {
     "messageformat": "PIN"
   },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Title": {
+    "messageformat": "ಹಳೆಯಪಿನ್ ಅನ್ನು ಬದಲಾಯಿಸಬೇಕೇ?"
+  },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Description": {
+    "messageformat": "ಈ ಮೆಸೇಜ್ ಅನ್ನು ಪಿನ್ ಮಾಡುವುದರಿಂದ ಅತಿ ಹಳೆಯ ಮೆಸೇಜ್ ಅನ್ನು ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:PinMessageDisappearingMessagesWarningDialog__Title": {
+    "messageformat": "ಮಾಯವಾಗುವ ಸಂದೇಶಗಳನ್ನು ಪಿನ್ ಮಾಡುವುದು"
+  },
+  "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
+    "messageformat": "ಮಾಯವಾಗುವ ಸಂದೇಶಗಳ ಟೈಮರ್ ಅವಧಿ ಮುಗಿದಾಗ ಮತ್ತು ಮೆಸೇಜ್ ಅನ್ನು ಚಾಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿದಾಗ ಅವುಗಳನ್ನು ಅನ್‌ಪಿನ್ ಮಾಡಲಾಗುತ್ತದೆ."
+  },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {ಪಿನ್ ಮಾಡಲಾದ ಮೆಸೇಜ್} other {ಪಿನ್ ಮಾಡಲಾದ ಮೆಸೇಜ್‌ಗಳು}}"
   },
@@ -1254,7 +1407,7 @@
     "messageformat": "ಇನ್ನಷ್ಟು ಕ್ರಮಗಳು"
   },
   "icu:PinnedMessagesBar__ActionsMenu__UnpinMessage": {
-    "messageformat": "ಮೆಸೇಜ್ ಅನ್ನು ಅನ್‌ಪಿನ್ ಮಾಡಿ"
+    "messageformat": "ಅನ್‌ಪಿನ್"
   },
   "icu:PinnedMessagesBar__ActionsMenu__GoToMessage": {
     "messageformat": "ಮೆಸೇಜ್‌ಗೆ ಹೋಗಿ"
@@ -1262,53 +1415,62 @@
   "icu:PinnedMessagesBar__ActionsMenu__SeeAllMessages": {
     "messageformat": "ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ನೋಡಿ"
   },
-  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Address": {
-    "messageformat": "Address"
-  },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--VoiceMessage": {
-    "messageformat": "Voice message"
+    "messageformat": "ಧ್ವನಿ ಸಂದೇಶ"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Gif": {
     "messageformat": "GIF"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--File": {
-    "messageformat": "File"
-  },
-  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Contact": {
-    "messageformat": "Contact"
+    "messageformat": "ಫೈಲ್"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Payment": {
-    "messageformat": "Payment"
+    "messageformat": "ಪಾವತಿ"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Poll": {
-    "messageformat": "Poll"
+    "messageformat": "ಸಮೀಕ್ಷೆ"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Sticker": {
-    "messageformat": "Sticker"
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್"
+  },
+  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--ViewOnceMedia": {
+    "messageformat": "ಏಕ ವೀಕ್ಷಣೆ ಮೀಡಿಯಾ"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Photo": {
-    "messageformat": "Photo"
+    "messageformat": "ಫೋಟೋ"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Video": {
-    "messageformat": "Video"
+    "messageformat": "ವೀಡಿಯೊ"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--VoiceMessage": {
-    "messageformat": "Voice message"
+    "messageformat": "ಧ್ವನಿ ಸಂದೇಶ"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Gif": {
     "messageformat": "GIF"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Payment": {
-    "messageformat": "Payment"
+    "messageformat": "ಪಾವತಿ"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Sticker": {
-    "messageformat": "Sticker"
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್"
+  },
+  "icu:PinnedMessagesBar__MessagePreview__Text--ViewOnceMedia": {
+    "messageformat": "ಏಕ ವೀಕ್ಷಣೆ ಮೀಡಿಯಾ"
   },
   "icu:PinnedMessagesPanel__Title": {
-    "messageformat": "Pinned messages"
+    "messageformat": "ಪಿನ್ ಮಾಡಲಾದ ಮೆಸೇಜ್‌ಗಳು"
   },
   "icu:PinnedMessagesPanel__UnpinAllMessages": {
-    "messageformat": "Unpin all messages"
+    "messageformat": "ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅನ್‌ಪಿನ್ ಮಾಡಿ"
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Title": {
+    "messageformat": "ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅನ್‍ಪಿನ್ ಮಾಡಬೇಕೇ?"
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Description": {
+    "messageformat": "ಈ ಚಾಟ್‌ನ ಸದಸ್ಯರಿಗೆ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅನ್‌ಪಿನ್ ಮಾಡಲಾಗುತ್ತದೆ."
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Unpin": {
+    "messageformat": "ಅನ್‌ಪಿನ್"
   },
   "icu:sessionEnded": {
     "messageformat": "ಸುರಕ್ಷಿತ ಅಧಿವೇಶನವನ್ನು ಮರುಹೊಂದಿಸಿ"
@@ -1360,6 +1522,9 @@
   },
   "icu:ConversationMerge--learn-more": {
     "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "ಸಂದೇಶ ಇತಿಹಾಸವನ್ನು ವಿಲೀನಗೊಳಿಸಲಾಗಿದೆ"
   },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "{obsoleteConversationTitle} ಅವರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿದ ಬಳಿಕ ಈ ಸಂಖ್ಯೆಯು {conversationTitle} ಅವರಿಗೆ ಸೇರಿದ್ದು ಎಂಬುದಾಗಿ ನಿಮಗೆ ತಿಳಿಯುತ್ತದೆ. ಅವರ ಫೋನ್ ಸಂಖ್ಯೆ ಖಾಸಗಿಯಾಗಿದೆ."
@@ -1493,6 +1658,15 @@
   "icu:Install__support-link": {
     "messageformat": "ಸಹಾಯ ಅಗತ್ಯವಿದೆಯೇ?"
   },
+  "icu:Install__confirm-data-deletion__title": {
+    "messageformat": "ಎಲ್ಲ ಡೇಟಾ ಅಳಿಸುವುದೇ?"
+  },
+  "icu:Install__confirm-data-deletion__body": {
+    "messageformat": "ನೀವು ಈ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಬೇರೆ Signal ಖಾತೆಯನ್ನು ಲಿಂಕ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದೀರಿ. ನೀವು ಮುಂದುವರಿಸಿದರೆ, ಪ್ರಸ್ತುತ ಸಿಗ್ನಲ್ ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿರುವ ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:Install__confirm-data-deletion__continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
   "icu:Preferences--header": {
     "messageformat": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
   },
@@ -1508,9 +1682,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "ಎಮೋಜಿ ಸ್ಕಿನ್ ಟೋನ್"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "ಚಾಟ್ ಫೋಲ್ಡರ್ ಗಳು"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "ಚಾಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಲಾಗಿದೆ"
   },
@@ -1522,12 +1693,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, one {{chatFoldersCount,number} ಫೋಲ್ಡರ್} other {{chatFoldersCount,number} ಫೋಲ್ಡರ್ ಗಳು}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "ಸೆಟ್ ಅಪ್"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "ನಿರ್ವಹಿಸಿ"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "ಫೋಲ್ಡರ್ ಗಳನ್ನು ಎಡಿಟ್ ಮಾಡಿ"
@@ -1543,9 +1708,6 @@
   },
   "icu:Preferences__ChatsPage__DeleteChatFolderDialog__DeleteButton": {
     "messageformat": "ಅಳಿಸಿ"
-  },
-  "icu:Preferences__ChatsPage__DeleteChatFolderDialog__CancelButton": {
-    "messageformat": "ರದ್ದುಮಾಡಿ"
   },
   "icu:Preferences__ChatFoldersPage__Title": {
     "messageformat": "ಚಾಟ್ ಫೋಲ್ಡರ್ ಗಳು"
@@ -1625,6 +1787,9 @@
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__Search__Placeholder": {
     "messageformat": "ಹುಡುಕಿ"
   },
+  "icu:Preferences__EditChatFolderPage__SelectChatsDialog__NoChats": {
+    "messageformat": "ಯಾವುದೇ ಚಾಟ್‌ಗಳಿಲ್ಲ"
+  },
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__ChatTypesSection__Title": {
     "messageformat": "ಚಾಟ್ ವಿಧಾನಗಳು"
   },
@@ -1670,9 +1835,6 @@
   "icu:Preferences__EditChatFolderPage__DeleteChatFolderDialog__DeleteButton": {
     "messageformat": "ಅಳಿಸಿ"
   },
-  "icu:Preferences__EditChatFolderPage__DeleteChatFolderDialog__CancelButton": {
-    "messageformat": "ರದ್ದುಮಾಡಿ"
-  },
   "icu:Preferences__EditChatFolderPage__SaveChangesFolderDialog__Title": {
     "messageformat": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಬೇಕೇ?"
   },
@@ -1690,6 +1852,30 @@
   },
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "ಸೀಲ್ ಮಾಡಿದ ಕಳುಹಿಸುವವರು"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "ಯಾರಿಂದಲೂ ಅನುಮತಿಸಿ"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "ಸಂಪರ್ಕಗಳಲ್ಲದವರು ಮತ್ತು ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ನೀವು ಹಂಚಿಕೊಳ್ಳದ ಜನರಿಂದ ಒಳಬರುವ ಸಂದೇಶಗಳಿಗಾಗಿ ಸೀಲ್ಡ್ ಸೆಂಡರ್ ಸಕ್ರಿಯಗೊಳಿಸಿ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
+  },
+  "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
+    "messageformat": "ಸ್ಟೇಟಸ್ ಐಕಾನ್ ತೋರಿಸಿ"
+  },
+  "icu:Preferences__PrivacyPage__ShowStatusIcon__Description": {
+    "messageformat": "ಸೀಲ್ ಮಾಡಿದ ಸೆಂಡರ್ ಬಳಸಿಕೊಂಡು ಡೆಲಿವರಿಯಾದಾಗ ಮೆಸೇಜ್‌ ವಿವರಗಳಲ್ಲಿ ಐಕಾನ್ ಅನ್ನು ತೋರಿಸಿ."
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__Label": {
+    "messageformat": "ಸ್ವಯಂಚಾಲಿತ ಕೀ ದೃಢೀಕರಣ"
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
+    "messageformat": "ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, Signal 1:1 ಚಾಟ್‌ಗಳ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದೃಢೀಕರಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತದೆ."
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
   },
   "icu:initialSync": {
     "messageformat": "ಸಂಪರ್ಕಗಳು ಮತ್ತು ಗ್ರೂಪ್‌ಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
@@ -1841,6 +2027,27 @@
   "icu:CallingButton--more-options": {
     "messageformat": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"
   },
+  "icu:CallingParticipantMenu__MuteAudio": {
+    "messageformat": "ಆಡಿಯೊ ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "icu:CallingParticipantMenu__UnmuteAudio": {
+    "messageformat": "ಆಡಿಯೊ ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "icu:CallingParticipantMenu__ViewProfile": {
+    "messageformat": "ಪ್ರೊಫೈಲ್ ವೀಕ್ಷಿಸಿ"
+  },
+  "icu:CallingParticipantMenu__GoToChat": {
+    "messageformat": "ಚಾಟ್‌ಗೆ ಹೋಗಿ"
+  },
+  "icu:CallingParticipantMenu__RemoveFromCall": {
+    "messageformat": "ಕರೆಯಿಂದ ತೆಗೆದುಹಾಕಿ"
+  },
+  "icu:CallingParticipantListItem__ContextMenuButton": {
+    "messageformat": "ಇನ್ನಷ್ಟು ಕ್ರಮಗಳು"
+  },
+  "icu:CallingParticipantListItem__Presenting": {
+    "messageformat": "ಪ್ರೆಸೆಂಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
   "icu:CallingPendingParticipants__ApproveUser": {
     "messageformat": "ಸೇರುವ ವಿನಂತಿಯನ್ನು ಅನುಮೋದಿಸಿ"
   },
@@ -1879,9 +2086,6 @@
   },
   "icu:CallingRaisedHandsList__Title": {
     "messageformat": "{count, plural, one {{count,number} ಕೈ ಎತ್ತಿದರು} other {{count,number} ಕೈಗಳನ್ನು ಎತ್ತಿದರು}}"
-  },
-  "icu:CallingRaisedHandsList__TitleHint": {
-    "messageformat": "(ಮೊದಲಿನಿಂದ ಕೊನೆಯವರೆಗೆ)"
   },
   "icu:CallingReactions--me": {
     "messageformat": "ನೀವು"
@@ -2072,6 +2276,39 @@
   "icu:deleteAllDataProgress": {
     "messageformat": "ಡಿಸ್‌ಕನೆಕ್ಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ ಮತ್ತು ಎಲ್ಲ ಡೇಟಾ ಅಳಿಸಲಾಗುತ್ತಿದೆ…"
   },
+  "icu:deleteAccountHeader": {
+    "messageformat": "ಖಾತೆಯನ್ನು ಅಳಿಸಿ"
+  },
+  "icu:deleteAccountExplanation": {
+    "messageformat": "ಇದು ನಿಮ್ಮ ಖಾತೆಯ ಮಾಹಿತಿ, ಪ್ರೊಫೈಲ್ ಮತ್ತು ನಿಮ್ಮ ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ನಿಮ್ಮನ್ನು ಎಲ್ಲಾ Signal ಗುಂಪುಗಳಿಂದಲೂ ತೆಗೆಯಲಾಗುತ್ತದೆ."
+  },
+  "icu:deleteAccountButton": {
+    "messageformat": "ಖಾತೆಯನ್ನು ಅಳಿಸಿ"
+  },
+  "icu:deleteAccountDialogHeader": {
+    "messageformat": "ಖಾತೆಯನ್ನು ಅಳಿಸಬೇಕೆ?"
+  },
+  "icu:deleteAccountDialogBody": {
+    "messageformat": "ಇದು ನಿಮ್ಮ ಖಾತೆಯ ಮಾಹಿತಿ, ಪ್ರೊಫೈಲ್ ಮತ್ತು ನಿಮ್ಮ ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ನಿಮ್ಮನ್ನು ಎಲ್ಲಾ Signal ಗುಂಪುಗಳಿಂದಲೂ ತೆಗೆಯಲಾಗುತ್ತದೆ. ಈ ಪ್ರಕ್ರಿಯೆ ಪೂರ್ಣಗೊಂಡ ಬಳಿಕ ಈ ಆ್ಯಪ್ ಮುಚ್ಚುತ್ತದೆ."
+  },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "ಖಾತೆಯನ್ನು ಅಳಿಸಿ"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "ಇದು ನಿಮ್ಮ ಖಾತೆಯ ಮಾಹಿತಿ, ಪ್ರೊಫೈಲ್ ಮತ್ತು ನಿಮ್ಮ ಎಲ್ಲಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ನಿಮ್ಮನ್ನು ಎಲ್ಲಾ Signal ಗುಂಪುಗಳಿಂದಲೂ ತೆಗೆಯಲಾಗುತ್ತದೆ."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "ದೇಶದ ಕೋಡ್"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "ಫೋನ್ ಸಂಖ್ಯೆ"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "ಅಳಿಸಿ"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "Signal Desktop ನ ಹಿಂದಿನ ಇನ್‌ಸ್ಟಾಲೇಶನ್‌ನಿಂದ ಹಳೆಯ ಡೇಟಾವನ್ನು ನೀವು ಹೊಂದಿದ್ದೀರಿ. ಮುಂದುವರಿಯಲು ನೀವು ಆಯ್ಕೆ ಮಾಡಿಕೊಂಡರೆ, ಇದನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಶೂನ್ಯದಿಂದ ಆರಂಭವಾಗುತ್ತದೆ."
   },
@@ -2105,6 +2342,18 @@
   "icu:deleteFailed": {
     "messageformat": "ಅಳಿಸುವಿಕೆ ವಿಫಲವಾಗಿದೆ"
   },
+  "icu:deleteFailedClickForDetails": {
+    "messageformat": "ಅಳಿಸುವಿಕೆ ವಿಫಲವಾಗಿದೆ, ವಿವರಗಳಿಗಾಗಿ ಕ್ಲಿಕ್ ಮಾಡಿ"
+  },
+  "icu:retryDeleteForEveryone--title": {
+    "messageformat": "ವಿಫಲವಾದ ಅಳಿಸುವಿಕೆಯನ್ನು ಮರುಪ್ರಯತ್ನಿಸಬೇಕೇ?"
+  },
+  "icu:retryDeleteForEveryone--body": {
+    "messageformat": "ಮೆಸೇಜ್ ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ. ನಿಮ್ಮ ಕನೆಕ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:retryDeleteForEveryone--tryAgain": {
+    "messageformat": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+  },
   "icu:editFailed": {
     "messageformat": "ಎಡಿಟ್ ವಿಫಲವಾಗಿದೆ, ವಿವರಗಳಿಗಾಗಿ ಕ್ಲಿಕ್ ಮಾಡಿ"
   },
@@ -2114,8 +2363,8 @@
   "icu:partiallySent": {
     "messageformat": "ಭಾಗಶಃ ಕಳುಹಿಸಲಾಗಿದೆ, ವಿವರಗಳಿಗೆ ಕ್ಲಿಕ್ ಮಾಡಿ"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "ಭಾಗಶಃ ಅಳಿಸಲಾಗಿದೆ, ಮರುಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ"
+  "icu:partiallyDeleted--clickForDetails": {
+    "messageformat": "ಭಾಗಶಃ ಅಳಿಸಲಾಗಿದೆ, ವಿವರಗಳಿಗಾಗಿ ಕ್ಲಿಕ್ ಮಾಡಿ"
   },
   "icu:expiredWarning": {
     "messageformat": "Signal ಡೆಸ್ಕ್ಟಾಪ್ ಈ ಆವೃತ್ತಿಯ ಅವಧಿ ಮುಗಿದಿದೆ. ಸಂದೇಶ ಮುಂದುವರೆಸಲು ಹೊಸ ಆವೃತ್ತಿಗೆ ಅಪ್ಗ್ರೇಡ್ ಮಾಡಿ."
@@ -2134,9 +2383,6 @@
   },
   "icu:syncNow": {
     "messageformat": "ಈಗ ಆಮದು ಮಾಡಿ"
-  },
-  "icu:syncing": {
-    "messageformat": "ಆಮದು ಮಾಡಲಾಗುತ್ತಿದೆ..."
   },
   "icu:syncFailed": {
     "messageformat": "ಆಮದು ವಿಫಲವಾಗಿದೆ. ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಹೊಂದಿರುವ ಬಗ್ಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
@@ -2216,9 +2462,6 @@
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "ಕಾಲ್ ಧ್ವನಿಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ"
   },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "ಕಾಲ್‌ಗಳಿಗೆ ನೊಟಿಫಿಕೇಶನ್‌ಗಳನ್ನು ತೋರಿಸಿ"
-  },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "ಇನ್‌ಕಮಿಂಗ್ ಕಾಲ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
   },
@@ -2230,9 +2473,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ ದೃಢೀಕರಿಸಿ"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "ಸುರಕ್ಷತೆ ಸಂಖ್ಯೆ ಬದಲಾಗಿದೆ"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆಯ ಬದಲಾವಣೆಗಳು"
@@ -2251,6 +2491,9 @@
   },
   "icu:ConversationDetails--support-center": {
     "messageformat": "ಬೆಂಬಲ ಕೇಂದ್ರ"
+  },
+  "icu:ConversationDetails__GroupTerminatedBanner": {
+    "messageformat": "ಈ ಗುಂಪು ಕೊನೆಗೊಂಡಿದೆ"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "ಸುರಕ್ಷತಾ ಸಂಖ್ಯೆ ವೀಕ್ಷಿಸಿ"
@@ -2316,7 +2559,16 @@
     "messageformat": "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
+  },
+  "icu:ToastManager__CannotAddMemberLabel": {
+    "messageformat": "ಈ ಗುಂಪಿನಲ್ಲಿ ಅಡ್ಮಿನ್‌ಗಳು ಮಾತ್ರ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಸೇರಿಸಬಹುದು."
+  },
+  "icu:Toast--viewOnceEnabled": {
+    "messageformat": "ಒಮ್ಮೆ ವೀಕ್ಷಿಸಿ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "icu:Toast--viewOnceDisabled": {
+    "messageformat": "ಒಮ್ಮೆ ವೀಕ್ಷಿಸಿ ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
   },
   "icu:ToastManager__CannotEditMessage_24": {
     "messageformat": "ನೀವು ಈ ಮೆಸೇಜ್ ಕಳುಹಿಸಿದ 24 ಗಂಟೆಗಳ ಒಳಗೆ ಮಾತ್ರ ಎಡಿಟ್‌ಗಳು ಅನ್ವಯಿಸಬಹುದು."
@@ -2390,6 +2642,12 @@
   "icu:unlinked": {
     "messageformat": "ಲಿಂಕ್‌ ಮಾಡಿಲ್ಲ"
   },
+  "icu:unregisteredWarning": {
+    "messageformat": "ಮರು-ನೋಂದಣಿ ಮಾಡಲು ಮತ್ತು ಮೆಸೇಜ್ ಮಾಡುವುದನ್ನು ಮುಂದುವರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ. ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನೀವು ಬೇರೆ ಸಾಧನದಲ್ಲಿ Signal ನೊಂದಿಗೆ ನೋಂದಾಯಿಸಿರುವುದರಿಂದ ಸಿಗ್ನಲ್ ಡೆಸ್ಕ್‌ಟಾಪ್ ನೋಂದಣಿ ರದ್ದಾಗಿರುವ ಸಾಧ್ಯತೆಯಿದೆ."
+  },
+  "icu:unregistered": {
+    "messageformat": "ಇನ್ನು ನೋಂದಣಿ ಇರುವುದಿಲ್ಲ"
+  },
   "icu:autoUpdateNewVersionTitle": {
     "messageformat": "ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ"
   },
@@ -2422,6 +2680,27 @@
   },
   "icu:youUpdatedTheGroup": {
     "messageformat": "ನೀವು ಗುಂಪನ್ನು ನವೀಕರಿಸಿದ್ದೀರಿ."
+  },
+  "icu:collapsedGroupUpdates": {
+    "messageformat": "{count, plural, one {{count,number} ಗುಂಪು ಅಪ್‌ಡೇಟ್} other {{count,number} ಗುಂಪು ಅಪ್‌ಡೇಟ್‌ಗಳು}}"
+  },
+  "icu:multidayCollapse__container": {
+    "messageformat": "{containerDescription} · {dayCountSummary}"
+  },
+  "icu:multidayCollapse__dayCountSummary": {
+    "messageformat": "{dayCount, plural, one {{dayCount,number} ದಿನ} other {{dayCount,number} ದಿನಗಳು}}"
+  },
+  "icu:collapsedChatUpdates": {
+    "messageformat": "{count, plural, one {{count,number} ಚಾಟ್ ಅಪ್‌ಡೇಟ್} other {{count,number} ಚಾಟ್ ಅಪ್‌ಡೇಟ್‌ಗಳು}}"
+  },
+  "icu:collapsedTimerChanges": {
+    "messageformat": "{count, plural, one {{count,number} ಕಣ್ಮರೆಯಾಗುವ ಟೈಮರ್ ಬದಲಾವಣೆ · {endingState}} other {{count,number} ಕಣ್ಮರೆಯಾಗುವ ಮೆಸೇಜ್ ಟೈಮರ್ ಬದಲಾವಣೆಗಳು · {endingState}}}"
+  },
+  "icu:collapsedTimerChanges--disabled": {
+    "messageformat": "{count, plural, one {{count,number} ಕಣ್ಮರೆಯಾಗುವ ಟೈಮರ್ ಬದಲಾವಣೆ · ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ} other {{count,number} ಕಣ್ಮರೆಯಾಗುವ ಮೆಸೇಜ್ ಟೈಮರ್ ಬದಲಾವಣೆಗಳು · ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ}}"
+  },
+  "icu:collapsedCallEvents": {
+    "messageformat": "{count, plural, one {{count,number} ಕಾಲ್ ಇವೆಂಟ್} other {{count,number} ಕಾಲ್ ಇವೆಂಟ್‌ಗಳು}}"
   },
   "icu:updatedGroupAvatar": {
     "messageformat": "ಗ್ರೂಪ್ ಅವತಾರ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ."
@@ -2501,8 +2780,14 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "ಈ ಸಂದೇಶವನ್ನು ಅಳಿಸಲಾಗಿದೆ."
+  "icu:message--deletedByAdmin": {
+    "messageformat": "ಅಡ್ಮಿನ್ {admin} ಈ ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಿದ್ದಾರೆ"
+  },
+  "icu:message--deletedForEveryone--incoming": {
+    "messageformat": "{name} ಈ ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಿದ್ದಾರೆ"
+  },
+  "icu:message--deletedForEveryone--outgoing": {
+    "messageformat": "ನೀವು ಈ ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಿದ್ದೀರಿ"
   },
   "icu:message--attachmentTooBig--one": {
     "messageformat": "ಪ್ರದರ್ಶಿಸಲು ಲಗತ್ತು ತೀರಾ ದೊಡ್ಡದಾಗಿದೆ."
@@ -2539,6 +2824,12 @@
   },
   "icu:message--donation--preview--sent": {
     "messageformat": "ನೀವು {recipient} ಅವರಿಗಾಗಿ ದೇಣಿಗೆ ನೀಡಿದ್ದೀರಿ"
+  },
+  "icu:message--pinned--preview--received": {
+    "messageformat": "{sender} ಮೆಸೇಜ್ ಅನ್ನು ಪಿನ್ ಮಾಡಿದ್ದಾರೆ"
+  },
+  "icu:message--pinned--preview--sent": {
+    "messageformat": "ನೀವು ಒಂದು ಮೆಸೇಜ್ ಅನ್ನು ಪಿನ್ ಮಾಡಿದ್ದೀರಿ"
   },
   "icu:message--donation": {
     "messageformat": "ದೇಣಿಗೆ"
@@ -2579,14 +2870,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾಗದು"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "ಲಭ್ಯವಿದೆ"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "ಯಾವುದೇ ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್‌ಗಳು ಇಲ್ಲವೇ, ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಲು ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ಸೇರಿಸಿ."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "ಸ್ಥಾಪಿಸಲಾಗಿದೆ"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "ಇಲ್ಲ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಸ್ಥಾಪಿಸಲಾಗಿದೆ"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ಸೇರಿಸಿ"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal ಕಲಾವಿದ ಸರಣಿ"
@@ -2594,14 +2882,17 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal ಆರ್ಟಿಸ್ಟ್ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "ಸ್ಟಿಕ್ಕರ್‌ಗಳು ನೀವು ಸ್ವೀಕರಿಸಲಾಗಿದೆ"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಂಡಿರುವುದು"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಒಳಬರುವ ಸಂದೇಶಗಳಿಂದ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "ನೀವು ಯಾರಿಂದಲಾದರೂ ಸ್ಟಿಕ್ಕರ್ ಸ್ವೀಕರಿಸಿದರೆ, ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ಸ್ಥಾಪಿಸಿ"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "ಸ್ಥಾಪಿಸಲಾಗಿದೆ"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "ಅನ್‌‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ"
@@ -2609,11 +2900,113 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "ನೀವು ಇನ್ನು ಮೂಲ ಸಂದೇಶವನ್ನು ಹೊಂದಿಲ್ಲದಿದ್ದರೆ ಈ ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಅನ್ನು ನೀವು ಪುನಃ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ತೆಗೆದುಹಾಕಬೇಕೇ?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "ಇದು ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ. ಲಿಂಕ್ ಅಥವಾ ಸ್ಟಿಕ್ಕರ್ ಮೆಸೇಜ್ ಇಲ್ಲದೆ ನೀವು ಅದನ್ನು ಮತ್ತೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "ತೆಗೆದುಹಾಕಿ"
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "ಎಲ್ಲವೂ"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "ನನ್ನ ಸ್ಟಿಕ್ಕರ್‌ಗಳು"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಮರೆಮಾಡಬೇಕೇ?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "ಇದು ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ. ಲಿಂಕ್ ಅಥವಾ ಸ್ಟಿಕ್ಕರ್ ಮೆಸೇಜ್ ಇಲ್ಲದೆ ನೀವು ಅದನ್ನು ಮತ್ತೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "ಅಡಗಿಸಿ"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "ಸೇರಿಸಿ"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "ತೆಗೆದುಹಾಕಿ"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "ಅಡಗಿಸಿ"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಮರುಕ್ರಮಗೊಳಿಸಲು ಡ್ರ್ಯಾಗ್ ಮಾಡಿ"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal ಕಲಾವಿದ ಸರಣಿ ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್‌ಗಳು"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "ಸ್ವೀಕರಿಸಲಾದ ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್‌ಗಳು"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾದ ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್‌ಗಳು"
+  },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್"
   },
   "icu:stickers--StickerPreview--Error": {
     "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ತೆರೆಯುವಲ್ಲಿ ದೋಷ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:stickers--StickerPreview--Install": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ಸೇರಿಸಿ"
+  },
+  "icu:stickers--StickerPreview--Remove": {
+    "messageformat": "ತೆಗೆದುಹಾಕಿ"
+  },
+  "icu:stickers--StickerPreview--Link": {
+    "messageformat": "ಲಿಂಕ್"
+  },
+  "icu:stickers--StickerPreview--LinkCopied": {
+    "messageformat": "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ"
+  },
+  "icu:stickers--StickerPreview--StickerCount": {
+    "messageformat": "{count, plural, one {{count,number} ಸ್ಟಿಕ್ಕರ್} other {{count,number} ಸ್ಟಿಕ್ಕರ್‌ಗಳು}}"
+  },
+  "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
+    "messageformat": "ಎಮೋಜಿ ಇಲ್ಲದ ಸ್ಟಿಕ್ಕರ್"
+  },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ವಿವರಗಳನ್ನು ನೋಡಿ"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ವಿವರಗಳು"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ"
+  },
+  "icu:stickers--StickerPackLinkPreviewDescription": {
+    "messageformat": "{author} ಅವರಿಂದ ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಅನ್ನು ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಅನ್ನು ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಅನ್ನು ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಲು ಅದರ ಮೇಲೆ ರೈಟ್-ಕ್ಲಿಕ್ ಮಾಡಿ"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {ಮೆಚ್ಚಿನವುಗಳಿಗೆ ನೀವು {count,number} ಸ್ಟಿಕ್ಕರ್ ಅನ್ನು ಮಾತ್ರ ಸೇರಿಸಬಹುದು} other {ಮೆಚ್ಚಿನವುಗಳಿಗೆ ನೀವು {count,number} ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ಮಾತ್ರ ಸೇರಿಸಬಹುದು}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಅನ್ನು ಮರೆಮಾಡಲಾಗಿದೆ"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "ರದ್ದುಗೊಳಿಸಿ"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್ ಮರೆಮಾಡುವುದನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ"
+  },
+  "icu:stickers--ViewPack": {
+    "messageformat": "ಪ್ಯಾಕ್ ವೀಕ್ಷಿಸಿ"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "ಎಮೋಜಿ"
@@ -2720,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ಯಾಕ್‌ಗಳು"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳು"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "ಇತ್ತೀಚೆಗೆ ಬಳಸಲಾಗಿದೆ"
   },
@@ -2732,20 +3128,29 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "ಇತ್ತೀಚೆಗೆ ಬಳಸಲಾಗಿದೆ"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳು"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "ವೈಶಿಷ್ಟ್ಯಗೊಳಿಸಲಾಗಿದೆ"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "ಯಾವುದೇ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ"
   },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ"
+  },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಪ್ರಿವ್ಯೂ"
   },
-  "icu:FunPanelGifs__SearchLabel--Tenor": {
-    "messageformat": "Tenor ಮೂಲಕ GIF ಗಳನ್ನು ಹುಡುಕಿ"
+  "icu:FunPanelGifs__SearchLabel": {
+    "messageformat": "GIFಗಳನ್ನು ಹುಡುಕಿ"
   },
-  "icu:FunPanelGifs__SearchPlaceholder--Tenor": {
-    "messageformat": "Tenor ನಲ್ಲಿ ಹುಡುಕಿ"
+  "icu:FunPanelGifs__SearchPlaceholder": {
+    "messageformat": "GIFಗಳನ್ನು ಹುಡುಕಿ"
   },
   "icu:FunPanelGifs__SubNavLabel": {
     "messageformat": "GIF ವರ್ಗಗಳು"
@@ -2792,8 +3197,8 @@
   "icu:FunPanelGifs__LightboxDialog__Label": {
     "messageformat": "GIF ಪ್ರಿವ್ಯೂ"
   },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "ಶೋಧ ತೆರವುಗೊಳಿಸಿ"
+  "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
+    "messageformat": "GIPHY ಯಿಂದ ನಡೆಸಲಾಗುತ್ತಿದೆ"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "ಸ್ಕಿನ್ ಟೋನ್"
@@ -2824,6 +3229,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "ಸ್ಟಿಕ್ಕರ್ ಸೇರಿಸಿ"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "ಉತ್ತರಿಸಿ"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "ಕಳುಹಿಸಿ"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "ಸ್ಟಿಕ್ಕರ್"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "ರದ್ದುಮಾಡಿ"
@@ -2870,8 +3287,8 @@
   "icu:Message--tap-to-view--incoming--expired-toast": {
     "messageformat": "ನೀವು ಈಗಾಗಲೇ ಈ ಸಂದೇಶವನ್ನು ವೀಕ್ಷಿಸಿದ್ದೀರಿ."
   },
-  "icu:Message--tap-to-view--outgoing--expired-toast": {
-    "messageformat": "ನಿಮ್ಮ ಚಾಟ್ ಇತಿಹಾಸದಲ್ಲಿ ಏಕ ವೀಕ್ಷಣೆ ಮೆಸೇಜ್‌ಗಳನ್ನು ಸಂಗ್ರಹಿಸಲಾಗಿಲ್ಲ."
+  "icu:Message--tap-to-view--outgoing--expired-toast-2": {
+    "messageformat": "ಒಂದು ಬಾರಿ ವೀಕ್ಷಿಸಿ ಮೀಡಿಯಾವನ್ನು ಕಳುಹಿಸಿದ ನಂತರ ಅಳಿಸಲಾಗುತ್ತದೆ"
   },
   "icu:Message--tap-to-view--video": {
     "messageformat": "ಏಕ ವೀಕ್ಷಣೆ ವೀಡಿಯೊ"
@@ -3080,6 +3497,9 @@
   "icu:Keyboard--toggle-preview": {
     "messageformat": "ವಿಸ್ತಿರಿಸಿದ ಪ್ರಿವ್ಯೂ ಆನ್ ಅಥವಾ ಆಫ್ ಅನ್ನು ಟಾಗಲ್ ಮಾಡಿ"
   },
+  "icu:Keyboard--toggle-raise-hand": {
+    "messageformat": "ನಿಮ್ಮ ಕೈ ಮೇಲೆತ್ತಿ ಅಥವಾ ಕೆಳಗಿಳಿಸಿ (ಗುಂಪು ಕರೆಗಳು ಮಾತ್ರ)"
+  },
   "icu:Keyboard--accept-video-call": {
     "messageformat": "ವೀಡಿಯೋದೊಂದಿಗೆ ಕರೆಗೆ ಉತ್ತರಿಸಿ (ವೀಡಿಯೋ ಕರೆಗಳು ಮಾತ್ರ)"
   },
@@ -3137,17 +3557,38 @@
   "icu:ReactionsViewer--all": {
     "messageformat": "ಎಲ್ಲಾ"
   },
-  "icu:SafetyTipsModal__Title": {
+  "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "ಸುರಕ್ಷತಾ ಸಲಹೆಗಳು"
   },
-  "icu:SafetyTipsModal__Description": {
-    "messageformat": "ನಿಮಗೆ ಪರಿಚಯವಿಲ್ಲದವರಿಂದ ಮೆಸೇಜ್ ವಿನಂತಿಗಳನ್ನು ಸ್ವೀಕರಿಸುವಾಗ ಎಚ್ಚರವಹಿಸಿ. ಇವುಗಳ ಬಗ್ಗೆ ಎಚ್ಚರವಹಿಸಿ:"
+  "icu:SafetyTipsModal__TipTitle--SignalChat": {
+    "messageformat": "Signal ನ ಚಾಟ್‌ಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಡಿ"
   },
-  "icu:SafetyTipsModal__TipTitle--Fake": {
-    "messageformat": "ನಕಲಿ ಹೆಸರುಗಳು ಮತ್ತು ಖಾತೆಗಳು"
+  "icu:SafetyTipsModal__TipDescription--SignalChat": {
+    "messageformat": "Signal ಎಂದಿಗೂ ನಿಮ್ಮ ನೋಂದಣಿ ಕೋಡ್, ಪಿನ್ ಅಥವಾ ರಿಕವರ್ ಕೀ ಗಾಗಿ ಮೆಸೇಜ್ ಕಳುಹಿಸುವುದಿಲ್ಲ. Signal ಎಂದು ಸೋಗುಹಾಕುವ ಚಾಟ್‌ಗೆ ಎಂದಿಗೂ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಡಿ."
   },
-  "icu:SafetyTipsModal__TipDescription--Fake": {
-    "messageformat": "ನಿಮ್ಮ ನೋಂದಣಿ ಕೋಡ್ ಅಥವಾ PIN ಗಾಗಿ Signal ನಿಮ್ಮನ್ನು ಎಂದಿಗೂ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ. ಇತರರಂತೆ ಸೋಗುಹಾಕುವ ವಿನಂತಿಗಳ ಬಗ್ಗೆ ಜಾಗರೂಕರಾಗಿರಿ. ಪ್ರೊಫೈಲ್ ಹೆಸರುಗಳನ್ನು ಅವುಗಳ ಖಾತೆದಾರರು ಆಯ್ಕೆಮಾಡುತ್ತಾರೆ ಮತ್ತು ಅವುಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ."
+  "icu:SafetyTipsModal__TipTitle--NamesAndPhotos": {
+    "messageformat": "ಹೆಸರುಗಳು ಮತ್ತು ಫೋಟೋಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"
+  },
+  "icu:SafetyTipsModal__TipDescription--NamesAndPhotos": {
+    "messageformat": "\"ಹೆಸರು ದೃಢೀಕರಿಸಲಾಗಿಲ್ಲ\" ಎಂಬ ಸೂಚನೆಗಾಗಿ ನೋಡಿ. ಪ್ರತಿಯೊಬ್ಬರೂ Signal ನಲ್ಲಿ ತಮ್ಮದೇ ಆದ ಪ್ರೊಫೈಲ್ ಹೆಸರನ್ನು ಸೆಟ್ ಮಾಡುತ್ತಾರೆ."
+  },
+  "icu:SafetyTipsModal__TipTitle--Scams": {
+    "messageformat": "ವಂಚನೆಗಳ ಬಗ್ಗೆ ಎಚ್ಚರದಿಂದಿರಿ"
+  },
+  "icu:SafetyTipsModal__TipDescription--Scams": {
+    "messageformat": "ನೀವು ಉತ್ತರಿಸುವಂತೆ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುವ ಅಸ್ಪಷ್ಟ ಮೆಸೇಜ್‌ಗಳನ್ನು ತಪ್ಪಿಸಿ. ಹಣಕಾಸು ಸಲಹೆಗಳು ಮತ್ತು ಅನುಮಾನಾಸ್ಪದ ವೆಬ್ ಲಿಂಕ್‌ಗಳ ಕುರಿತು ಎಚ್ಚರದಿಂದಿರಿ."
+  },
+  "icu:SafetyTipsModal__TipTitle--DontRespond": {
+    "messageformat": "Signal ನ ಚಾಟ್‌ಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಡಿ"
+  },
+  "icu:SafetyTipsModal__TipDescription--DontRespond": {
+    "messageformat": "Signal ನಿಮ್ಮ ನೋಂದಣಿ ಕೋಡ್, ಪಿನ್ ಅಥವಾ ರಿಕವರ್ ಕೀ ಗಾಗಿ ಎಂದಿಗೂ ಮೆಸೇಜ್ ಕಳುಹಿಸುವುದಿಲ್ಲ. Signal ಅಥವಾ Signal ಬೆಂಬಲ ಎಂದು ಸೋಗುಹಾಕುವ ಚಾಟ್‌ಗಳಿಗೆ ಉತ್ತರಿಸಬೇಡಿ. ಕೆಟ್ಟವರು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಸ್ವಾಧೀನಪಡಿಸಿಕೊಳ್ಳಲು ನಕಲಿ ಹೆಸರುಗಳನ್ನು ಸೆಟಪ್ ಮಾಡುತ್ತಾರೆ."
+  },
+  "icu:SafetyTipsModal__TipTitle--ReviewNames": {
+    "messageformat": "ಹೆಸರುಗಳು ಮತ್ತು ಫೋಟೋಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"
+  },
+  "icu:SafetyTipsModal__TipDescription--ReviewNames": {
+    "messageformat": "\"ಹೆಸರು ದೃಢೀಕರಿಸಲಾಗಿಲ್ಲ\" ಎಂಬ ಸೂಚನೆಗಾಗಿ ನೋಡಿ. ಪ್ರತಿಯೊಬ್ಬರೂ Signal ನಲ್ಲಿ ತಮ್ಮದೇ ಆದ ಪ್ರೊಫೈಲ್ ಹೆಸರು ಮತ್ತು ಫೋಟೋವನ್ನು ಸೆಟ್ ಮಾಡುತ್ತಾರೆ. ಹೊಸ ವಿನಂತಿಯು ಯಾರಿಂದ ಬಂದಿದೆ ಎಂದು ನಿಮಗೆ ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ ಅದನ್ನು ನಿರ್ಲಕ್ಷಿಸುವುದು ಸುರಕ್ಷಿತ."
   },
   "icu:SafetyTipsModal__TipTitle--Crypto": {
     "messageformat": "ಕ್ರಿಪ್ಟೊ ಅಥವಾ ಹಣದ ಹಗರಣಗಳು"
@@ -3161,11 +3602,11 @@
   "icu:SafetyTipsModal__TipDescription--Vague": {
     "messageformat": "ಸ್ಪ್ಯಾಮರ್‌ಗಳು ಅನೇಕವೇಳೆ ನಿಮ್ಮ ಗಮನ ಸೆಳೆಯಲು \"ಹಾಯ್\" ಎಂಬಂತಹ ಸರಳ ಮೆಸೇಜ್‌ಗಳೊಂದಿಗೆ ಆರಂಭ ಮಾಡುತ್ತಾರೆ. ನೀವು ಪ್ರತಿಕ್ರಿಯಿಸಿದರೆ ಅವರು ಇನ್ನಷ್ಟು ಮುಂದುವರಿಯುತ್ತಾರೆ."
   },
-  "icu:SafetyTipsModal__TipTitle--Links": {
-    "messageformat": "ಲಿಂಕ್‌ಗಳಿರುವ ಮೆಸೇಜ್‌ಗಳು"
-  },
   "icu:SafetyTipsModal__TipDescription--Links": {
     "messageformat": "ಅಪರಿಚಿತರು ಕಳುಹಿಸಿದ ವೆಬ್‌ಸೈಟ್‌ಗಳಿಗೆ ಲಿಂಕ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ಮೆಸೇಜ್‌ಗಳ ಬಗ್ಗೆ ಎಚ್ಚರವಹಿಸಿ. ನೀವು ವಿಶ್ವಾಸವಿಡದವರಿಂದ ಪಡೆದ ಲಿಂಕ್‌ಗಳನ್ನು ಎಂದೂ ತೆರೆಯಬೇಡಿ."
+  },
+  "icu:SafetyTipsModal__TipTitle--Links-v2": {
+    "messageformat": "ವೆಬ್ ಲಿಂಕ್‌ಗಳಿರುವ ಮೆಸೇಜ್‌ಗಳು"
   },
   "icu:SafetyTipsModal__TipTitle--Business": {
     "messageformat": "ನಕಲಿ ವ್ಯವಹಾರಗಳು ಮತ್ತು ಸಂಸ್ಥೆಗಳು"
@@ -3173,17 +3614,8 @@
   "icu:SafetyTipsModal__TipDescription--Business": {
     "messageformat": "ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತಿರುವ ವ್ಯವಹಾರಗಳು ಮತ್ತು ಸರಕಾರಿ ಏಜೆನ್ಸಿಗಳ ಬಗ್ಗೆ ಎಚ್ಚರವಹಿಸಿ. ಟ್ಯಾಕ್ಸ್ ಏಜೆನ್ಸಿಗಳು, ಕೊರಿಯರ್‌ಗಳು ಮತ್ತು ಇನ್ನೂ ಬೇರೆಯವುಗಳನ್ನೊಳಗೊಂಡ ಮೆಸೇಜ್‌ಗಳು ಸ್ಪ್ಯಾಮ್ ಆಗಿರಬಹುದು."
   },
-  "icu:SafetyTipsModal__DotLabel": {
-    "messageformat": "ಪುಟ {page,number} ಕ್ಕೆ ಹೋಗಿ"
-  },
-  "icu:SafetyTipsModal__Button--Previous": {
-    "messageformat": "ಹಿಂದಿನ ಸಲಹೆ"
-  },
-  "icu:SafetyTipsModal__Button--Next": {
-    "messageformat": "ಮುಂದಿನ ಸಲಹೆ"
-  },
-  "icu:SafetyTipsModal__Button--Done": {
-    "messageformat": "ಮುಗಿದಿದೆ"
+  "icu:SafetyTipsModal__Button--ViewMore": {
+    "messageformat": "ಇನ್ನಷ್ಟು ವೀಕ್ಷಿಸಿ"
   },
   "icu:MessageRequests--message-direct": {
     "messageformat": "{name} ಅವರು ನಿಮಗೆ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಲು ಹಾಗೂ ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋಟೋವನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಅನುಮತಿಸುವುದೇ? ನೀವು ಸ್ವೀಕರಿಸುವವರೆಗೂ ಅವರಿಗೆ ನೀವು ಅವರ ಸಂದೇಶಗಳನ್ನು ನೋಡಿದ್ದೀರಿ ಎನ್ನುವುದು ತಿಳಿಯುವುದಿಲ್ಲ."
@@ -3215,6 +3647,9 @@
   "icu:MessageRequests--unblock-group-confirm-body": {
     "messageformat": "ಗುಂಪಿನ ಸದಸ್ಯರು ನಿಮ್ಮನ್ನು ಪುನಃ ಈ ಗುಂಪಿಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ."
   },
+  "icu:MessageRequests--unblock-signal-confirm-body": {
+    "messageformat": "ನೀವು Signal ಅಪ್‌ಡೇಟ್‌ಗಳು ಮತ್ತು ಸುದ್ದಿಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ."
+  },
   "icu:MessageRequests--block-and-report-spam-success-toast": {
     "messageformat": "ಸ್ಪ್ಯಾಮ್ ಎಂದು ವರದಿ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ."
   },
@@ -3229,6 +3664,9 @@
   },
   "icu:MessageRequests--block-group-confirm-body": {
     "messageformat": "ನೀವು ಇನ್ನು ಮುಂದೆ ಈ ಗುಂಪಿನಿಂದ ಸಂದೇಶಗಳು ಅಥವಾ ನವೀಕರಣಗಳನ್ನು ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ, ಮತ್ತು ಸದಸ್ಯರು ನಿಮ್ಮನ್ನು ಮತ್ತೆ ಈ ಗುಂಪಿಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ."
+  },
+  "icu:MessageRequests--block-signal-confirm-body": {
+    "messageformat": "ನೀವು ಇನ್ನು Signal ಅಪ್‌ಡೇಟ್‌ಗಳು ಮತ್ತು ಸುದ್ದಿಗಳನ್ನು ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ."
   },
   "icu:MessageRequests--reportAndMaybeBlock": {
     "messageformat": "ವರದಿ ಮಾಡಿ..."
@@ -3281,11 +3719,11 @@
   "icu:MessageRequests--accept": {
     "messageformat": "ಒಪ್ಪಿಕೊಳ್ಳಿ"
   },
-  "icu:MessageRequests--accept-confirm-title": {
+  "icu:MessageRequests--accept-confirm-title-v2": {
     "messageformat": "ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸುವುದೇ?"
   },
-  "icu:MessageRequests--accept-confirm-body": {
-    "messageformat": "ವಿನಂತಿಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಪರಿಶೀಲಿಸಿ. ಪ್ರೊಫೈಲ್ ಹೆಸರುಗಳನ್ನು ಅವುಗಳ ಖಾತೆ ಮಾಲೀಕರು ಆಯ್ಕೆಮಾಡುತ್ತಾರೆ ಮತ್ತು ಅವುಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುವುದಿಲ್ಲ."
+  "icu:MessageRequests--accept-confirm-body-v2": {
+    "messageformat": "ನೀವು ವಿಶ್ವಾಸವಿಡುವ ಜನರಿಂದ ಮಾತ್ರ ವಿನಂತಿಗಳನ್ನು ಸ್ವೀಕರಿಸಿ. <bold>Signal ಎಂದಿಗೂ</bold> ನಿಮ್ಮ ನೋಂದಣಿ ಕೋಡ್, ಪಿನ್ ಅಥವಾ ರಿಕವರಿ ಕೀಗಾಗಿ ಮೆಸೇಜ್ ಕಳುಹಿಸುವುದಿಲ್ಲ."
   },
   "icu:MessageRequests--continue": {
     "messageformat": "ಮುಂದುವರಿಸಿ"
@@ -3329,17 +3767,26 @@
   "icu:ConversationHero--group-members-other-and-you": {
     "messageformat": "{remainingCount, plural, one {{member1}, {member2}, {member3} ಮತ್ತು <clickable>{remainingCount,number} ಇತರ</clickable>} other {{member1}, {member2}, {member3} ಮತ್ತು <clickable>{remainingCount,number} ಇತರರು</clickable>}}"
   },
-  "icu:ConversationHero--review-carefully": {
-    "messageformat": "ಎಚ್ಚರಿಕೆಯಿಂದ ಪರಿಶೀಲಿಸಿ"
-  },
   "icu:ConversationHero--group-names": {
     "messageformat": "<clickable>ಗುಂಪಿನ ಹೆಸರುಗಳನ್ನು</clickable> ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ"
   },
   "icu:ConversationHero--profile-names": {
     "messageformat": "<clickable>ಪ್ರೊಫೈಲ್ ಹೆಸರುಗಳನ್ನು</clickable> ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ"
   },
+  "icu:ConversationHero--name-not-verified": {
+    "messageformat": "ಹೆಸರನ್ನು ದೃಢೀಕರಿಸಲಾಗಿಲ್ಲ"
+  },
   "icu:ConversationHero--signal-official-chat": {
     "messageformat": "ಇದು Signal ನ ಅಧಿಕೃತ ಮತ್ತು ಏಕೈಕ ಚಾಟ್ ಆಗಿದೆ"
+  },
+  "icu:ConversationHero--signal-official-chat-title": {
+    "messageformat": "ಅಧಿಕೃತ ಚಾಟ್"
+  },
+  "icu:ConversationHero--signal-official-account--description": {
+    "messageformat": "Signal ನ ಏಕೈಕ ಅಧಿಕೃತ ಚಾಟ್. ಸುದ್ದಿ ಮತ್ತು ಆವೃತ್ತಿ ಟಿಪ್ಪಣಿಗಳೊಂದಿಗೆ ಅಪ್ ಟು ಡೇಟ್ ಆಗಿರಿ."
+  },
+  "icu:Timeline--signal-official-chat--chip": {
+    "messageformat": "Signal ನ ಏಕೈಕ ಅಧಿಕೃತ ಚಾಟ್."
   },
   "icu:ConversationHero--release-notes": {
     "messageformat": "ಸುದ್ದಿ ಮತ್ತು ಆವೃತ್ತಿ ಟಿಪ್ಪಣಿಗಳೊಂದಿಗೆ ಅಪ್ ಟು ಡೇಟ್ ಆಗಿರಿ."
@@ -3548,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "ಕರೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {{people,number} ಕಾಲ್‌ನಲ್ಲಿದ್ದಾರೆ} other {{people,number} ಕಾಲ್‌ನಲ್ಲಿದ್ದಾರೆ}}"
   },
@@ -3581,20 +4031,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "ಪ್ರಿವ್ಯೂವನ್ನು ಕನಿಷ್ಠಗೊಳಿಸಿ"
   },
-  "icu:calling__change-view": {
-    "messageformat": "ವೀಕ್ಷಣೆಯನ್ನು ಬದಲಾಯಿಸಿ"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "ಗ್ರಿಡ್ ವೀಕ್ಷಣೆ"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "ಸೈಡ್‌ಬಾರ್ ವೀಕ್ಷಣೆ"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "ಸ್ಪೀಕರ್ ವೀಕ್ಷಣೆ"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "ವೀಕ್ಷಣೆ ನವೀಕರಣಗೊಂಡಿದೆ"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "ಲೇಔಟ್ ಬದಲಾಯಿಸಿ"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "ಗ್ರಿಡ್"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "ಸೈಡ್‌ಬಾರ್"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "ಸ್ಪೀಕರ್"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಹಂಚಿಕೊಳ್ಳಿ"
@@ -3611,17 +4061,11 @@
   "icu:calling__SelectPresentingSourcesModal--window": {
     "messageformat": "ವಿಂಡೋ"
   },
-  "icu:calling__ParticipantInfoButton": {
-    "messageformat": "ಈ ಸಂಪರ್ಕದ ಕುರಿತು ಹೆಚ್ಚಿನ ಮಾಹಿತಿ"
-  },
   "icu:CallingAdhocCallInfo__CopyLink": {
     "messageformat": "ಕಾಲ್ ಲಿಂಕ್ ಅನ್ನು ನಕಲಿಸಿ"
   },
   "icu:CallingAdhocCallInfo__ShareViaSignal": {
     "messageformat": "Signal ಮೂಲಕ ಕಾಲ್ ಲಿಂಕ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"
-  },
-  "icu:CallingAdhocCallInfo__RemoveClient": {
-    "messageformat": "ಈ ವ್ಯಕ್ತಿಯನ್ನು ಕರೆಯಿಂದ ತೆಗೆದುಹಾಕಿ"
   },
   "icu:CallingAdhocCallInfo__RemoveClientDialogBody": {
     "messageformat": "{name} ಅವರನ್ನು ಕರೆಯಿಂದ ತೆಗೆದುಹಾಕಬೇಕೆ?"
@@ -3644,9 +4088,6 @@
   "icu:CallingAdhocCallInfo__UnknownContactInfoDialogBody": {
     "messageformat": "ಕರೆಗೆ ಸೇರುವ ಮೊದಲು ನೀವು ಫೋನ್ ಸಂಪರ್ಕಗಳ ಹೆಸರುಗಳು, ನೀವು ಇರುವ ಗ್ರೂಪ್‍ಗಳಲ್ಲಿನ ಜನರು ಅಥವಾ ನೀವು 1:1 ಚಾಟ್ ಮಾಡಿದ ಜನರನ್ನು ಮಾತ್ರ ನೋಡಬಹುದು. ನೀವು ಕರೆಗೆ ಸೇರಿದ ನಂತರ ಎಲ್ಲಾ ಹೆಸರುಗಳು ಮತ್ತು ಫೊಟೋಗಳನ್ನು ನೀವು ನೋಡುತ್ತೀರಿ."
   },
-  "icu:CallingAdhocCallInfo__UnknownContactInfoDialogOk": {
-    "messageformat": "ಅರ್ಥವಾಯಿತು"
-  },
   "icu:callingDeviceSelection__label--video": {
     "messageformat": "ವೀಡಿಯೊ"
   },
@@ -3662,29 +4103,62 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "ಡೀಫಾಲ್ಟ್"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "ಡೀಫಾಲ್ಟ್: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "ಡೀಫಾಲ್ಟ್: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "ಡೀಫಾಲ್ಟ್ ಸಂವಹನಗಳು: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ"
   },
   "icu:notMuted": {
     "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಲಾಗಿಲ್ಲ"
   },
-  "icu:muteHour": {
-    "messageformat": "ಒಂದು ಗಂಟೆ ಕಾಲ ಮ್ಯೂಟ್ ಮಾಡಿ"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "ಎಂಟು ಗಂಟೆಗಳ ಕಾಲ ಮ್ಯೂಟ್ ಮಾಡಿ"
-  },
-  "icu:muteDay": {
-    "messageformat": "ಒಂದು ದಿನದ ಕಾಲ ಮ್ಯೂಟ್ ಮಾಡಿ"
-  },
-  "icu:muteWeek": {
-    "messageformat": "ಒಂದು ವಾರ ಕಾಲ ಮ್ಯೂಟ್ ಮಾಡಿ"
-  },
-  "icu:muteAlways": {
-    "messageformat": "ಯಾವಾಗಲೂ ಮ್ಯೂಟ್ ಮಾಡಿ"
-  },
   "icu:unmute": {
     "messageformat": "ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "ಈ ಅವಧಿಗಾಗಿ ಈ ಚಾಟ್ ಅನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ…"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "1 ಗಂಟೆ"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "8 ಗಂಟೆಗಳು"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "1 ದಿನ"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "1 ವಾರ"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "ವರೆಗೆ…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "ಎಂದಿಗೂ"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "ದಿನಾಂಕವನ್ನು ಆರಿಸಿ"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "ಸಮಯವನ್ನು ಆರಿಸಿ"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "ಈ ಅವಧಿಯವರೆಗೂ ಈ ಚಾಟ್ ಅನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "ದಿನಾಂಕ"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "ಸಮಯ"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "ಎಲ್ಲಾ ಸಮಯಗಳು {timeZone} ನಲ್ಲಿವೆ"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "ಯಾವಾಗಲೂ ಮ್ಯೂಟ್ ಮಾಡಲಾಗಿದೆ"
@@ -3706,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "ಇಲ್ಲ, ಧನ್ಯವಾದಗಳು"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "ಸರಿ"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "ಮೆಸೇಜ್ ಅನ್ನು ಎಡಿಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ"
@@ -3785,11 +4256,23 @@
   "icu:GroupV2--join--requested": {
     "messageformat": "ಗುಂಪನ್ನು ಸೇರಲು ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಅಡ್ಮಿನ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ. ಅವರು ಕ್ರಮ ಕೈಗೊಂಡಾಗ ನಿಮಗೆ ಸೂಚಿಸಲಾಗುತ್ತದೆ."
   },
+  "icu:GroupV2--join--group-terminated": {
+    "messageformat": "ಈ ಗುಂಪಿಗೆ ಸೇರಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ."
+  },
   "icu:GroupV2--join--general-join-failure--title": {
     "messageformat": "ಲಿಂಕ್ ದೋಷ"
   },
   "icu:GroupV2--join--general-join-failure": {
     "messageformat": "ಗ್ರೂಪ್‌ಗೆ ಸೇರಲಾಗದು. ನಂತರ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:GroupV2--terminate-group-in-progress": {
+    "messageformat": "ಗುಂಪನ್ನು ಕೊನೆಗೊಳಿಸಲಾಗುತ್ತಿದೆ..."
+  },
+  "icu:TerminateGroupFailedModal__description": {
+    "messageformat": "ಗುಂಪನ್ನು ಕೊನೆಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಕನೆಕ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:TerminateGroupFailedModal__try-again": {
+    "messageformat": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
   },
   "icu:GroupV2--admin": {
     "messageformat": "ಅಡ್ಮಿನ್‌‌"
@@ -3866,23 +4349,41 @@
   "icu:GroupV2--access-attributes--all--unknown": {
     "messageformat": "ಗ್ರೂಪ್ ಮಾಹಿತಿಯನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಎಲ್ಲ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ಒಬ್ಬ ಅಡ್ಮಿನ್‌ ಬದಲಿಸಿದ್ದಾರೆ."
   },
-  "icu:GroupV2--access-members--admins--other": {
-    "messageformat": "{adminName} ಅವರು ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಕೇವಲ ಅಡ್ಮಿನ್‌ಗಳು\" ಎಂಬುದಕ್ಕೆ ಬದಲಿಸಿದ್ದಾರೆ."
-  },
   "icu:GroupV2--access-members--admins--you": {
     "messageformat": "ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಕೇವಲ ಅಡ್ಮಿನ್‌ಗಳು\" ಎಂಬುದಕ್ಕೆ ನೀವು ಬದಲಿಸಿದ್ದೀರಿ."
+  },
+  "icu:GroupV2--access-members--admins--other": {
+    "messageformat": "{adminName} ಅವರು ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಕೇವಲ ಅಡ್ಮಿನ್‌ಗಳು\" ಎಂಬುದಕ್ಕೆ ಬದಲಿಸಿದ್ದಾರೆ."
   },
   "icu:GroupV2--access-members--admins--unknown": {
     "messageformat": "ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಕೇವಲ ಅಡ್ಮಿನ್‌ಗಳು\" ಎಂಬುದಕ್ಕೆ ಒಬ್ಬ ಅಡ್ಮಿನ್‌ ಬದಲಿಸಿದ್ದಾರೆ."
   },
-  "icu:GroupV2--access-members--all--other": {
-    "messageformat": "{adminName} ಅವರು ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಎಲ್ಲ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ಬದಲಿಸಿದ್ದಾರೆ."
-  },
   "icu:GroupV2--access-members--all--you": {
     "messageformat": "ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಎಲ್ಲ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ನೀವು ಬದಲಿಸಿದ್ದೀರಿ."
   },
+  "icu:GroupV2--access-members--all--other": {
+    "messageformat": "{adminName} ಅವರು ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಎಲ್ಲ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ಬದಲಿಸಿದ್ದಾರೆ."
+  },
   "icu:GroupV2--access-members--all--unknown": {
     "messageformat": "ಗ್ರೂಪ್ ಸದಸ್ಯತ್ವವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು \"ಎಲ್ಲ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ಒಬ್ಬ ಅಡ್ಮಿನ್‌ ಬದಲಿಸಿದ್ದಾರೆ."
+  },
+  "icu:GroupV2--access-member-label--admins--you": {
+    "messageformat": "\"ಅಡ್ಮಿನ್‌ಗಳು ಮಾತ್ರ\" ಎಂಬುದಕ್ಕೆ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು ಎಂಬುದನ್ನು ನೀವು ಬದಲಾಯಿಸಿದ್ದೀರಿ."
+  },
+  "icu:GroupV2--access-member-label--admins--other": {
+    "messageformat": "\"ಅಡ್ಮಿನ್‌ಗಳು ಮಾತ್ರ\" ಎಂಬುದಕ್ಕೆ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು ಎಂಬುದನ್ನು {adminName} ಬದಲಾಯಿಸಿದ್ದಾರೆ."
+  },
+  "icu:GroupV2--access-member-label--admins--unknown": {
+    "messageformat": "\"ಅಡ್ಮಿನ್‌ಗಳು ಮಾತ್ರ\" ಎಂಬುದಕ್ಕೆ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು ಎಂಬುದನ್ನು ಅಡ್ಮಿನ್ ಬದಲಾಯಿಸಿದ್ದಾರೆ."
+  },
+  "icu:GroupV2--access-member-label--all--you": {
+    "messageformat": "\"ಎಲ್ಲಾ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು ಎಂಬುದನ್ನು ನೀವು ಬದಲಾಯಿಸಿದ್ದೀರಿ."
+  },
+  "icu:GroupV2--access-member-label--all--other": {
+    "messageformat": "\"ಎಲ್ಲಾ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು ಎಂಬುದನ್ನು {adminName} ಬದಲಾಯಿಸಿದ್ದಾರೆ."
+  },
+  "icu:GroupV2--access-member-label--all--unknown": {
+    "messageformat": "\"ಎಲ್ಲಾ ಸದಸ್ಯರು\" ಎಂಬುದಕ್ಕೆ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು ಎಂಬುದನ್ನು ಅಡ್ಮಿನ್ ಬದಲಾಯಿಸಿದ್ದಾರೆ."
   },
   "icu:GroupV2--access-invite-link--disabled--you": {
     "messageformat": "ಗ್ರೂಪ್‌ ಲಿಂಕ್‌ಗೆ ಅಡ್ಮಿನ್ ಅನುಮತಿಯನ್ನು ನೀವು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದ್ದೀರಿ."
@@ -4214,6 +4715,15 @@
   "icu:GroupV2--summary": {
     "messageformat": "ಈ ಗ್ರೂಪ್‌ನ ಸದಸ್ಯರು ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಬದಲಾಗಿವೆ."
   },
+  "icu:GroupV2--terminated--you": {
+    "messageformat": "ನೀವು ಗುಂಪನ್ನು ಕೊನೆಗೊಳಿಸಿದ್ದೀರಿ"
+  },
+  "icu:GroupV2--terminated--other": {
+    "messageformat": "{memberName} ಗುಂಪನ್ನು ಕೊನೆಗೊಳಿಸಿದ್ದಾರೆ"
+  },
+  "icu:GroupV2--terminated--unknown": {
+    "messageformat": "ಈ ಗುಂಪು ಕೊನೆಗೊಂಡಿದೆ"
+  },
   "icu:GroupV1--Migration--disabled--link": {
     "messageformat": "@ಉಲ್ಲೇಖಗಳು ಮತ್ತು ಅಡ್ಮಿನ್‌ಗಳಂತಹ ಹೊಸ ಫೀಚರ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಈ ಗ್ರೂಪ್ ಅನ್ನು ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ. ಈ ಗ್ರೂಪ್‌ನಲ್ಲಿ ತಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋಟೋ ಹಂಚಿಕೊಳ್ಳದ ಸದಸ್ಯರನ್ನು ಸೇರಿಕೊಳ್ಳುವಂತೆ ಆಹ್ವಾನಿಲಾಗುತ್ತದೆ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
   },
@@ -4298,29 +4808,23 @@
   "icu:ClearingData__description": {
     "messageformat": "ಇದು ಕೆಲವು ನಿಮಿಷಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದು"
   },
+  "icu:DeletingAccount__LeavingGroups__Title": {
+    "messageformat": "ಗುಂಪುಗಳನ್ನು ತೊರೆಯಲಾಗುತ್ತಿದೆ..."
+  },
+  "icu:DeletingAccount__LeavingGroups__Detail": {
+    "messageformat": "ನೀವು ಇರುವ ಗುಂಪುಗಳ ಸಂಖ್ಯೆಯನ್ನು ಅವಲಂಬಿಸಿ, ಇದು ಕೆಲವು ನಿಮಿಷಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದು"
+  },
+  "icu:DeletingAccount__DeletingData__Title": {
+    "messageformat": "ಖಾತೆಯನ್ನು ಮತ್ತು ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ..."
+  },
+  "icu:DeletingAccount__DeletingData__Detail": {
+    "messageformat": "ಬಳಕೆದಾರ ಡೇಟಾ ಅಳಿಸಲಾಗುತ್ತಿದೆ ಮತ್ತು ಆ್ಯಪ್ ಮರುಸೆಟ್ಟಿಂಗ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
   "icu:BadgeDialog__become-a-sustainer-button": {
     "messageformat": "Signal ಗೆ ದಾನ ಮಾಡಿ"
   },
-  "icu:BadgeSustainerInstructions__header": {
-    "messageformat": "Signal ಗೆ ದಾನ ಮಾಡಿ"
-  },
-  "icu:BadgeSustainerInstructions__subheader": {
-    "messageformat": "Signal ಗೆ ನಿಮ್ಮಂತಹ ಜನರೇ ಜೀವಾಳ. ಕೊಡುಗೆ ನೀಡಿ ಮತ್ತು ಒಂದು ಬ್ಯಾಡ್ಜ್‌ ಪಡೆಯಿರಿ."
-  },
-  "icu:BadgeSustainerInstructions__instructions__1": {
-    "messageformat": "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Signal ತೆರೆಯಿರಿ"
-  },
-  "icu:BadgeSustainerInstructions__instructions__2": {
-    "messageformat": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಲು ಮೇಲಿನ ಎಡಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಫೋಟೋದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ"
-  },
-  "icu:BadgeSustainerInstructions__instructions__3": {
-    "messageformat": "\"Signal ಗೆ ದೇಣಿಗೆ ನೀಡಿ\" ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಚಂದಾದಾರರಾಗಿ"
-  },
-  "icu:ProfileMovedModal__title": {
-    "messageformat": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಮೂವ್ ಮಾಡಲಾಗಿದೆ"
-  },
-  "icu:ProfileMovedModal__description": {
-    "messageformat": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ವೀಕ್ಷಿಸಲು ಮತ್ತು ಎಡಿಟ್ ಮಾಡಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ."
+  "icu:BadgeDialog__name-supports-signal": {
+    "messageformat": "{name} ಅವರು Signal ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತಾರೆ"
   },
   "icu:BackupImportScreen__title": {
     "messageformat": "ಮೆಸೇಜ್‌ಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
@@ -4412,9 +4916,6 @@
   "icu:BackupMediaDownloadCancelConfirmation__description": {
     "messageformat": "ನಿಮ್ಮ ಮೀಡಿಯಾ ಸಿಂಕ್ ಆಗುವುದನ್ನು ಪೂರ್ಣಗೊಳಿಸಿಲ್ಲ. ನೀವು ರದ್ದುಗೊಳಿಸಲು ಬಯಸಿದರೆ, ಈ ಸಾಧನವನ್ನು ಮರು-ಲಿಂಕ್ ಮಾಡುವ ಮೂಲಕ ನೀವು ಮತ್ತೆ ಸಿಂಕ್ ಮಾಡಬಹುದು. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
   },
-  "icu:BackupMediaDownloadCancelConfirmation__button-continue": {
-    "messageformat": "ಸಿಂಕ್ ಮಾಡುವುದನ್ನು ಮುಂದುವರಿಸಿ"
-  },
   "icu:BackupMediaDownloadCancelConfirmation__button-confirm-cancel": {
     "messageformat": "ಸಿಂಕ್ ಮಾಡುವುದನ್ನು ರದ್ದುಗೊಳಿಸಿ"
   },
@@ -4451,9 +4952,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "ವಿಸ್ತರಿಸಿ"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "ಫೈಲ್ ಅಟ್ಯಾಚ್ ಮಾಡಿ"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "ಫೊಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊ"
   },
@@ -4462,6 +4960,69 @@
   },
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "ಸಮೀಕ್ಷೆ"
+  },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "ಸಂಪರ್ಕ"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "ಸಂಪರ್ಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "ಹುಡುಕಿ"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "ಸಂಪರ್ಕಗಳಿಲ್ಲ"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "{searchQuery} ಗೆ ಫಲಿತಾಂಶಗಳು ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "ಸಂಪರ್ಕ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "ನೀವು ಈ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಯಾರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುತ್ತೀರೋ, ಅವರು {name} ಅವರಿಗೆ ಮೆಸೇಜ್ ಮಾಡಬಹುದು."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "ಸಂಪರ್ಕ ಕಳುಹಿಸಿ"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "ಹೆಸರು ತಿದ್ದಿ"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "ಹೆಸರು ತಿದ್ದಿ"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "ಪೂರ್ವಪ್ರತ್ಯಯ"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "ಮೊದಲ ಹೆಸರು"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "ಮಧ್ಯದ ಹೆಸರು"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "ಕೊನೆಯ ಹೆಸರು"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "ಅಂತ್ಯಪ್ರತ್ಯಯ"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "ಸಂಸ್ಥೆ"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "ಫೋಟೋ ಎಡಿಟ್ ಮಾಡಿ"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "ಸಂಪರ್ಕದ ಫೋಟೊ"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "ಡೀಫಾಲ್ಟ್ ಅವತಾರ್"
   },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಅಥವಾ ಸಮೀಕ್ಷೆಯನ್ನು ಸೇರಿಸಿ"
@@ -4490,17 +5051,26 @@
   "icu:CompositionArea__ConfirmGifSelection__ReplaceButton": {
     "messageformat": "ಬದಲಾಯಿಸಿ"
   },
+  "icu:CompositionArea--group-terminated": {
+    "messageformat": "ಗುಂಪು ಕೊನೆಗೊಂಡಿರುವುದರಿಂದ ನೀವು ಮೆಸೇಜ್‌ಗಳನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+  },
+  "icu:CompositionArea--viewOnceToggle": {
+    "messageformat": "ಒಮ್ಮೆ ವೀಕ್ಷಿಸಿ"
+  },
+  "icu:CompositionArea--viewOnceMediaPlaceholder": {
+    "messageformat": "ಒಮ್ಮೆ ವೀಕ್ಷಿಸಬಹುದಾದ ಮೀಡಿಯಾ"
+  },
   "icu:CompositionInput__editing-message": {
     "messageformat": "ಮೆಸೇಜ್ ಎಡಿಟ್ ಮಾಡಿ"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "ಬ್ಯಾಡ್ಜ್ ಎಣಿಕೆಯಲ್ಲಿ ಮ್ಯೂಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "ಅಡ್ಡಹೆಸರು"
   },
   "icu:ContactModal--rm-admin": {
     "messageformat": "ಅಡ್ಮಿನ್ ಆಗಿ ತೆಗೆದುಹಾಕಿ"
+  },
+  "icu:ContactModal--rm-admin--clear-label": {
+    "messageformat": "ಇದು ಅವರ ಸದಸ್ಯರ ಲೇಬಲ್ ಅನ್ನು ಸಹ ತೆರವುಗೊಳಿಸುತ್ತದೆ."
   },
   "icu:ContactModal--make-admin": {
     "messageformat": "ಅಡ್ಮಿನ್ ಮಾಡಿ"
@@ -4520,6 +5090,30 @@
   "icu:ContactModal--voice": {
     "messageformat": "ಧ್ವನಿ"
   },
+  "icu:ContactModal--mute-audio": {
+    "messageformat": "ಆಡಿಯೊ ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "icu:ContactModal--confirm-mute-body": {
+    "messageformat": "ನೀವು {contact} ಮ್ಯೂಟ್ ಮಾಡಲು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?"
+  },
+  "icu:ContactModal--confirm-mute-primary-button": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "icu:ContactModal--remove-from-call": {
+    "messageformat": "ಕರೆಯಿಂದ ತೆಗೆದುಹಾಕಿ"
+  },
+  "icu:GroupMemberLabelInfoModal--title": {
+    "messageformat": "ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳು"
+  },
+  "icu:GroupMemberLabelInfoModal--description": {
+    "messageformat": "ಈ ಗುಂಪಿನಲ್ಲಿ ನಿಮ್ಮನ್ನು ಅಥವಾ ನಿಮ್ಮ ಪಾತ್ರವನ್ನು ವಿವರಿಸಲು ಸದಸ್ಯರ ಲೇಬಲ್ ಬಳಸಿ. ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳು ಈ ಗುಂಪಿನೊಳಗೆ ಮಾತ್ರ ಗೋಚರಿಸುತ್ತವೆ."
+  },
+  "icu:GroupMemberLabelInfoModal--add-label": {
+    "messageformat": "ಲೇಬಲ್ ಸೆಟ್ ಮಾಡಿ"
+  },
+  "icu:GroupMemberLabelInfoModal--edit-label": {
+    "messageformat": "ನಿಮ್ಮ ಲೇಬಲ್ ಅನ್ನು ಎಡಿಟ್ ಮಾಡಿ"
+  },
   "icu:showChatColorEditor": {
     "messageformat": "ಚಾಟ್ ಬಣ್ಣ"
   },
@@ -4529,11 +5123,38 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "ಚಾಟ್‌‌ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "ಈ ಚಾಟ್ ಅನ್ನು ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಬೇಕೇ?"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "ಗುಂಪಿನ ಲಿಂಕ್"
+  },
+  "icu:ConversationDetails--member-label": {
+    "messageformat": "ಸದಸ್ಯರ ಲೇಬಲ್"
+  },
+  "icu:ConversationDetails--member-label--placeholder": {
+    "messageformat": "ನಿಮ್ಮ ಸದಸ್ಯರ ಲೇಬಲ್ ಅನ್ನು ನಮೂದಿಸಿ"
+  },
+  "icu:ConversationDetails--member-label--description": {
+    "messageformat": "ಈ ಗುಂಪಿನಲ್ಲಿ ನಿಮ್ಮನ್ನು ಅಥವಾ ನಿಮ್ಮ ಪಾತ್ರವನ್ನು ವಿವರಿಸಲು ಸದಸ್ಯರ ಲೇಬಲ್ ಅನ್ನು ಸೆಟ್ ಮಾಡಿ. ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳು ಈ ಗುಂಪಿನೊಳಗೆ ಮಾತ್ರ ಗೋಚರಿಸುತ್ತವೆ."
+  },
+  "icu:ConversationDetails--member-label--preview": {
+    "messageformat": "ಪ್ರಿವ್ಯೂ"
+  },
+  "icu:ConversationDetails--member-label--hello": {
+    "messageformat": "ನಮಸ್ಕಾರ!"
+  },
+  "icu:ConversationDetails--member-label--list-header": {
+    "messageformat": "ಲೇಬಲ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ಗುಂಪಿನ ಸದಸ್ಯರು"
+  },
+  "icu:ConversationDetails--member-label--no-members": {
+    "messageformat": "ಬೇರೆ ಯಾವುದೇ ಸದಸ್ಯರು ಲೇಬಲ್‌ಗಳನ್ನು ಹೊಂದಿಲ್ಲ"
+  },
+  "icu:ConversationDetails--member-label--error-title": {
+    "messageformat": "ಸದಸ್ಯರ ಲೇಬಲ್ ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "icu:ConversationDetails--member-label--error-generic": {
+    "messageformat": "ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:ConversationDetails--member-label--error-permissions": {
+    "messageformat": "ಈ ಗುಂಪಿನಲ್ಲಿ ಅಡ್ಮಿನ್‌ಗಳು ಮಾತ್ರ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಸೆಟ್ ಮಾಡಬಹುದು."
   },
   "icu:ConversationDetails--disappearing-messages-label": {
     "messageformat": "ಕಣ್ಮರೆಯಾಗುವ ಸಂದೇಶಗಳು"
@@ -4565,8 +5186,8 @@
   "icu:ConversationDetails--group-info-label": {
     "messageformat": "ಗ್ರೂಪ್ ಮಾಹಿತಿಯನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು"
   },
-  "icu:ConversationDetails--group-info-info": {
-    "messageformat": "ಗುಂಪಿನ ಹೆಸರು, ಫೋಟೋ, ವಿವರಣೆ ಮತ್ತು ಸಂದೇಶಗಳ ಕಣ್ಮರೆಯಾಗುವಿಕೆಯ ಸಮಯವನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು ಆಯ್ಕೆ ಮಾಡಿ."
+  "icu:ConversationDetails--group-info-info-v2": {
+    "messageformat": "ಗುಂಪಿನ ಹೆಸರು, ಫೋಟೋ, ವಿವರಣೆ, ಮಾಯವಾಗುವ ಸಂದೇಶಗಳ ಟೈಮರ್ ಮತ್ತು ಪಿನ್ ಮಾಡಿದ ಮೆಸೇಜ್‌ಗಳನ್ನು ಯಾರು ಎಡಿಟ್ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ."
   },
   "icu:ConversationDetails--add-members-label": {
     "messageformat": "ಸದಸ್ಯರನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು"
@@ -4580,17 +5201,47 @@
   "icu:ConversationDetails--announcement-info": {
     "messageformat": "ಈ ಗ್ರೂಪ್‌ಗೆ ಯಾರು ಮೆಸೇಜ್‌ಗಳನ್ನು ಕಳುಹಿಸಬಹುದು ಎಂಬುದನ್ನು ಆರಿಸಿ."
   },
+  "icu:ConversationDetails--member-label--label": {
+    "messageformat": "ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು"
+  },
+  "icu:ConversationDetails--member-label--info": {
+    "messageformat": "ಈ ಗುಂಪಿನಲ್ಲಿ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ಯಾರು ಸೇರಿಸಬಹುದು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+  },
+  "icu:ConversationDetails--label-clear-warning--title": {
+    "messageformat": "ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗುತ್ತದೆ"
+  },
+  "icu:ConversationDetails--label-clear-warning--description": {
+    "messageformat": "ಈ ಅನುಮತಿಯನ್ನು \"ಅಡ್ಮಿನ್‌ಗಳು ಮಾತ್ರ\" ಎಂಬುದಕ್ಕೆ ಬದಲಾಯಿಸುವುದರಿಂದ ಈ ಗುಂಪಿನಲ್ಲಿ ಅಡ್ಮಿನ್ ಅಲ್ಲದವರು ಸೆಟ್ ಮಾಡಿರುವ ಸದಸ್ಯರ ಲೇಬಲ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸುತ್ತದೆ."
+  },
+  "icu:ConversationDetails--label-clear-warning--continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
   "icu:ConversationDetails--requests-and-invites": {
     "messageformat": "ವಿನಂತಿಗಳು ಮತ್ತು ಆಹ್ವಾನಗಳು"
   },
   "icu:ConversationDetailsActions--leave-group": {
     "messageformat": "ಗುಂಪನ್ನು ತೊರೆಯಿರಿ"
   },
+  "icu:ConversationDetailsActions--terminate-group": {
+    "messageformat": "ಗುಂಪನ್ನು ಕೊನೆಗೊಳಿಸಿ"
+  },
   "icu:ConversationDetailsActions--block-group": {
     "messageformat": "ಗ್ರೂಪ್ ಅನ್ನು ನಿರ್ಬಂಧಿಸಿ"
   },
   "icu:ConversationDetailsActions--unblock-group": {
     "messageformat": "ಗ್ರೂಪ್‌ನ ನಿರ್ಬಂಧ ತೆಗೆಯಿರಿ"
+  },
+  "icu:ConversationDetailsActions--report-spam": {
+    "messageformat": "ಸ್ಪ್ಯಾಮ್ ವರದಿ ಮಾಡಿ"
+  },
+  "icu:ConversationDetailsActions--archive": {
+    "messageformat": "ಚಾಟ್ ಆರ್ಕೈವ್ ಮಾಡಿ"
+  },
+  "icu:ConversationDetailsActions--unarchive": {
+    "messageformat": "ಅನ್‌ಆರ್ಕೈವ್ ಚಾಟ್"
+  },
+  "icu:ConversationDetailsActions--delete": {
+    "messageformat": "ಚಾಟ್ ಅಳಿಸಿ"
   },
   "icu:ConversationDetailsActions--leave-group-must-choose-new-admin": {
     "messageformat": "ನೀವು ತೊರೆಯುವ ಮೊದಲು, ಈ ಗುಂಪಿಗೆ ಹೊಸ ಅಡ್ಮಿನ್ ಆರಿಸಿ."
@@ -4603,6 +5254,18 @@
   },
   "icu:ConversationDetailsActions--leave-group-modal-confirm": {
     "messageformat": "ತೊರೆಯಿರಿ"
+  },
+  "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
+    "messageformat": "\"{groupName}\" ಕೊನೆಗೊಳಿಸಬೇಕೇ?"
+  },
+  "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
+    "messageformat": "ಸದಸ್ಯರು ಇನ್ನು ಮುಂದೆ ಗುಂಪಿನಲ್ಲಿ ಮೆಸೇಜ್‌ಗಳನ್ನು ಕಳುಹಿಸಲು ಅಥವಾ ಕರೆಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ. ನೀವು ಗುಂಪನ್ನು ಕೊನೆಗೊಳಿಸಿದ್ದೀರಿ ಎಂದು ಅವರಿಗೆ ತಿಳಿಸಲಾಗುವುದು ಮತ್ತು ಸಂದೇಶ ಇತಿಹಾಸಕ್ಕೆ ಇನ್ನೂ ಆ್ಯಕ್ಸೆಸ್ ಇರುತ್ತದೆ."
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
+    "messageformat": "ಗುಂಪನ್ನು ಕೊನೆಗೊಳಿಸಿ"
+  },
+  "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
+    "messageformat": "ಇದು ಗುಂಪನ್ನು ಶಾಶ್ವತವಾಗಿ ಕೊನೆಗೊಳಿಸುತ್ತದೆ. ನೀವು ಮುಂದುವರಿಸಲು ಖಚಿತವಾಗಿ ಬಯಸುತ್ತೀರಾ?"
   },
   "icu:ConversationDetailsActions--unblock-group-modal-title": {
     "messageformat": "\"{groupName}\" ಗ್ರೂಪ್ ಅನ್ನು ಅನ್‌ಬ್ಲಾಕ್ ಮಾಡಬೇಕೇ?"
@@ -4622,6 +5285,18 @@
   "icu:ConversationDetailsActions--unblock-group-modal-confirm": {
     "messageformat": "ನಿರ್ಬಂಧ ತೆಗೆಯಿರಿ"
   },
+  "icu:ConversationDetailsActions--report-spam-modal-content-direct": {
+    "messageformat": "ಈ ವ್ಯಕ್ತಿ ಸ್ಪ್ಯಾಮ್ ಕಳುಹಿಸುತ್ತಿರಬಹುದು ಎಂಬುದಾಗಿ Signal ಗೆ ಸೂಚಿಸಲಾಗುತ್ತದೆ. Signal ಗೆ ಯಾವುದೇ ಚಾಟ್ ಗಳ ಕಂಟೆಂಟ್ ಅನ್ನು ನೋಡಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ."
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-content-group": {
+    "messageformat": "ನಿಮ್ಮನ್ನು ಈ ಗುಂಪಿಗೆ ಆಹ್ವಾನಿಸಿದ ವ್ಯಕ್ತಿ ಸ್ಪ್ಯಾಮ್ ಕಳುಹಿಸುತ್ತಿರಬಹುದು ಎಂಬುದಾಗಿ Signal ಗೆ ಸೂಚಿಸಲಾಗುತ್ತದೆ. Signal ಗೆ ಯಾವುದೇ ಚಾಟ್‌ಗಳ ಕಂಟೆಂಟ್ ಅನ್ನು ನೋಡಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ."
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-report-spam": {
+    "messageformat": "ಸ್ಪ್ಯಾಮ್ ವರದಿ ಮಾಡಿ"
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-report-and-block": {
+    "messageformat": "ವರದಿ ಮಾಡಿ ಮತ್ತು ಬ್ಲಾಕ್ ಮಾಡಿ"
+  },
   "icu:ConversationDetailsHeader--members": {
     "messageformat": "{number, plural, one {{number,number} ಸದಸ್ಯ} other {{number,number} ಸದಸ್ಯರು}}"
   },
@@ -4631,11 +5306,20 @@
   "icu:ConversationDetailsMembershipList--title": {
     "messageformat": "{number, plural, one {{number,number} ಸದಸ್ಯ} other {{number,number} ಸದಸ್ಯರು}}"
   },
+  "icu:ConversationDetailsMembershipList--terminated-title": {
+    "messageformat": "{number, plural, one {{number,number} ಮಾಜಿ ಸದಸ್ಯರು} other {{number,number} ಮಾಜಿ ಸದಸ್ಯರುಗಳು}}"
+  },
   "icu:ConversationDetailsMembershipList--add-members": {
     "messageformat": "ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ"
   },
+  "icu:ConversationDetailsMembershipList--add-member-label": {
+    "messageformat": "ಸದಸ್ಯರ ಲೇಬಲ್ ಸೇರಿಸಿ"
+  },
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "ಎಲ್ಲವನ್ನು ನೋಡಿ"
+  },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "ಹುಡುಕಿ"
   },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, one {ಸಾಮಾನ್ಯ ಗುಂಪು {count,number}} other {{count,number} ಗುಂಪುಗಳಲ್ಲಿ ನೀವಿಬ್ಬರೂ ಇರುವಿರಿ}}"
@@ -4673,17 +5357,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "ಟಿಪ್ಪಣಿ"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿರುವಾಗ"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "ಈ ಚಾಟ್ ಅನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿರುವಾಗ ತೋರಿಸಬೇಕಾದ ನೋಟಿಫಿಕೇಷನ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "ಕರೆಗಳು"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "ಈ ಚಾಟ್ ಅನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿರುವಾಗ ಕರೆ ಪ್ರಾರಂಭವಾದಾಗ ರಿಂಗ್ ಮಾಡಿ ಅಥವಾ ಸೂಚನೆ ನೀಡಿ."
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "ಉಲ್ಲೇಖಗಳು"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದಾಗ ಅಧಿಸೂಚನೆಗಳನ್ನು ಸ್ವೀಕರಿಸಿ"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "ಈ ಚಾಟ್ ಅನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿರುವಾಗ ನಿಮ್ಮನ್ನು @ಉಲ್ಲೇಖಿಸಿದರೆ ಸೂಚನೆ ನೀಡಿ."
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "ಯಾವಾಗಲೂ ಸೂಚನೆ ನೀಡಿ"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "ಉತ್ತರಗಳು"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "ಮ್ಯೂಟ್ ಆಗಿದ್ದರೆ ಸೂಚಿಸಬೇಡಿ"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "ಈ ಚಾಟ್ ಅನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿರುವಾಗ ಯಾರಾದರೂ ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗೆ ಉತ್ತರಿಸಿದರೆ ಸೂಚನೆ ನೀಡಿ."
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "ಯಾವುದೂ ಇಲ್ಲ"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "ಕರೆಗಳು"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "ಉಲ್ಲೇಖಗಳು"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "ಉತ್ತರಗಳು"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "ಕರೆಗಳು, ಉಲ್ಲೇಖಗಳು"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "ಕರೆಗಳು, ಉತ್ತರಗಳು"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "ಉಲ್ಲೇಖಗಳು, ಉತ್ತರಗಳು"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "ಕರೆಗಳು, ಉಲ್ಲೇಖಗಳು, ಉತ್ತರಗಳು"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳಿಗೆ ನೋಟಿಫಿಕೇಷನ್‌ಗಳನ್ನು ಆರಿಸಿ."
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿರುವ ಚಾಟ್‌ಗಳಲ್ಲಿ ಕರೆ ಪ್ರಾರಂಭವಾದಾಗ ರಿಂಗ್ ಮಾಡಿ ಅಥವಾ ಸೂಚನೆ ನೀಡಿ."
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿರುವ ಚಾಟ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದರೆ ಸೂಚನೆ ನೀಡಿ."
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಿರುವ ಚಾಟ್‌ಗಳಲ್ಲಿ ಯಾರಾದರೂ ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗೆ ಉತ್ತರಿಸಿದರೆ ಸೂಚನೆ ನೀಡಿ."
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "ಓದದಿರುವ ರಿಮೈಂಡರ್‌ಗಳು"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "ಈ ಚಾಟ್ ಮ್ಯೂಟ್‌ನಲ್ಲಿದ್ದಾಗ ಓದದ ಮೆಸೇಜ್‍‌ಗಳಿದ್ದರೆ, ಆಗಾಗ್ಗೆ ತಿಳಿಸಿ."
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "ಮ್ಯೂಟ್ ಮಾಡಲಾದ ಚಾಟ್‌ಗಳಲ್ಲಿ ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳಿದ್ದಾಗ ಆಗಾಗ ಸೂಚನೆ ನೀಡಿ."
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, one {{person1} ಅವರಿಂದ ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್ ಹೊಂದಿದ್ದೀರಿ.} other {{person1} ಅವರಿಂದ ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ.}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, one {ನೀವು {person1} ಮತ್ತು {person2} ಅವರಿಂದ {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್ ಹೊಂದಿದ್ದೀರಿ.} other {ನೀವು {person1} ಮತ್ತು {person2} ಅವರಿಂದ {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ.}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, one {ನೀವು {person1}, {person2} ಮತ್ತು ಇತರರಿಂದ {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್ ಹೊಂದಿದ್ದೀರಿ.} other {ನೀವು {person1}, {person2} ಮತ್ತು ಇತರರಿಂದ {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, one {{mentionSummary} ಸೇರಿದಂತೆ ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್ ಹೊಂದಿದ್ದೀರಿ.} other {{mentionSummary} ಸೇರಿದಂತೆ ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, one {{replySummary} ಸೇರಿದಂತೆ ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್ ಹೊಂದಿದ್ದೀರಿ.} other {{replySummary} ಸೇರಿದಂತೆ ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ.}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, one {ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್ ಹೊಂದಿದ್ದೀರಿ.} other {ನೀವು {messageCount,number} ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ.}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, one {{person1} ಅವರಿಂದ ನಿಮ್ಮ ಉಲ್ಲೇಖ} other {{person1} ಅವರಿಂದ ನಿಮ್ಮ {mentionCount,number} ಉಲ್ಲೇಖಗಳು}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, one {{person1} ಮತ್ತು {person2} ಅವರಿಂದ ನಿಮ್ಮ {mentionCount,number} ಉಲ್ಲೇಖ} other {{person1} ಮತ್ತು {person2} ಅವರಿಂದ ನಿಮ್ಮ {mentionCount,number} ಉಲ್ಲೇಖಗಳು}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, one {{person1} ಮತ್ತು ಇತರರಿಂದ ನಿಮ್ಮ {mentionCount,number} ಉಲ್ಲೇಖ} other {{person1} ಮತ್ತು ಇತರರಿಂದ ನಿಮ್ಮ {mentionCount,number} ಉಲ್ಲೇಖಗಳು}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, one {{person1} ಅವರಿಂದ ಉತ್ತರ} other {{person1} ಅವರಿಂದ {replyCount,number} ಉತ್ತರಗಳು}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, one {{person1} ಮತ್ತು {person2} ಅವರಿಂದ {replyCount,number} ಉತ್ತರ} other {{person1} ಮತ್ತು {person2} ಅವರಿಂದ {replyCount,number} ಉತ್ತರಗಳು}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, one {{person1} ಮತ್ತು ಇತರರಿಂದ {replyCount,number} ಉತ್ತರ} other {{person1} ಮತ್ತು ಇತರರಿಂದ {replyCount,number} ಉತ್ತರಗಳು}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "ಗ್ರೂಪ್ ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ."
@@ -4705,6 +5482,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "signal.group ಲಿಂಕ್ ಅನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಕಾಪಿ ಮಾಡಿ"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "ಸದಸ್ಯರನ್ನು ಹುಡುಕಿ"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "ಹುಡುಕಿ"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "ಅಡ್ಮಿನ್‌ಗಳನ್ನು ಹುಡುಕಿ"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "ಸಂಪರ್ಕಗಳನ್ನು ಹುಡುಕಿ"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "ಫಿಲ್ಟರ್"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "ಎಲ್ಲಾ ಸದಸ್ಯರು"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "ಅಡ್ಮಿನ್‌‌ಗಳು"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "ಸಂಪರ್ಕಗಳು"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "ಫಲಿತಾಂಶಗಳಿಲ್ಲ"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "{searchQuery} ಗೆ ಫಲಿತಾಂಶಗಳು ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "ಅಡ್ಮಿನ್‌‌"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "ಹುಡುಕಾಟದ ಫಲಿತಾಂಶಗಳು"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "ಗುಂಪು ಲಿಂಕ್ ಮೂಲಕ ಆಹ್ವಾನಿಸಿ"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "ವಿನಂತಿಗಳು ({count,number})"
@@ -4778,14 +5597,11 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "ಆಯ್ಕೆ ಮಾಡಿದ ಮೆಸೇಜ್‌ಗಳನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡಿ"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಬೇಕೇ?} other {{count,number} ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸಬೇಕೇ?}}"
+  "icu:DeleteMessagesModal--title-2": {
+    "messageformat": "{count, plural, one {ಆಯ್ಕೆಮಾಡಿದ ಮೆಸೇಜ್ ಅಳಿಸುವುದೇ?} other {ಆಯ್ಕೆಮಾಡಿದ {count,number} ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸುವುದೇ?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {ನೀವು ಯಾರಿಗಾಗಿ ಈ ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಲು ಬಯಸುತ್ತೀರಿ?} other {ನೀವು ಯಾರಿಗಾಗಿ ಈ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸಲು ಬಯಸುತ್ತೀರಿ?}}"
-  },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {ಯಾವ ಸಾಧನಗಳಿಂದ ನೀವು ಈ ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಲು ಬಯಸುತ್ತೀರಿ?} other {ಯಾವ ಸಾಧನಗಳಿಂದ ನೀವು ಈ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸಲು ಬಯಸುತ್ತೀರಿ?}}"
   },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {ಈ ಮೆಸೇಜ್ ಅನ್ನು ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ.} other {ಈ ಮೆಸೇಜ್‌ಗಳನ್ನು ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ.}}"
@@ -4793,20 +5609,39 @@
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "ನನಗೆ ಮಾತ್ರ ಅಳಿಸಿ"
   },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "ಈ ಸಾಧನದಿಂದ ಅಳಿಸಿ"
-  },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "ಎಲ್ಲರಿಗೂ ಅಳಿಸಿ"
   },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಅಳಿಸಿ"
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--title": {
+    "messageformat": "ಎಲ್ಲರಿಗೂ ಅಳಿಸುವುದೇ?"
+  },
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--description": {
+    "messageformat": "{count, plural, one {ಒಬ್ಬ ಅಡ್ಮಿನ್ ಆಗಿ, ನೀವು ಈ ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಿದ್ದೀರಿ ಎಂದು ಗುಂಪಿನ ಸದಸ್ಯರು ನೋಡುತ್ತಾರೆ.} other {ಒಬ್ಬ ಅಡ್ಮಿನ್ ಆಗಿ, ನೀವು ಈ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸಿದ್ದೀರಿ ಎಂದು ಗುಂಪಿನ ಸದಸ್ಯರು ನೋಡುತ್ತಾರೆ.}}",
+    "ignoreUnused": true
+  },
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
+    "messageformat": "{count, plural, one {Signal ನ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಗಳಲ್ಲಿರುವ ಗುಂಪಿನ ಸದಸ್ಯರು ನೀವು ಈ ಮೆಸೇಜ್ ಅನ್ನು ಅಳಿಸಿದ್ದೀರಿ ಎಂಬುದನ್ನು ನೋಡುತ್ತಾರೆ.} other {Signal ನ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಗಳಲ್ಲಿರುವ ಗುಂಪಿನ ಸದಸ್ಯರು ನೀವು ಈ ಮೆಸೇಜ್‌ಗಳನ್ನು ಅಳಿಸಿದ್ದೀರಿ ಎಂಬುದನ್ನು ನೋಡುತ್ತಾರೆ.}}"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "ಅಳಿಸಿ"
   },
   "icu:DeleteMessagesModal__toast--TooManyMessagesToDeleteForEveryone": {
     "messageformat": "{count, plural, one {ಎಲ್ಲರಿಗೂ ಅಳಿಸಲು ನೀವು {count,number} ತನಕ ಮಾತ್ರ ಮೆಸೇಜ್‌ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು} other {ಎಲ್ಲರಿಗೂ ಅಳಿಸಲು ನೀವು {count,number} ತನಕ ಮಾತ್ರ ಮೆಸೇಜ್‌ಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು}}"
+  },
+  "icu:DiscardDraftDialog__title": {
+    "messageformat": "ಡ್ರಾಫ್ಟ್ ಅನ್ನು ತ್ಯಜಿಸಬೇಕೆ?"
+  },
+  "icu:DiscardDraftDialog__description": {
+    "messageformat": "ಈ ಕ್ರಮವನ್ನು ಅನ್‌ಡನ್ ಮಾಡಲು ಆಗುವುದಿಲ್ಲ."
+  },
+  "icu:DeleteAttachmentModal__Title": {
+    "messageformat": "ಐಟಂ ಅಳಿಸಬೇಕೇ?"
+  },
+  "icu:DeleteAttachmentModal__Body": {
+    "messageformat": "ಇದು ಐಟಂ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತದೆ. ಈ ಐಟಂಗೆ ಸಂಬಂಧಿಸಿದ ಯಾವುದೇ ಮೆಸೇಜ್ ಪಠ್ಯವನ್ನು ಸಹ ಅಳಿಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:DeleteAttachmentModal__Delete": {
+    "messageformat": "ಅಳಿಸಿ"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "ನೀವು 30 ಮೆಸೇಜ್‌ಗಳ ತನಕ ಮಾತ್ರ ಫಾರ್ವರ್ಡ್ ಮಾಡಬಹುದು"
@@ -4910,7 +5745,10 @@
   "icu:ShareCallLinkViaSignal__DraftMessageText": {
     "messageformat": "Signal ಕರೆಗೆ ಸೇರಲು ಈ ಲಿಂಕ್ ಅನ್ನು ಬಳಸಿ: {url}"
   },
-  "icu:MessageRequestWarning__safety-tips": {
+  "icu:MessageRequestWarning__review-carefully": {
+    "messageformat": "ವಿನಂತಿಗಳನ್ನು ಕಾಳಜಿಯಿಂದ ಪರಿಶೀಲಿಸಿ"
+  },
+  "icu:MessageRequestWarning__safety-tips-v2": {
     "messageformat": "ಸುರಕ್ಷತಾ ಸಲಹೆಗಳು"
   },
   "icu:ContactSpoofing__same-name--link": {
@@ -4969,6 +5807,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "ಪರಿಶೀಲಿಸಿದ ನಂತರ, ಮೆಸೇಜ್ ಮಾಡುವುದನ್ನು ನೀವು ಮುಂದುವರಿಸಬಹುದು. ಯಾವುದೇ ವಿರಾಮಗೊಳಿಸಿದ ಮೆಸೇಜ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "ಪರಿಶೀಲಿಸದೇ ಮುಂದುವರಿಯುವುದೇ?"
@@ -5126,6 +5967,9 @@
   "icu:AudioListItem__subtitle--audio": {
     "messageformat": "ಆಡಿಯೊ"
   },
+  "icu:ContactListItem__subtitle": {
+    "messageformat": "ಸಂಪರ್ಕ"
+  },
   "icu:LinkPreviewItem__alt": {
     "messageformat": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಲಿಂಕ್ ತೆರೆಯಿರಿ"
   },
@@ -5140,6 +5984,18 @@
   },
   "icu:MediaGallery__tab__links": {
     "messageformat": "ಲಿಂಕ್‌ಗಳು"
+  },
+  "icu:MediaGallery__sort": {
+    "messageformat": "ಈ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ"
+  },
+  "icu:MediaGallery__sort--header": {
+    "messageformat": "ಈ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ"
+  },
+  "icu:MediaGallery__sort__date": {
+    "messageformat": "ದಿನಾಂಕ"
+  },
+  "icu:MediaGallery__sort__size": {
+    "messageformat": "ಗಾತ್ರ"
   },
   "icu:MediaGallery__EmptyState__title--media": {
     "messageformat": "ಮೀಡಿಯಾ ಇಲ್ಲ"
@@ -5159,17 +6015,29 @@
   "icu:MediaGallery__EmptyState__description--links-2": {
     "messageformat": "ನೀವು ಕಳುಹಿಸುವ ಮತ್ತು ಸ್ವೀಕರಿಸುವ ಲಿಂಕ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ"
   },
-  "icu:MediaGallery__EmptyState__description--documents": {
-    "messageformat": "ನೀವು ಕಳುಹಿಸುವ ಮತ್ತು ಸ್ವೀಕರಿಸುವ ಲಿಂಕ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ"
-  },
   "icu:MediaGallery__EmptyState__title--documents": {
     "messageformat": "ಫೈಲುಗಳು ಇಲ್ಲ"
   },
   "icu:MediaGallery__EmptyState__description--documents-2": {
     "messageformat": "ನೀವು ಕಳುಹಿಸುವ ಮತ್ತು ಸ್ವೀಕರಿಸುವ ಲಿಂಕ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ"
   },
-  "icu:MediaGallery__EmptyState__description--links": {
-    "messageformat": "ನೀವು ಕಳುಹಿಸುವ ಮತ್ತು ಸ್ವೀಕರಿಸುವ ಲಿಂಕ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ"
+  "icu:MediaGallery__ContextMenu__ViewInChat": {
+    "messageformat": "ಚಾಟ್‌ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ"
+  },
+  "icu:MediaGallery__ContextMenu__Forward": {
+    "messageformat": "ಫಾರ್ವರ್ಡ್"
+  },
+  "icu:MediaGallery__ContextMenu__Save": {
+    "messageformat": "ಉಳಿಸಿ"
+  },
+  "icu:MediaGallery__ContextMenu__Send": {
+    "messageformat": "ಸಂದೇಶ ಕಳುಹಿಸಿ"
+  },
+  "icu:MediaGallery__ContextMenu__Copy": {
+    "messageformat": "ಲಿಂಕ್ ನಕಲಿಸಿ"
+  },
+  "icu:MediaGallery__ContextMenu__Delete": {
+    "messageformat": "ಅಳಿಸಿ"
   },
   "icu:MediaQualitySelector--button": {
     "messageformat": "ಮಾಧ್ಯಮ ಗುಣಮಟ್ಟವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ"
@@ -5384,6 +6252,10 @@
   "icu:AnnouncementsOnlyGroupBanner--admins": {
     "messageformat": "ಅಡ್ಮಿನ್‌‌ಗಳು"
   },
+  "icu:Avatar__View": {
+    "messageformat": "ತೋರಿಸು",
+    "limit": 7
+  },
   "icu:AvatarEditor--choose": {
     "messageformat": "ಒಂದು ಅವತಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
   },
@@ -5404,6 +6276,18 @@
   },
   "icu:Preferences__message-audio-description": {
     "messageformat": "ಚಾಟ್‌ನಲ್ಲಿರುವಾಗ ಕಳುಹಿಸಿದ ಮತ್ತು ಸ್ವೀಕರಿಸಿದ ಮೆಸೇಜ್‌ಗಳಿಗೆ ಅಧಿಸೂಚನೆ ಶಬ್ದವನ್ನು ಆಲಿಸಿ."
+  },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "ಪ್ರತಿಕ್ರಿಯೆ ನೋಟಿಫಿಕೇಷನ್‌ಗಳು"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗೆ ಯಾರಾದರೂ ಪ್ರತಿಕ್ರಿಯಿಸಿದಾಗ ತಿಳಿಸಿ"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "ಖಾತೆ"
+  },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನಗಳು"
   },
   "icu:Preferences__button--general": {
     "messageformat": "ಸಾಮಾನ್ಯ"
@@ -5462,15 +6346,6 @@
   "icu:Preferences__button--set-up": {
     "messageformat": "ಸೆಟ್ ಅಪ್"
   },
-  "icu:Preferences__internal__local-backups": {
-    "messageformat": "ಸ್ಥಳೀಯ ಬ್ಯಾಕಪ್‌ಗಳು"
-  },
-  "icu:Preferences__internal__export-local-backup": {
-    "messageformat": "ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ…"
-  },
-  "icu:Preferences__internal__export-local-backup--description": {
-    "messageformat": "ಸ್ಥಳೀಯ ಎನ್ಕ್ರಿಪ್ಟ್ ಆಗಿರುವ ಬ್ಯಾಕಪ್ ಅನ್ನು ಫೋಲ್ಡರ್‌ಗೆ ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು ಮೌಲ್ಯೀಕರಿಸಿ"
-  },
   "icu:Preferences__internal__validate-backup--description": {
     "messageformat": "ಎನ್ಕ್ರಿಪ್ಟ್ ಆಗಿರುವ ಬ್ಯಾಕಪ್ ಅನ್ನು ಮೆಮೊರಿಗೆ ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ ಮತ್ತು ಅದರ ಮೇಲೆ ವ್ಯಾಲಿಡೇಶನ್ ಸೂಟ್ ಅನ್ನು ರನ್ ಮಾಡಿ"
   },
@@ -5483,14 +6358,236 @@
   "icu:Preferences--system": {
     "messageformat": "ಸಿಸ್ಟಮ್"
   },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "ಹೊಸ ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡಿ"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "ಹೊಸ ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡಲು ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಿ."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡಿ"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "ಹೊಸ ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡಲು ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡಿರುವ ಸಾಧನಗಳು"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Signal ಅನ್ನು ಬೇರೊಂದು ಸಾಧನದಲ್ಲಿ ಬಳಸಿ. ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳನ್ನು ನಿಮ್ಮ ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನಗಳಿಗೆ ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತದೆ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "ಹೊಸ ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡಿರುವ ಸಾಧನಗಳು"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನಗಳು"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "ಕೊನೆಯದಾಗಿ ಸಕ್ರಿಯವಾಗಿದದ್ದು {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "ಮೆನು ತೆರೆಯಿರಿ"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "ಮರುಹೆಸರಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "ಅನ್‌ಲಿಂಕ್‌ ಮಾಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "ಮೆಸೇಜ್‌ಗಳು ಮತ್ತು ಚಾಟ್ ಮಾಹಿತಿಯನ್ನು ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮೂಲಕ ರಕ್ಷಿಸಲಾಗಿದೆ"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನದಲ್ಲಿ Signal"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನಗಳಲ್ಲಿನ ಎಲ್ಲಾ ಮೆಸೇಜ್ ಮಾಡುವಿಕೆಯು ಖಾಸಗಿಯಾಗಿರುತ್ತದೆ"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Signal ಅನ್ನು ನಿಮ್ಮ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಲಿಂಕ್ ಮಾಡಿದ ನಂತರ, Signal ಮೆಸೇಜ್‌ಗಳು ಅಲ್ಲಿ ಸಿಂಕ್ ಆಗುತ್ತವೆ."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "ನಿಮ್ಮ ಇತರ ಸಾಧನದಲ್ಲಿ, Signal ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು <linkToSignal>signal.org/download</linkToSignal> ಗೆ ಭೇಟಿ ನೀಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "ಸಾಧನದ ಹೆಸರನ್ನು ಎಡಿಟ್ ಮಾಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "\"{name}\" ಅನ್ನು ಅನ್‌ಲಿಂಕ್ ಮಾಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "ಈ ಸಾಧನವನ್ನು ಅನ್‌ಲಿಂಕ್ ಮಾಡಿದರೆ, ಅದು ಇನ್ನು ಮುಂದೆ ಮೆಸೇಜ್‌ಗಳನ್ನು ಕಳುಹಿಸಲು ಅಥವಾ ಸ್ವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "ಅನ್‌ಲಿಂಕ್‌ ಮಾಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "ಕ್ಯುಆರ್‌ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡುವುದಕ್ಕೆ ಸಾಧನದ ಮೇಲೆ ಪ್ರದರ್ಶಿಸಿದ ಕ್ಯುಆರ್‌ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡುವುದು ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "ನೀವು Signal ನ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಯನ್ನು ಬಳಸುತ್ತಿದ್ದೀರಿ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ; ಅಲ್ಲದೆ, QR ಕೋಡ್ ಅನ್ನು ಬೇರೆ ಆ್ಯಪ್‌ನಿಂದ ಅಲ್ಲ, ಬದಲಾಗಿ Signal ಆ್ಯಪ್‌ನ ಒಳಗಿನಿಂದಲೇ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "ಮರುಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "ಲಿಂಕ್ ಮಾಡುವುದನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "ಮೆಸೇಜ್ ಇತಿಹಾಸವನ್ನು ವರ್ಗಾಯಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "ನಿಮ್ಮ ಟೆಕ್ಸ್ಟ್ ಮೆಸೇಜ್‌ಗಳು ಮತ್ತು ಕಳೆದ 45 ದಿನಗಳ ನಿಮ್ಮ ಮೀಡಿಯಾವನ್ನು ವರ್ಗಾಯಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "ವರ್ಗಾವಣೆ ಮಾಡಬೇಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "ಯಾವುದೇ ಹಳೆಯ ಮೆಸೇಜ್‌ಗಳು ಅಥವಾ ಮೀಡಿಯಾವನ್ನು ನಿಮ್ಮ ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನಕ್ಕೆ ವರ್ಗಾಯಿಸಲಾಗುವುದಿಲ್ಲ"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "ಮೆಸೇಜ್‌ಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} ಪೂರ್ಣಗೊಂಡಿದೆ"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Signal ಅನ್ನು ಮುಚ್ಚಬೇಡಿ"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "ಸಾಧನ ಲಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "ನಿಮ್ಮ ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡುವುದು ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "ಏನೋ ತಪ್ಪಾಗಿದೆ! ಎರಡೂ ಸಾಧನಗಳು ಇಂಟರ್‌ನೆಟ್‌ಗೆ ಕನೆಕ್ಟ್ ಆಗಿವೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "ಮರುಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "ಸಾಕಷ್ಟು ಸಂಗ್ರಹಣೆ ಸ್ಥಳಾವಕಾಶವಿಲ್ಲ"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳನ್ನು ವರ್ಗಾಯಿಸಲು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ನೀವು ಸಾಕಷ್ಟು ಲಭ್ಯ ಸಂಗ್ರಹಣೆ ಸ್ಥಳಾವಕಾಶವನ್ನು ಹೊಂದಿಲ್ಲ. ಸ್ವಲ್ಪ ಸ್ಥಳಾವಕಾಶವನ್ನು ತೆರವುಗೊಳಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಮೆಸೇಜ್‌ಗಳನ್ನು ವರ್ಗಾಯಿಸದೆಯೇ ನಿಮ್ಮ ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡಿ."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "ಮೆಸೇಜ್ ಸಿಂಕ್ ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "ನಿಮ್ಮ ಸಾಧನವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ, ಆದರೆ ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳನ್ನು ವರ್ಗಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "ಮೆಸೇಜ್ ಸಿಂಕ್ ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳನ್ನು ನಿಮ್ಮ ಲಿಂಕ್ ಮಾಡಿರುವ ಸಾಧನಕ್ಕೆ ವರ್ಗಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನೀವು ಪುನಃ ಲಿಂಕ್ ಮಾಡಲು ಮತ್ತು ವರ್ಗಾವಣೆ ಮಾಡಲು ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಬಹುದು ಅಥವಾ ನಿಮ್ಮ ಸಂದೇಶ ಇತಿಹಾಸವನ್ನು ವರ್ಗಾಯಿಸದೆಯೇ ಮುಂದುವರಿಯಬಹುದು."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "ವರ್ಗಾವಣೆ ಮಾಡದೆಯೇ ಮುಂದುವರೆಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "ಮರುಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "ಡೀಬಗ್ ಲಾಗ್ ಅನ್ನು ಸೇರಿಸಬೇಕೇ?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "ನಿಮ್ಮ ಡೀಬಗ್ ಲಾಗ್ ಅನ್ನು ಸೇರಿಸುವುದರಿಂದ ಸಮಸ್ಯೆಯನ್ನು ಪತ್ತೆಹಚ್ಚಲು ಮತ್ತು ಸರಿಪಡಿಸಲು ನಮಗೆ ಸಹಾಯವಾಗುತ್ತದೆ ಹಾಗೂ ಗುರುತಿಸುವ ರೀತಿಯ ಮಾಹಿತಿಯನ್ನು ಅದು ಹೊಂದಿರುವುದಿಲ್ಲ. ಇದು ಐಚ್ಛಿಕವಾಗಿದೆ."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "ಡೀಬಗ್ ಲಾಗ್ ಸೇರಿಸಿ"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "ತೋರಿಸು"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "ಇಲ್ಲ, ಧನ್ಯವಾದಗಳು"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ"
+  },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "ನಿಮ್ಮ Signal Login ಅನ್ನು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಿಕವರ್ ಮಾಡಲು ಮತ್ತು ರಿಸ್ಟೋರ್ ಮಾಡಲು ಬಳಸಲಾಗುತ್ತದೆ. ಈ ಕೀಗಳನ್ನು ನೀವು ವಿಶ್ವಾಸವಿಡುವ ಪಾಸ್‌ವರ್ಡ್ ಮ್ಯಾನೇಜರ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಇಡಿ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "ಖಾತೆ ಮತ್ತು ರಿಕವರಿ"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "2 ಕೀಗಳು"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "ನಿಮ್ಮ Signal Login"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "ಇದನ್ನು ಸುರಕ್ಷಿತ ಸ್ಥಳದಲ್ಲಿ ರಕ್ಷಿಸಿ, ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಡೇಟಾವನ್ನು ರಿಕವರ್ ಮಾಡಲು ನಿಮ್ಮ ಲಾಗಿನ್ ಮಾಹಿತಿ ಅಗತ್ಯವಿದೆ. ಇದನ್ನು ಎಂದಿಗೂ ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ."
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "ಖಾತೆ ID"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "ರಿಕವರಿ ಕೀ"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "ಉಳಿಸಿ"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "ಇದು ಲಿಂಕ್ ಮಾಡಲಾದ ಸಾಧನ ಆಗಿದೆ"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "ನಿಮ್ಮ ಖಾತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು, ನಿಮ್ಮ ಪ್ರಾಥಮಿಕ ಸಾಧನದಲ್ಲಿ Signal ತೆರೆಯಿರಿ."
+  },
   "icu:Preferences--zoom": {
     "messageformat": "ಝೂಮ್ ಮಟ್ಟ"
   },
   "icu:Preferences__link-previews--title": {
     "messageformat": "ಲಿಂಕ್ ಪೂರ್ವವೀಕ್ಷಣೆಗಳನ್ನು ರಚಿಸಿ"
   },
-  "icu:Preferences__link-previews--description": {
-    "messageformat": "ಈ ಸೆಟ್ಟಿಂಗ್ ಬದಲಾಯಿಸಲು, ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಾಧನದಲ್ಲಿ Signal ಆ್ಯಪ್ ತೆರೆಯಿರಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು > ಚಾಟ್‌ಗಳು ಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ"
+  "icu:Preferences__link-previews--new-description": {
+    "messageformat": "ನೀವು ಕಳುಹಿಸುವ ಸಂದೇಶಗಳಿಗಾಗಿ ಲಿಂಕ್ ಪೂರ್ವವೀಕ್ಷಣೆಗಳನ್ನು ವೆಬ್‌ಸೈಟ್‌ಗಳಿಂದ ನೇರವಾಗಿ ಹಿಂಪಡೆಯಿರಿ."
+  },
+  "icu:Preferences__address-book-photos--title": {
+    "messageformat": "ಅಡ್ರೆಸ್ ಬುಕ್ ಫೋಟೋಗಳನ್ನು ಬಳಸಿ"
+  },
+  "icu:Preferences__address-book-photos--description": {
+    "messageformat": "ಲಭ್ಯವಿದ್ದರೆ, ನಿಮ್ಮ ಅಡ್ರೆಸ್ ಬುಕ್‌ನಿಂದ ಸಂಪರ್ಕ ಫೋಟೋಗಳನ್ನು ಡಿಸ್‌ಪ್ಲೇ ಮಾಡಿ."
   },
   "icu:Preferences__auto-convert-emoji--title": {
     "messageformat": "ಟೈಪ್ ಮಾಡಿದ ಎಮೋಟಿಕಾನ್‌ಗಳನ್ನು ಎಮೋಜಿಗೆ ಪರಿವರ್ತಿಸಿ"
@@ -5507,8 +6604,110 @@
   "icu:Preferences--advanced": {
     "messageformat": "ಸುಧಾರಿತ"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "ಅಧಿಸೂಚನೆ ವಿಷಯ"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "ನಿಮ್ಮ ಪಿನ್ ಬದಲಾಯಿಸಿ"
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "ಬದಲಾಯಿಸಿ"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "ಒಂದು ಪಿನ್ ರಚಿಸಿ"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "ರಚಿಸಿ"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "Signal ಪಿನ್"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "PIN ಗಳು ಮಾಹಿತಿಯನ್ನು Signal ಎನ್ಕ್ರಿಪ್ಟ್ ಆಗಿರುವಂತೆ ಸಂಗ್ರಹಿಸುತ್ತವೆ ಹಾಗಾಗಿ ನೀವು ಮಾತ್ರ ಅದನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದು. ನಿಮ್ಮ PIN ಅನ್ನು ರಿಕವರ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ. ನೀವು Signal ಅನ್ನು ಮರುಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದಾಗ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್, ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳು ರಿಸ್ಟೋರ್ ಆಗುತ್ತವೆ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "ಸುಧಾರಿತ ಪಿನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "ಪಿನ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "ನೀವು ಪಿನ್ ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದರೆ, ನೀವು Signal ಅನ್ನು ಮರುನೋಂದಾಯಿಸುವಾಗ ಮ್ಯಾನ್ಯುಅಲ್ ಆಗಿ ಎಲ್ಲಾ ಡೇಟಾ ಬ್ಯಾಕಪ್ ಮತ್ತು ರಿಸ್ಟೋರ್ ಮಾಡದಿದ್ದರೆ, ನೀವು ಅದನ್ನು ಕಳೆದುಕೊಳ್ಳುತ್ತೀರಿ. ಪಿನ್ ನಿಷ್ಕ್ರಿಯವಾಗಿರುವಾಗ ನೀವು ನೋಂದಣಿ ಲಾಕ್ ಅನ್ನು ಆನ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "ನೋಂದಣಿ ಲಾಕ್‌ನಿಂದಾಗಿ PIN ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವುದು ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "ನಿಮ್ಮ PIN ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವ ಮೊದಲು ನೀವು ನೋಂದಣಿ ಲಾಕ್ ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬೇಕು."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "ಬ್ಯಾಕಪ್‌ಗಳಿಂದಾಗಿ PIN ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವುದು ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "ನಿಮ್ಮ PIN ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವ ಮೊದಲು ನೀವು ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬೇಕು."
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "PIN ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "ಪಿನ್ ರಿಮೈಂಡರ್‌ಗಳು"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "ನೋಂದಣಿ ಲಾಕ್"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು Signal ಜೊತೆಗೆ ಪುನಃ ನೋಂದಾಯಿಸಲು ನಿಮ್ಮ Signal PIN ಅಗತ್ಯವಿದೆ."
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "ಟೆಕ್ಸ್ಟ್ ಇನ್‌ಪುಟ್"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "ಚಾಟ್ ಫೋಲ್ಡರ್ ಗಳು"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "ತೋರಿಸು"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "ಶಬ್ದಗಳು"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "ಓದದಿರುವ ಬ್ಯಾಡ್ಜ್‌ಗಳು"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "ನಿಮ್ಮ ಚಾಟ್‌ಗಳಿಗಾಗಿನ ಕಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಸೇರಿದಂತೆ, ನೋಟಿಫಿಕೇಷನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ."
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "ಮರುಹೊಂದಿಸಿ"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "ಎಲ್ಲಾ ಚಾಟ್‌ಗಳಿಗೂ ಎಲ್ಲಾ ನೋಟಿಫಿಕೇಷನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸುವುದೇ?"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "ಮರುಹೊಂದಿಸಿ"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "ಬ್ಯಾಡ್ಜ್ ಎಣಿಕೆ"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "ಬ್ಯಾಡ್ಜ್ ಎಣಿಕೆಯು ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳ ಸಂಖ್ಯೆ ಅಥವಾ ಓದದಿರುವ ಚಾಟ್‌ಗಳ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸಿದರೆ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "ಓದದಿರುವ ಮೆಸೇಜ್‌ಗಳು"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "ಓದದಿರುವ ಚಾಟ್‌ಗಳು"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "ಆ್ಯಪ್ ಬ್ಯಾಡ್ಜ್‌ನಲ್ಲಿ ಮ್ಯೂಟ್ ಮಾಡಲಾದ ಚಾಟ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "ಚಾಟ್ ಫೋಲ್ಡರ್ ಬ್ಯಾಡ್ಜ್‌ಗಳು ಯಾವಾಗಲೂ ಮ್ಯೂಟ್ ಮಾಡಲಾದ ಚಾಟ್‌ಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತವೆ"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "ಚಾಟ್ ಇತಿಹಾಸವನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ"
@@ -5530,9 +6729,6 @@
   },
   "icu:PlaintextExport--Confirmation--ContinueButton": {
     "messageformat": "ಮುಂದುವರಿಸಿ"
-  },
-  "icu:PlaintextExport--Confirmation--WaitingLabel": {
-    "messageformat": "ಇನ್‌ಪುಟ್‌ಗಾಗಿ ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ"
   },
   "icu:PlaintextExport--OSPrompt--Mac": {
     "messageformat": "ನಿಮ್ಮ ಚಾಟ್ ಇತಿಹಾಸವನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ"
@@ -5594,6 +6790,24 @@
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
     "messageformat": "Signal ಡಿಸ್ಕ್‌ಗೆ ಫೈಲ್‌ಗಳನ್ನು ಬರೆಯಲು ಅನುಮತಿ ಹೊಂದಿಲ್ಲದ ಕಾರಣ ನಿಮ್ಮ ಚಾಟ್ ಇತಿಹಾಸವನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ಡಿಸ್ಕ್‌ನ ಅನುಮತಿಗಳನ್ನು ಬದಲಾಯಿಸಲು ಅಥವಾ ನಿಮ್ಮ ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿ ಮತ್ತು ನಂತರ ಮತ್ತೆ ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಿ."
   },
+  "icu:LocalBackupExport--ProgressDialog--Header": {
+    "messageformat": "ಬ್ಯಾಕಪ್ ಅನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "icu:LocalBackupExport--CompleteDialog--Header": {
+    "messageformat": "ಬ್ಯಾಕಪ್ ಅನ್ನು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡುವುದು ಪೂರ್ಣಗೊಂಡಿದೆ"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsHeader": {
+    "messageformat": "ಈ ಬ್ಯಾಕಪ್ ಅನ್ನು ರಿಸ್ಟೋರ್ ಮಾಡಲು:"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsTransfer": {
+    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಫೋಲ್ಡರ್ ಅನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನ ಸಂಗ್ರಹಣೆಗೆ ವರ್ಗಾಯಿಸಿ"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsInstall": {
+    "messageformat": "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Signal ನ ಕಾಪಿಯನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsRestore": {
+    "messageformat": "\"ರಿಸ್ಟೋರ್ ಅಥವಾ ವರ್ಗಾಯಿಸಿ\" ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು \"ಆನ್ ಡಿವೈಸ್ ಬ್ಯಾಕಪ್\" ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
   "icu:NotificationProfile--moon-icon": {
     "messageformat": "ಮೂನ್ ಐಕಾನ್"
   },
@@ -5645,9 +6859,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "ಅಧಿಸೂಚನೆ ಪ್ರೊಫೈಲ್‌ಗಳು"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "ಸೆಟ್ ಅಪ್"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "ಅಧಿಸೂಚನೆ ಪ್ರೊಫೈಲ್‌ಗಳು"
   },
@@ -5659,9 +6870,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "ನೋಟಿಫಿಕೇಷನ್ ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಸೇರಿಸಿ ಅಥವಾ ಎಡಿಟ್ ಮಾಡಿ"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, one {ಒಂದು ಪ್ರೊಫೈಲ್} other {{profileCount,number} ಪ್ರೊಫೈಲ್‌ಗಳು}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "ಪ್ರೊಫೈಲ್ ರಚಿಸಿ"
@@ -5834,6 +7042,36 @@
   "icu:Preferences--blocked": {
     "messageformat": "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ"
   },
+  "icu:Preferences--blocked-count-both-new": {
+    "messageformat": "{num, plural, =0 { ಯಾವುದೇ ಬಳಕೆದಾರರು ಅಥವಾ ಗುಂಪುಗಳಿಲ್ಲ } one {{num,number} ಬಳಕೆದಾರ ಅಥವಾ ಗುಂಪು} other {{num,number} ಬಳಕೆದಾರರು ಅಥವಾ ಗುಂಪುಗಳು}}"
+  },
+  "icu:Preferences--blocked-count-contacts-new": {
+    "messageformat": "{num, plural, =0 { ಯಾವುದೇ ಬಳಕೆದಾರರಿಲ್ಲ } one {{num,number} ಬಳಕೆದಾರ} other {{num,number} ಬಳಕೆದಾರರು}}"
+  },
+  "icu:Preferences--blocked-count-groups-new": {
+    "messageformat": "{num, plural, =0 { ಯಾವುದೇ ಗುಂಪುಗಳಿಲ್ಲ } one {{num,number} ಗುಂಪು} other {{num,number} ಗುಂಪುಗಳು}}"
+  },
+  "icu:Preferences--blocked-users--description": {
+    "messageformat": "ನಿರ್ಬಂಧಿಸಲಾದ ಬಳಕೆದಾರರು ನಿಮಗೆ ಕರೆ ಮಾಡಲು ಅಥವಾ ನಿಮಗೆ ಮೆಸೇಜ್‌ಗಳನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ"
+  },
+  "icu:Preferences--add-blocked": {
+    "messageformat": "ನಿರ್ಬಂಧಿಸಲಾದ ಬಳಕೆದಾರರು ಅಥವಾ ಗುಂಪನ್ನು ಸೇರಿಸಿ"
+  },
+  "icu:Preferences--blocked-users": {
+    "messageformat": "ನಿರ್ಬಂಧಿಸಲಾದ ಬಳಕೆದಾರರು"
+  },
+  "icu:Preferences--blocked-groups": {
+    "messageformat": "ನಿರ್ಬಂಧಿಸಲಾದ ಗುಂಪುಗಳು"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "{blockedAt} ರಂದು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ"
+  },
+  "icu:Preferences--BlockChooser--Done": {
+    "messageformat": "ಮುಗಿದಿದೆ"
+  },
+  "icu:Preferences--BlockChooser--Search--Placeholder": {
+    "messageformat": "ಹುಡುಕಿ"
+  },
   "icu:Preferences--signal-backups": {
     "messageformat": "Signal ಸುರಕ್ಷಿತ ಬ್ಯಾಕಪ್‌ಗಳು"
   },
@@ -5889,13 +7127,13 @@
     "messageformat": "ಡೆಸ್ಕ್‌ಟಾಪ್ ಬ್ಯಾಕಪ್‌ಗಳು"
   },
   "icu:Preferences__local-backups-section__description": {
-    "messageformat": "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಕೀಯೊಂದಿಗೆ ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ."
+    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ ಮತ್ತು ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ."
   },
   "icu:Preferences--local-backups-off-description": {
     "messageformat": "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ನೀವು ರಿಸ್ಟೋರ್ ಮಾಡಬಹುದಾದ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್ಕ್ರಿಪ್ಟ್ ಆಗಿರುವ ಬ್ಯಾಕಪ್ ಅನ್ನು ರಚಿಸಿ. "
   },
   "icu:Preferences--local-backups-restore-info": {
-    "messageformat": "ಬ್ಯಾಕಪ್ ಅನ್ನು ರಿಸ್ಟೋರ್ ಮಾಡಲು, Signal ನ ಹೊಸ ಕಾಪಿಯನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ. ಆ್ಯಪ್ ತೆರೆಯಿರಿ ಮತ್ತು ಬ್ಯಾಕಪ್ ರಿಸ್ಟೋರ್ ಮಾಡಿ ಎಂಬುದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಬ್ಯಾಕಪ್ ಫೋಲ್ಡರ್ ಅನ್ನು ಪತ್ತೆಹಚ್ಚಿ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
+    "messageformat": "ಬ್ಯಾಕಪ್ ಅನ್ನು ರಿಸ್ಟೋರ್ ಮಾಡಲು, ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Signal ನ ಹೊಸ ಕಾಪಿಯನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ. ಆ್ಯಪ್ ತೆರೆಯಿರಿ ಮತ್ತು &quot;ರಿಸ್ಟೋರ್ ಮಾಡಿ ಅಥವಾ ವರ್ಗಾಯಿಸಿ&quot; ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-setup-folder": {
     "messageformat": "ಫೋಲ್ಡರ್ ಆಯ್ಕೆ ಮಾಡಿ"
@@ -5909,35 +7147,50 @@
   "icu:Preferences--local-backups-view-backup-key-done": {
     "messageformat": "ಮುಗಿದಿದೆ"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt--mac": {
-    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಕೀ ತೋರಿಸಿ"
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt--mac": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ತೋರಿಸಿ"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt--windows": {
-    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಕೀಯನ್ನು ವೀಕ್ಷಿಸಲು ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಿ."
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt--windows": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ಅನ್ನು ವೀಕ್ಷಿಸಲು ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಿ."
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt-description--linux": {
-    "messageformat": "ಬ್ಯಾಕಪ್ ಕೀ ವೀಕ್ಷಿಸಿ"
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt-description--linux": {
+    "messageformat": "ರಿಕವರಿ ಕೀ ವೀಕ್ಷಿಸಿ"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt-message--linux": {
-    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಕೀಯನ್ನು ವೀಕ್ಷಿಸಲು ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ."
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt-message--linux": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ಅನ್ನು ವೀಕ್ಷಿಸಲು ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ."
   },
-  "icu:Preferences--local-backups-backup-key-text-box": {
-    "messageformat": "ಬ್ಯಾಕಪ್‌ ಕೀ ಟೆಕ್ಸ್ಟ್ ಬಾಕ್ಸ್"
+  "icu:Preferences--local-backups-recovery-key-text-box": {
+    "messageformat": "ರಿಕವರಿ ಕೀ"
   },
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "ಕೀ ನಮೂದಿಸಿ"
   },
-  "icu:Preferences--local-backups-record-backup-key": {
-    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಕೀಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ"
+  "icu:Preferences--local-backups-recovery-key--title": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ"
   },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಡೇಟಾವನ್ನು ರಿಕವರ್ ಮಾಡಲು ಈ ಕೀ ಅಗತ್ಯವಿದೆ. ಈ ಕೀಯನ್ನು ಎಲ್ಲಾದರೂ ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಿ. ನೀವು ಅದನ್ನು ಕಳೆದುಕೊಂಡರೆ, ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಿಕವರ್ ಮಾಡಲು ನಿಮಗೆ ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
+  "icu:Preferences--local-backups-recovery-key--description": {
+    "messageformat": "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಡೇಟಾವನ್ನು ರಿಕವರ್ ಮಾಡಲು ಈ ಕೀ ಅಗತ್ಯವಿದೆ. ಇದನ್ನು ಸುರಕ್ಷಿತವಾದ ಕಡೆ ಸಂಗ್ರಹಿಸಿ ಮತ್ತು ಯಾರೊಂದಿಗೂ ಅದನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. ನಿಮ್ಮ ರಿಕವರಿ ಕೀಗಾಗಿ Signal ಎಂದಿಗೂ ನಿಮಗೆ ಮೆಸೇಜ್ ಮಾಡುವುದಿಲ್ಲ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
   },
-  "icu:Preferences--local-backups-confirm-backup-key": {
-    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್‌ ಕೀ ಅನ್ನು ಖಚಿತಪಡಿಸಿ"
+  "icu:Preferences__recovery-key__do-not-share-title": {
+    "messageformat": "ರಿಕವರಿ ಕೀ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ"
   },
-  "icu:Preferences--local-backups-confirm-backup-key-description": {
-    "messageformat": "ನೀವು ಈಗ ತಾನೇ ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ ಕೀಯನ್ನು ನಮೂದಿಸಿ"
+  "icu:Preferences__recovery-key__do-not-share-confirm": {
+    "messageformat": "ಅರ್ಥವಾಯಿತು"
+  },
+  "icu:CompositionInput__recovery-key-paste__share-key": {
+    "messageformat": "ಕೀ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
+    "messageformat": "ಕೀ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ"
+  },
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. ಇದು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅವರ ನಿಯಂತ್ರಣಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳಲು ಅವಕಾಶ ನೀಡುತ್ತದೆ. ನಿಮ್ಮ ರಿಕವರಿ ಕೀಗಾಗಿ <strong>Signal ಎಂದಿಗೂ ನಿಮಗೆ ಮೆಸೇಜ್ ಮಾಡುವುದಿಲ್ಲ</strong>. Signal ಎಂದು ಸೋಗುಹಾಕುವ ಚಾಟ್‌ಗೆ ಎಂದಿಗೂ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಡಿ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ.</learnMoreLink>"
+  },
+  "icu:Preferences--local-backups-confirm-recovery-key": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀಯನ್ನು ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:Preferences--local-backups-confirm-recovery-key-description": {
+    "messageformat": "ನೀವು ಈಗ ತಾನೇ ರೆಕಾರ್ಡ್ ಮಾಡಿದ ರಿಕವರಿ ಕೀಯನ್ನು ನಮೂದಿಸಿ"
   },
   "icu:Preferences__local-backups-confirm-key-modal-title": {
     "messageformat": "ನಿಮ್ಮ ಕೀಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಿ"
@@ -5951,17 +7204,35 @@
   "icu:Preferences--local-backups-see-backup-key-again": {
     "messageformat": "ಕೀಯನ್ನು ಮತ್ತೊಮ್ಮೆ ನೋಡಿ"
   },
+  "icu:Preferences__local-backups-last-backup": {
+    "messageformat": "ಕೊನೆಯ ಬ್ಯಾಕಪ್"
+  },
+  "icu:Preferences__local-backups-last-backup-never": {
+    "messageformat": "ಎಂದಿಗೂ ಇಲ್ಲ"
+  },
+  "icu:Preferences__local-backups-backup-now": {
+    "messageformat": "ಈಗ ಬ್ಯಾಕಪ್‌‌ ಮಾಡಿ"
+  },
   "icu:Preferences__local-backups-folder": {
     "messageformat": "ಬ್ಯಾಕಪ್‌ ಫೋಲ್ಡರ್‌"
   },
-  "icu:Preferences__local-backups-folder__change": {
-    "messageformat": "ಬದಲಾಯಿಸಿ"
+  "icu:Preferences__local-backups-turn-off": {
+    "messageformat": "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿ"
+  },
+  "icu:Preferences__local-backups-turn-off-action": {
+    "messageformat": "ಆಫ್ ಮಾಡಿ"
+  },
+  "icu:Preferences__local-backups-turn-off-confirmation": {
+    "messageformat": "ಮರು-ಸಕ್ರಿಯಗೊಳಿಸದೆ ನೀವು ಇನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ."
+  },
+  "icu:Preferences__local-backups-turn-off-delete": {
+    "messageformat": "ಈ ಕಂಪ್ಯೂಟರ್‌ನಿಂದ ನನ್ನ ಬ್ಯಾಕಪ್ ಅನ್ನು ಅಳಿಸಿ"
   },
   "icu:Preferences__local-backups-copy-key": {
     "messageformat": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸು"
   },
-  "icu:Preferences__local-backups-copied-key": {
-    "messageformat": "ಬ್ಯಾಕಪ್ ಕೀ ಕಾಪಿ ಮಾಡಲಾಗಿದೆ"
+  "icu:Preferences__local-backups-copied-recovery-key": {
+    "messageformat": "ರಿಕವರಿ ಕೀ ಕಾಪಿ ಮಾಡಲಾಗಿದೆ"
   },
   "icu:Preferences__local-backups--enable--os-prompt--mac": {
     "messageformat": "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
@@ -5975,32 +7246,38 @@
   "icu:Preferences__local-backups--enable--os-prompt-message--linux": {
     "messageformat": "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ."
   },
+  "icu:Preferences__local-backups-auth-error--unauthorized": {
+    "messageformat": "ಸಿಸ್ಟಂ ದೃಢೀಕರಣ ವಿಫಲವಾದ ಕಾರಣ ಈ ಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಾಧನದಲ್ಲಿ Signal ಆ್ಯಪ್ ತೆರೆಯಿರಿ ಮತ್ತು ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ಅನ್ನು ವೀಕ್ಷಿಸಲು ಬ್ಯಾಕಪ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಹೋಗಿ."
+  },
+  "icu:Preferences__local-backups-auth-error--unknown-error": {
+    "messageformat": "ಈ ಕ್ರಿಯೆಗಾಗಿ ಸಿಸ್ಟಂ ದೃಢೀಕರಣವನ್ನು ವಿನಂತಿಸುವಾಗ ದೋಷ ಉಂಟಾಗಿದೆ."
+  },
   "icu:Preferences__view-key": {
     "messageformat": "ಕೀ ವೀಕ್ಷಿಸಿ"
   },
-  "icu:Preferences__backup-key": {
-    "messageformat": "ಬ್ಯಾಕಪ್ ಕೀ"
+  "icu:Preferences__recovery-key": {
+    "messageformat": "ರಿಕವರಿ ಕೀ"
   },
-  "icu:Preferences__backup-key-description": {
-    "messageformat": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಕೀ ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಅನ್ನು ರಿಸ್ಟೋರ್ ಮಾಡಲು ಬಳಸುವ 64-ಅಂಕಿಯ ಕೋಡ್ ಆಗಿದೆ"
+  "icu:Preferences__recovery-key-description": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಅನ್ನು ರಿಸ್ಟೋರ್ ಮಾಡಲು ಬಳಸಲಾಗುವ 64-ಅಕ್ಷರಗಳ ಕೋಡ್ ಆಗಿದೆ"
   },
   "icu:Preferences__backup-other-ways": {
     "messageformat": "ಬ್ಯಾಕಪ್ ಮಾಡುವ ಇತರೆ ಮಾರ್ಗಗಳು"
   },
-  "icu:Preferences--blocked-count": {
-    "messageformat": "{num, plural, one {{num,number} ಸಂಪರ್ಕ} other {{num,number} ಸಂಪರ್ಕಗಳು}}"
+  "icu:Preferences__recovery-key-updated__title": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ಬದಲಾಗಿದೆ"
   },
-  "icu:Preferences__privacy--description": {
-    "messageformat": "ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲು, ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಾಧನದಲ್ಲಿ Signal ಆ್ಯಪ್ ತೆರೆಯಿರಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು > ಗೌಪ್ಯತೆ ಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ"
+  "icu:Preferences__recovery-key-updated__description": {
+    "messageformat": "ನಿಮ್ಮ ರಿಕವರಿ ಕೀ ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಿದೆ. ನೀವು ಮಾಡುವ ಯಾವುದೇ ಹೊಸ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ನಿಮ್ಮ ಹೊಸ ರಿಕವರಿ ಕೀ ಬಳಸಿಕೊಂಡು ಮಾತ್ರ ರಿಸ್ಟೋರ್ ಮಾಡಬಹುದು."
+  },
+  "icu:Preferences__recovery-key-updated__view-key": {
+    "messageformat": "ಹೊಸ ಕೀ ವೀಕ್ಷಿಸಿ"
   },
   "icu:Preferences__pnp__row--title": {
     "messageformat": "ಫೋನ್ ಸಂಖ್ಯೆ"
   },
   "icu:Preferences__pnp__row--body": {
     "messageformat": "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಯಾರು ನೋಡಬಹುದು ಮತ್ತು ಅದರ ಮೂಲಕ Signal ನಲ್ಲಿ ನಿಮ್ಮನ್ನು ಯಾರು ಸಂಪರ್ಕಿಸಬಹುದು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ."
-  },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "ಬದಲಿಸಿ..."
   },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "ನನ್ನ ಸಂಖ್ಯೆಯನ್ನು ಯಾರು ನೋಡಬಹುದು"
@@ -6052,6 +7329,9 @@
   },
   "icu:Preferences--typing-indicators": {
     "messageformat": "ಟೈಪಿಂಗ್ ಇಂಡಿಕೇಟರ್ ಗಳು"
+  },
+  "icu:Preferences--messaging-help": {
+    "messageformat": "ಮೆಸೇಜ್ ಅನ್ನು ಓದಿದಾಗ ಮತ್ತು ಟೈಪ್ ಮಾಡುತ್ತಿರುವಾಗ ಅದನ್ನು ನೋಡಿ ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಿ. ಇದನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದರೆ, ನಿಮಗೆ ಇತರರಿಂದ ಸ್ವೀಕೃತಿ ಸೂಚನೆಗಳು ಮತ್ತು ಟೈಪಿಂಗ್ ಸೂಚಕಗಳು ಕಾಣಿಸುವುದಿಲ್ಲ."
   },
   "icu:Preferences--updates": {
     "messageformat": "ಅಪ್‌ಡೇಟ್‌ಗಳು"
@@ -6131,6 +7411,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "ಅಪ್‌ಡೇಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "ಆ್ಯಪ್ ಸ್ಟೋರ್‌ಗೆ ಹೋಗಲು ಕ್ಲಿಕ್ ಮಾಡಿ"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "ಆ್ಯಪ್ ಸ್ಟೋರ್‌ಗೆ ಹೋಗಲು ಕ್ಲಿಕ್ ಮಾಡಿ"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Signal ತೆರೆಯಿರಿ"
   },
@@ -6149,11 +7435,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "ಅಪ್ಡೇಟ್ ಆಗಬೇಕಾಗಿದೆ"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "ಅಪ್‌ಡೇಟ್‌ಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "Signal ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "{totalBytes}ಯಲ್ಲಿ {currentBytes} ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ ({percentage,number,percent})..."
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳನ್ನು ಸಿಂಕ್ ಮಾಡುವುದನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು, ಸಿಗ್ನಲ್ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ."
+    "messageformat": "ಮುಂದುವರಿಯಲು, ಸಿಗ್ನಲ್ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "ನವೀಕರಿಸಿ"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "ಆ್ಯಪ್ ಸ್ಟೋರ್‌ಗೆ ಹೋಗಿ"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "ಅಪ್ಡೇಟ್ ಆಗಬೇಕಾಗಿದೆ"
@@ -6169,6 +7467,459 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop ಅಪ್ಡೇಟ್ ಮಾಡಲು ವಿಫಲಗೊಂಡಿದೆ, ಆದರೆ ಹೊಸ ಆವೃತ್ತಿ ಲಭ್ಯವಿದೆ. {downloadUrl} ಗೆ ಹೋಗಿ ಮತ್ತು ಕೈಯಾರೆ ಹೊಸ ಆವೃತ್ತಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ, ನಂತರ ಒಂದೋ ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಈ ಸಮಸ್ಯೆಯ ಕುರಿತು ಬಗ್ ಫೈಲ್ ಮಾಡಿ."
+  },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signal ಲೋಗೋ"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "ಎಲ್ಲೇ ಇದ್ದರೂ ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ಕಾಪಾಡಿಕೊಳ್ಳಿ."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "ಪ್ರತಿ ಮೆಸೇಜ್‌ನಲ್ಲಿಯೂ ನಿಮ್ಮ ನೈಜ ವ್ಯಕ್ತಿತ್ವವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಲಿಂಕ್ ಮಾಡಿ"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal ಲಾಭರಹಿತ ಸಂಸ್ಥೆಯಾಗಿದೆ"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತೆಯ ನೀತಿ"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "ಹೊಸ ಖಾತೆಯನ್ನು ರಚಿಸಿ"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿಕೊಂಡು ಹೊಸ Signal ಖಾತೆಯನ್ನು ರಚಿಸಿ."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal ಲೋಗೋ"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "ಹಿಂದಕ್ಕೆ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "ದೂರವಾಣಿ ಸಂಖ್ಯೆ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಲು ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "ವಾಹಕ ದರಗಳು ಅನ್ವಯವಾಗಬಹುದು."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "{duration} ನಲ್ಲಿ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "ದೇಶದ ಕೋಡ್ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "ಫೋನ್ ಸಂಖ್ಯೆ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "ಈ ಮೇಲಿನ ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ ಸರಿಯಾಗಿದೆಯೇ?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "ನಂಬರ್ ಎಡಿಟ್ ಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "ಹೌದು"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "ಮುಂದುವರಿಯಲು, ನೀವು ಮನುಷ್ಯರು ಎಂದು ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal ನಲ್ಲಿ ಸ್ಪ್ಯಾಮ್ ತಡೆಯಲು ಸಹಾಯ ಮಾಡುವುದಕ್ಕಾಗಿ, ದಯವಿಟ್ಟು ದೃಢೀಕರಣವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ. ದೃಢೀಕರಿಸಿದ ನಂತರ, ನೀವು ನೋಂದಣಿ ಮಾಡುವುದಕ್ಕೆ ಮುಂದುವರಿಯಬಹುದು."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "ದೃಢೀಕರಣವನ್ನು ಮರುಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration} ನಲ್ಲಿ ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "ಇನ್ನಷ್ಟು ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "ನೋಂದಣಿ ಮಾಡುವುದನ್ನು ಮುಂದುವರಿಸಲು ಇನ್ನೊಂದು ಕ್ಯಾಪ್ಚವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "ದೃಢೀಕರಣವನ್ನು ಮರುಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "ನಂತರ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "ಸದ್ಯಕ್ಕೆ ದೃಢೀಕರಣವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "{duration} ನಲ್ಲಿ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "ದೃಢೀಕರಣ ದೋಷ"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "ನೋಂದಣಿಯನ್ನು ಮುಂದುವರಿಸಲು ಮತ್ತೊಮ್ಮೆ ದೃಢೀಕರಿಸಲು ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "ದೃಢೀಕರಣ ಕೋಡ್"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "{phoneNumber} ಗೆ ನಾವು ಕಳುಹಿಸಿದ ಕೋಡ್ ನಮೂದಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "ಕೋಡ್ ಅನ್ನು ಪುನಃ ಕಳುಹಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "{duration} ನಲ್ಲಿ ಕೋಡ್ ಅನ್ನು ಮರುಕಳುಹಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "ನನಗೆ ಕರೆ ಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "{duration} ನಲ್ಲಿ ನನಗೆ ಕರೆ ಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "ಸಂಖ್ಯೆ ತಪ್ಪಾಗಿದೆಯೇ?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "ನೋಂದಾಯಿಸುವಲ್ಲಿ ಸಮಸ್ಯೆ ಎದುರಿಸುತ್ತಿದ್ದೀರಾ?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "ತಪ್ಪಾದ ಕೋಡ್"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "ನೀವು ನಮೂದಿಸಿದ ಕೋಡ್ ತಪ್ಪಾಗಿದೆ. 6 ಅಂಕಿಯ ಕೋಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "ಅಮಾನ್ಯ ಕೋಡ್"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "ನೀವು ನಮೂದಿಸಿದ ಕೋಡ್ ಅಮಾನ್ಯವಾಗಿದೆ. ಕೋಡ್ ಅನ್ನು ಮರುಕಳುಹಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "ಕೋಡ್ ಅನ್ನು ಪುನಃ ಕಳುಹಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "ನಂಬರ್ ಎಡಿಟ್ ಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "SMS ಮೂಲಕ ನಿಮಗೆ ದೃಢೀಕರಣ ಕೋಡ್ ಅನ್ನು ಕಳುಹಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬದಲಾಗಿ ಧ್ವನಿ ಕರೆ ಮೂಲಕ ನಿಮ್ಮ ಕೋಡ್ ಸ್ವೀಕರಿಸಲು ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "ಧ್ವನಿ ಕರೆ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "ನಂತರ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "ನೀವು ಕೋಡ್ ನಮೂದಿಸಲು ಹಲವಾರು ಪ್ರಯತ್ನಗಳನ್ನು ಮಾಡಿದ್ದೀರಿ. {duration} ನಲ್ಲಿ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "ಬಹಳಷ್ಟು ಪ್ರಯತ್ನಗಳು"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "ನೀವು ಕೋಡ್ ನಮೂದಿಸಲು ಹಲವಾರು ಪ್ರಯತ್ನಗಳನ್ನು ಮಾಡಿದ್ದೀರಿ. ಕೋಡ್ ಅನ್ನು ಮರುಕಳುಹಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "ಕೋಡ್ ಅನ್ನು ಪುನಃ ಕಳುಹಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "ನಂಬರ್ ಎಡಿಟ್ ಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "ಕರೆ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "ನೀವು ನಮೂದಿಸಿದ ಫೋನ್ ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಫೋನ್ ಸಂಖ್ಯೆ ಸರಿಯಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "ಕೋಡ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "ನೀವು ನಮೂದಿಸಿದ ಫೋನ್ ಸಂಖ್ಯೆಗೆ ದೃಢೀಕರಣ ಕೋಡ್ ಅನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ನೀವು ನಮೂದಿಸಿದ ಸಂಖ್ಯೆಯು ಸರಿಯಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ ಅಥವಾ ಬೇರೆ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ ನೋಡಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "ನಂತರ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "ದೋಷ ಉಂಟಾಗಿದೆ ಮತ್ತು ದೃಢೀಕರಣ ಕೋಡ್ ಅನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {duration} ನಲ್ಲಿ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "ನೋಂದಾಯಿಸುವಲ್ಲಿ ಸಮಸ್ಯೆ ಎದುರಿಸುತ್ತಿದ್ದೀರಾ?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "ನಿಮ್ಮ ಎಸ್‌ಎಂಎಸ್ ಅಥಬಾ ಕರೆಯನ್ನು ಸ್ವೀಕರಿಸಲು ನಿಮ್ಮ ಫೋನ್‌ ಮೊಬೈಲ್ ಸಿಗ್ನಲ್ ಅನ್ನು ನಿಮ್ಮ ಫೋನ್‌ ಹೊಂದಿದೆ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "ನೀವು ಈ ಸಂಖ್ಯೆಗೆ ಫೋನ್ ಕರೆ ಸ್ವೀಕರಿಸಬಹುದು ಎಂಬುದನ್ನು ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನೀವು ಸರಿಯಾಗಿ ನಮೂದಿಸಿದ್ದೀರಿ ಎಂಬುದನ್ನು ಪರಿಶೀಲಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "ನಿಮಗೆ ಈಗಲೂ ನೋಂದಣಿ ಮಾಡಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ, ಈ <troubleshootingLink>ದೋಷ ನಿವಾರಣೆ ಹಂತಗಳನ್ನು</troubleshootingLink> ಅನುಸರಿಸಿ ಅಥವಾ <contactSupportLink>ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ</contactSupportLink>."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "ನಿಮ್ಮ ಪ್ರೊಫೈಲನ್ನು ಹೊಂದಿಸಿ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "ನೀವು ಮೆಸೇಜ್ ಮಾಡುವ ಜನರು, ಸಂಪರ್ಕಗಳು ಮತ್ತು ಗ್ರೂಪ್‌ಗಳಿಗೆ ಪ್ರೊಫೈಲ್‌ಗಳು ಕಾಣಿಸುತ್ತವೆ."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "ಫೋಟೋ ಸೇರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "ಮೊದಲ ಹೆಸರು (ಅಗತ್ಯವಿದೆ)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "ಕೊನೆಯ ಹೆಸರು (ಐಚ್ಛಿಕ)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "ಫೋನ್ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಯಾರೆಲ್ಲಾ ನನ್ನನ್ನು ಹುಡುಕಬಹುದು"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "ಬದಲಾಯಿಸಿ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "ಮುಗಿದಿದೆ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "ನಿಮ್ಮ ಅವತಾರ್"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "ನಿಮ್ಮ ಪಿನ್ ನಮೂದಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "ನಿಮ್ಮ ಖಾತೆಗಾಗಿ ನೀವು ರಚಿಸಿದ PIN ನಮೂದಿಸಿ. ಇದು ನಿಮ್ಮ SMS ದೃಢೀಕರಣ ಕೋಡ್‌ಗಿಂತ ಭಿನ್ನವಾಗಿದೆ. <needHelp>ಸಹಾಯ ಅಗತ್ಯವಿದೆಯೇ?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "ನಿಮ್ಮ ಪಿನ್ ನಮೂದಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "ತಪ್ಪಾದ ಪಿನ್"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {ತಪ್ಪಾದ ಪಿನ್. {triesRemaining,number}ಪ್ರಯತ್ನಗಳು ಉಳಿದಿವೆ.} other {ತಪ್ಪಾದ ಪಿನ್. {triesRemaining,number} ಪ್ರಯತ್ನಗಳು ಉಳಿದಿವೆ.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number}ಪ್ರಯತ್ನಗಳು ಉಳಿದಿವೆ.} other {{triesRemaining,number}ಪ್ರಯತ್ನಗಳು ಉಳಿದಿವೆ.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "ಸಹಾಯ ಅಗತ್ಯವಿದೆಯೇ?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "ನಿಮ್ಮ PIN ನೀವು ರಚಿಸಿದ 4+ ಅಂಕಿಗಳ ಕೋಡ್ ಆಗಿದ್ದು ಅದು ಸಂಖ್ಯಾತ್ಮಕ ಅಥವಾ ಆಲ್ಫಾನ್ಯೂಮರಿಕ್ ಆಗಿರಬಹುದು. ನಿಮ್ಮ PIN ನಿಮಗೆ ನೆನಪಾಗದಿದ್ದರೆ, ನೀವು ಹೊಸತನ್ನು ರಚಿಸಬಹುದು. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನೀವು ನೋಂದಾಯಿಸಬಹುದು ಮತ್ತು ಬಳಸಬಹುದು ಆದರೆ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಹಿತಿಯಂತಹ ಕೆಲವು ಸೇವ್ ಮಾಡಲಾದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನೀವು ಕಳೆದುಕೊಳ್ಳುತ್ತೀರಿ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "ನಿಮ್ಮ PIN ನೀವು ರಚಿಸಿದ 4+ ಅಂಕಿಗಳ ಕೋಡ್ ಆಗಿದ್ದು ಅದು ಸಂಖ್ಯಾತ್ಮಕ ಅಥವಾ ಆಲ್ಫಾನ್ಯೂಮರಿಕ್ ಆಗಿರಬಹುದು. ನಿಮ್ಮ PIN ನಿಮಗೆ ನೆನಪಿಲ್ಲದಿದ್ದರೆ, ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಮರು ನೋಂದಾಯಿಸಲು ನೀವು 7 ದಿನಗಳವರೆಗೆ ಕಾಯಬೇಕಾಗುತ್ತದೆ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "ಸ್ಕಿಪ್ ಮಾಡಿ ಮತ್ತು ಹೊಸ PIN ರಚಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "ತಪ್ಪಾದ ಪಿನ್"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {ನಿಮ್ಮಲ್ಲಿ {triesRemaining,number} ಪ್ರಯತ್ನ ಉಳಿದಿದೆ. ನಿಮ್ಮ ಪ್ರಯತ್ನದ ಸಂಖ್ಯೆ ಮುಗಿದರೆ, ನೀವು ಹೊಸ PIN ರಚಿಸಬಹುದು. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನೀವು ನೋಂದಾಯಿಸಿಕೊಳ್ಳಬಹುದು ಮತ್ತು ಬಳಸಬಹುದು ಆದರೆ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಹಿತಿಯಂತಹ ಕೆಲವು ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನೀವು ಕಳೆದುಕೊಳ್ಳುತ್ತೀರಿ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>.} other {ನಿಮ್ಮಲ್ಲಿ {triesRemaining,number} ಪ್ರಯತ್ನಗಳು ಉಳಿದಿದೆ. ನಿಮ್ಮ ಪ್ರಯತ್ನಗಳ ಸಂಖ್ಯೆ ಮುಗಿದರೆ, ನೀವು ಹೊಸ PIN ರಚಿಸಬಹುದು. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನೀವು ನೋಂದಾಯಿಸಿಕೊಳ್ಳಬಹುದು ಮತ್ತು ಬಳಸಬಹುದು ಆದರೆ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಹಿತಿಯಂತಹ ಕೆಲವು ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನೀವು ಕಳೆದುಕೊಳ್ಳುತ್ತೀರಿ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {ನಿಮ್ಮಲ್ಲಿ {triesRemaining,number} ಪ್ರಯತ್ನ ಉಳಿದಿದೆ. ನಿಮ್ಮ ಪ್ರಯತ್ನದ ಸಂಖ್ಯೆ ಮುಗಿದರೆ, ನಿಮ್ಮ ಖಾತೆಯನ್ನು 7 ದಿನಗಳವರೆಗೆ ಲಾಕ್ ಮಾಡಲಾಗುತ್ತದೆ. 7 ದಿನಗಳ ನಿಷ್ಕ್ರಿಯತೆಯ ನಂತರ, ನಿಮ್ಮ PIN ಇಲ್ಲದೆಯೇ ನೀವು ಮರು-ನೋಂದಣಿ ಮಾಡಬಹುದು. ಎಲ್ಲಾ ಕಂಟೆಂಟ್ ಅನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>.} other {ನಿಮ್ಮಲ್ಲಿ {triesRemaining,number} ಪ್ರಯತ್ನಗಳು ಉಳಿದಿವೆ. ನಿಮ್ಮ ಪ್ರಯತ್ನಗಳ ಸಂಖ್ಯೆ ಮುಗಿದರೆ, ನಿಮ್ಮ ಖಾತೆಯನ್ನು 7 ದಿನಗಳವರೆಗೆ ಲಾಕ್ ಮಾಡಲಾಗುತ್ತದೆ. 7 ದಿನಗಳ ನಿಷ್ಕ್ರಿಯತೆಯ ನಂತರ, ನಿಮ್ಮ PIN ಇಲ್ಲದೆಯೇ ನೀವು ಮರು-ನೋಂದಣಿ ಮಾಡಬಹುದು. ಎಲ್ಲಾ ಕಂಟೆಂಟ್ ಅನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "ತಪ್ಪಾದ ಪಿನ್"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "ನಿಮ್ಮPIN ಊಹೆಗಳ ಅವಕಾಶ ಮುಗಿದಿದೆ, ಹೊಸ PIN ರಚಿಸುವ ಮೂಲಕ ನಿಮ್ಮ Signal ಖಾತೆಯನ್ನು ಈಗಲೂ ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದು. ನಿಮ್ಮ ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆಗಾಗಿ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಯಾವುದೇ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಮಾಹಿತಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಲ್ಲದೆ ರಿಸ್ಟೋರ್ ಮಾಡಲಾಗುತ್ತದೆ."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "ಹೊಸ ಪಿನ್ ರಚಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "ಪಿನ್‌ಗಳ ಕುರಿತು ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "ಮೆನು ತೆರೆಯಿರಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "PIN ಸ್ಕಿಪ್ ಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "ಪಿನ್ ನಮೂದನ್ನು ಬಿಟ್ಟುಬಿಡುವುದೇ?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "ನಿಮ್ಮ PIN ನಿಮಗೆ ನೆನಪಾಗದಿದ್ದರೆ, ನೀವು ಹೊಸತನ್ನು ರಚಿಸಬಹುದು. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನೀವು ನೋಂದಾಯಿಸಬಹುದು ಮತ್ತು ಬಳಸಬಹುದು ಆದರೆ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮಾಹಿತಿಯಂತಹ ಕೆಲವು ಸೇವ್ ಮಾಡಲಾದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನೀವು ಕಳೆದುಕೊಳ್ಳುತ್ತೀರಿ. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "ಸ್ಕಿಪ್ ಮಾಡಿ ಮತ್ತು ಹೊಸ PIN ರಚಿಸಿ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "ನಿಮ್ಮ ಪಿನ್ ರಚಿಸಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಿಸ್ಟೋರ್ ಮಾಡಲು ಮತ್ತು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು Signal ನೊಂದಿಗೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿರಿಸಲು PIN ಸಹಾಯ ಮಾಡಬಲ್ಲುದು. <learnMore>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "ನಿಮ್ಮ ಪಿನ್ ರಚಿಸಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN ಕನಿಷ್ಠ 4 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "ಮೆನು ತೆರೆಯಿರಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "PIN ಗಳ ಕುರಿತು ಇನ್ನಷ್ಟು"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "ಪಿನ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "ಎಚ್ಚರಿಕೆ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "ನೀವು PIN ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದರೆ, ನೀವು Signal ಗೆ ಮರು ನೋಂದಣಿ ಮಾಡುವಾಗ ನೀವು ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಕಳೆದುಕೊಳ್ಳುವಿರಿ. PIN ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದಾಗ ನೀವು ನೋಂದಣಿ ಲಾಕ್ ಅನ್ನು ಆನ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "ಪಿನ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal PIN ಗಳ ಕುರಿತು"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN ಗಳು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು Signal ಎನ್ಕ್ರಿಪ್ಟ್ ಆಗಿರುವಂತೆ ಸಂಗ್ರಹಿಸುತ್ತವೆ ಆದ್ದರಿಂದ ನೀವು ಮಾತ್ರ ಅದನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದು. ನೀವು ರಿಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದಾಗ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್, ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳು ರಿಸ್ಟೋರ್ ಆಗುತ್ತವೆ."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "ನಿಮ್ಮ PIN ಅನ್ನು ದೃಢಪಡಿಸಿ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "ನೀವು ಈಗಷ್ಟೇ ರಚಿಸಿದ PIN ಅನ್ನು ಮರುನಮೂದಿಸಿ."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "ನಿಮ್ಮ ಪಿನ್ ನಮೂದಿಸಿ"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "ಖಾತೆಯನ್ನು ಲಾಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "ನಿಮ್ಮ ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆಯನ್ನು ರಕ್ಷಿಸಲು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಲಾಕ್ ಮಾಡಲಾಗಿದೆ. ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿನ 7 ದಿನಗಳ ನಿಷ್ಕ್ರಿಯತೆಯ ನಂತರ ನಿಮ್ಮ PIN ನ ಅಗತ್ಯವಿಲ್ಲದೆಯೇ ನೀವು ಈ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನೋಂದಾಯಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ. ಎಲ್ಲಾ ಕಂಟೆಂಟ್ ಅನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "ಬೇರೆ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "ಲಾಕ್ ಮಾಡಲಾದ ಖಾತೆಗಳ ಕುರಿತು ತಿಳಿಯಿರಿ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "ಅಪ್‌ಡೇಟ್‌ ಅಗತ್ಯವಿದೆ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "ನೋಂದಣಿಯೊಂದಿಗೆ ಮುಂದುವರಿಯಲು, Signal ನ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಗೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "ನಿಮ್ಮ ಕನೆಕ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "ಮುಂದುವರಿಯಲು, ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‍‌ನ ಇಂಟರ್‍‌ನೆಟ್ ಕನೆಕ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "ಸರಿ"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "ನೋಂದಣಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "ದೋಷ ಉಂಟಾಗಿದೆ ಮತ್ತು ನೋಂದಣಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈ ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ, ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal ಅನ್ನು ಮುಚ್ಚಲು ಸಾಧ್ಯವಿಲ್ಲ.",
@@ -6305,6 +8056,12 @@
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "“Signal” ಅನ್ನು ಆನ್ ಮಾಡಿ"
   },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "Signal ಗಾಗಿ ಮೈಕ್ರೊಫೋನ್ ಆಕ್ಸೆಸ್‍ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "Signal ಗಾಗಿ ಕ್ಯಾಮರಾ ಆಕ್ಸೆಸ್‍ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಹೋಗಿ"
   },
@@ -6337,6 +8094,9 @@
   },
   "icu:MyStories__delete": {
     "messageformat": "ಈ ಸ್ಟೋರಿ ಅಳಿಸಿಹಾಕುವುದೇ? ಇದನ್ನು ಸ್ವೀಕರಿಸಿದ ಎಲ್ಲರಿಗೂ ಇದನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:MyStories__delete-group-story-for-me": {
+    "messageformat": "ಈ ಸ್ಟೋರಿ ಅನ್ನು ಅಳಿಸಬೇಕೇ? ಗುಂಪು ಕೊನೆಗೊಂಡಿರುವುದರಿಂದ ಅದನ್ನು ನಿಮಗಾಗಿ ಮಾತ್ರ ಅಳಿಸಲಾಗುತ್ತದೆ."
   },
   "icu:payment-event-notification-message-you-label": {
     "messageformat": "ನೀವು {receiver} ಅವರಿಗೆ ಪಾವತಿಯನ್ನು ಪ್ರಾರಂಭಿಸಿದ್ದೀರಿ"
@@ -6371,6 +8131,9 @@
   "icu:MessageRequestResponseNotification__Message--Accepted": {
     "messageformat": "ನೀವು ಮೆಸೇಜ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿದಿರಿ"
   },
+  "icu:MessageRequestResponseNotification__Message--Accepted-Contact-Title": {
+    "messageformat": "ನೀವು {userProfileName} ಅವರ ಸಂದೇಶ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿದ್ದೀರಿ"
+  },
   "icu:MessageRequestResponseNotification__Message--Reported": {
     "messageformat": "ಸ್ಪ್ಯಾಮ್ ಎಂದು ವರದಿ ಮಾಡಲಾಗಿದೆ"
   },
@@ -6386,8 +8149,8 @@
   "icu:MessageRequestResponseNotification__Message--Unblocked--Group": {
     "messageformat": "ನೀವು ಗುಂಪನ್ನು ಅನ್‌ಬ್ಲಾಕ್ ಮಾಡಿದ್ದೀರಿ"
   },
-  "icu:MessageRequestResponseNotification__Button--Options": {
-    "messageformat": "ಆಯ್ಕೆಗಳು"
+  "icu:MessageRequestResponseNotification__Button--block-or-report": {
+    "messageformat": "ನಿರ್ಬಂಧಿಸಿ ಅಥವಾ ವರದಿಮಾಡಿ..."
   },
   "icu:MessageRequestResponseNotification__Button--LearnMore": {
     "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
@@ -6409,15 +8172,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೊಟೋವನ್ನು ನೋಡಬಹುದು ಮತ್ತು ನೀವು ಅವರಿಂದ ಮರೆಮಾಡದ ಹೊರತಾಗಿ, \"ನನ್ನ ಸ್ಟೋರಿ\" ಯ ಪೋಸ್ಟ್ ಗಳನ್ನು ನೋಡಬಹುದು"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "ನಿಮ್ಮ ಸಾಧನಗಳಾದ್ಯಂತ ಅಳಿಸುವಿಕೆಯನ್ನು ಸಿಂಕ್ ಮಾಡಲಾಗಿದೆ"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "ನೀವು ಮೆಸೇಜ್‌ಗಳು ಅಥವಾ ಚಾಟ್‌ಗಳನ್ನು ಅಳಿಸಿದಾಗ, ಅವು ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಅಳಿಸಿ ಹೋಗುತ್ತವೆ."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "ಅರ್ಥವಾಯಿತು"
   },
   "icu:Stories__title": {
     "messageformat": "ಸ್ಟೋರೀಸ್"
@@ -6560,8 +8314,8 @@
   "icu:StoriesSettings__view-receipts--label": {
     "messageformat": "ವೀಕ್ಷಣೆ ರಸೀದಿಗಳು"
   },
-  "icu:StoriesSettings__view-receipts--description": {
-    "messageformat": "ಈ ಸೆಟ್ಟಿಂಗ್ ಬದಲಾಯಿಸಲು, ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಾಧನದಲ್ಲಿ Signal ಆ್ಯಪ್ ತೆರೆಯಿರಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು -> ಸ್ಟೋರೀಸ್ ಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ"
+  "icu:StoriesSettings__view-receipts--new-description": {
+    "messageformat": "ಸ್ಟೋರೀಸ್ ಅನ್ನು ವೀಕ್ಷಿಸಿದಾಗ ನೋಡಿ ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಿ. ನಿಷ್ಕ್ರಿಯಗೊಂಡಿದ್ದರೆ, ನಿಮ್ಮ ಸ್ಟೋರಿಯನ್ನು ಇತರರು ವೀಕ್ಷಿಸಿದಾಗ ನಿಮಗೆ ಕಾಣಿಸುವುದಿಲ್ಲ."
   },
   "icu:GroupStorySettingsModal__members_title": {
     "messageformat": "ಈ ಸ್ಟೋರಿಯನ್ನು ಯಾರು ವೀಕ್ಷಿಸಬಹುದು"
@@ -6688,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "ಇನ್ನಷ್ಟು ಕ್ರಮಗಳು"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "ನಿಮ್ಮ ಸ್ಟೋರೀಸ್ ಅನ್ನು ಯಾರು ವೀಕ್ಷಿಸಿದ್ದಾರೆ ಎಂದು ನೋಡಲು ರಸೀದಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ. ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಾಧನದಲ್ಲಿ Signal ಆ್ಯಪ್ ತೆರೆಯಿರಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು > ಸ್ಟೋರೀಸ್ ಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ."
@@ -6848,11 +8605,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "ಸಾಂದರ್ಭಿಕ‌ ಮೆನು"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "ಯೂಸರ್‌ನೇಮ್"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "ಯೂಸರ್‌ನೇಮ್"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "ಯೂಸರ್‌ನೇಮ್‌ಗಳನ್ನು ಯಾವಾಗಲೂ ಸಂಖ್ಯೆಗಳ ಸೆಟ್‌ನೊಂದಿಗೆ ಜೋಡಿ ಮಾಡಲಾಗುತ್ತದೆ."
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "ಯೂಸರ್‌ನೇಮ್ ಅಂಕಿಗಳು"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
@@ -6951,6 +8714,75 @@
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "ವಜಾಗೊಳಿಸಿ"
   },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "ನಿಮ್ಮ Signal ಪಿನ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "ನೀವು ಇದನ್ನು ನೆನಪಿಸಿಕೊಳ್ಳುವುದಕ್ಕಾಗಿ ನಿಮಗೆ ನಿಮ್ಮ PIN ಅನ್ನು ದೃಢೀಕರಿಸಿಕೊಳ್ಳಲು ನಾವು ಆಗಾಗ್ಗೆ ಕೇಳುತ್ತೇವೆ."
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "ಈಗಲ್ಲ"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "ನಿಮ್ಮ Signal ಪಿನ್ ಅನ್ನು ನಮೂದಿಸಿ"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "ನಿಮ್ಮ PIN ಅನ್ನು ನೆನಪಿನಲ್ಲಿ ಉಳಿಸಿಕೊಳ್ಳಲು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು, ಇದನ್ನು ಆಗಾಗ್ಗೆ ನಮೂದಿಸುವಂತೆ ನಾವು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತೇವೆ. ಸಮಯ ಸರಿದಂತೆ ಇದನ್ನು ನಾವು ಕಡಿಮೆ ಬಾರಿ ಕೇಳುತ್ತೇವೆ."
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "ನಿಮ್ಮ ಪಿನ್ ನಮೂದಿಸಿ"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "ತಪ್ಪು ಪಿನ್. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "PIN ಮರೆತಿದ್ದೀರಾ"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "PIN ಸರಿಯಾಗಿದೆ. ನಾವು ನಂತರ ನಿಮಗೆ ಪುನಃ ರಿಮೈಂಡ್ ಮಾಡುತ್ತೇವೆ."
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "ನಿಮ್ಮ Signal PIN ಬದಲಾಯಿಸಿ"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "ನಿಮ್ಮ Signal PIN ರಚಿಸಿ"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "ಈ ಸಾಧನವನ್ನು ನೋಂದಾಯಿಸಿರುವವರೆಗೆ ನಿಮ್ಮ ಪಿನ್ ಅನ್ನು ನೀವು ಬದಲಾಯಿಸಬಹುದು. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "PIN ಗಳು ಮಾಹಿತಿಯನ್ನು Signal ಎನ್ಕ್ರಿಪ್ಟ್ ಆಗಿರುವಂತೆ ಸಂಗ್ರಹಿಸುತ್ತವೆ ಹಾಗಾಗಿ ನೀವು ಮಾತ್ರ ಅದನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದು. ನೀವು ಮರುಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದಾಗ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್, ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳು ರಿಸ್ಟೋರ್ ಆಗುತ್ತವೆ. ಆ್ಯಪ್ ತೆರೆಯಲು ನಿಮಗೆ ನಿಮ್ಮ PIN ಬೇಕಾಗುವುದಿಲ್ಲ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "ನಿಮ್ಮ Signal ಪಿನ್ ಅನ್ನು ದೃಢಪಡಿಸಿ"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "ನೀವು ಈಗ ತಾನೇ ರಚಿಸಿದ PIN ನಮೂದಿಸಿ."
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "ಹೊಸ PIN ನಮೂದಿಸಿ"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "ಪಿನ್ ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "ದೃಢೀಕರಿಸಿ"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "ಹೊಸ PIN ರಚಿಸಲಾಗಿದೆ."
+  },
   "icu:UnsupportedOSWarningDialog__body": {
     "messageformat": "ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನ {OS} ಆವೃತ್ತಿಯನ್ನು Signal desktop ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. Signal ಬಳಕೆಯನ್ನು ಮುಂದುವರಿಸಲು, ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್ ಅನ್ನು {expirationDate} ನ ಒಳಗೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ. <learnMoreLink>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</learnMoreLink>"
   },
@@ -6964,16 +8796,13 @@
     "messageformat": "ಎಡಿಟ್ ಮಾಡಲಾಗಿದೆ"
   },
   "icu:MessageMetadata__pinned": {
-    "messageformat": "Pinned"
+    "messageformat": "ಪಿನ್ ಮಾಡಲಾದ"
   },
   "icu:DraftGifMessageSendModal__Title": {
     "messageformat": "ಮೆಸೇಜ್ ಸೇರಿಸಿ"
   },
   "icu:DraftGifMessageSendModal__SendButtonLabel": {
     "messageformat": "ಕಳುಹಿಸಿ"
-  },
-  "icu:DraftGifMessageSendModal__CancelButtonLabel": {
-    "messageformat": "ರದ್ದುಮಾಡಿ"
   },
   "icu:EditHistoryMessagesModal__title": {
     "messageformat": "ಎಡಿಟ್‌ನ ಇತಿಹಾಸ"
@@ -7143,9 +8972,6 @@
   "icu:CallLinkDetails__DeleteLinkModal__Body": {
     "messageformat": "ಈ ಲಿಂಕ್ ಹೊಂದಿರುವ ಯಾರಿಗೂ ಇನ್ನು ಮುಂದೆ ಈ ಲಿಂಕ್ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದಿಲ್ಲ."
   },
-  "icu:CallLinkDetails__DeleteLinkModal__Cancel": {
-    "messageformat": "ರದ್ದುಮಾಡಿ"
-  },
   "icu:CallLinkDetails__DeleteLinkModal__Delete": {
     "messageformat": "ಅಳಿಸಿ"
   },
@@ -7173,12 +8999,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "ಪ್ರವೇಶವನ್ನು ನಿರಾಕರಿಸಿ"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "ಆಫ಼್"
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "ಆನ್"
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "ಕರೆ ಹೆಸರು ಸೇರಿಸಿ"
   },
@@ -7200,13 +9020,16 @@
   "icu:ProfileNameWarningModal__description--direct": {
     "messageformat": "Signal ನಲ್ಲಿರುವ ಪ್ರೊಫೈಲ್ ಹೆಸರುಗಳನ್ನು ಅವುಗಳ ಖಾತೆದಾರರು ಆಯ್ಕೆಮಾಡುತ್ತಾರೆ:"
   },
-  "icu:ProfileNameWarningModal__list--item1--direct": {
-    "messageformat": "ಪ್ರೊಫೈಲ್ ಹೆಸರುಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ"
+  "icu:ProfileNameWarningModal__warning--signal-cant-verify": {
+    "messageformat": "Signal, ಹೆಸರುಗಳು ಮತ್ತು ಫೋಟೋಗಳನ್ನು ದೃಢೀಕರಿಸುವುದಿಲ್ಲ"
   },
-  "icu:ProfileNameWarningModal__list--item2--direct": {
+  "icu:ProfileNameWarningModal__warning--signal-wont-contact": {
+    "messageformat": "Signal ಎಂದಿಗೂ ನಿಮ್ಮ ನೋಂದಣಿ ಕೋಡ್, ಪಿನ್ ಅಥವಾ ರಿಕವರ್ ಕೀ ಗಾಗಿ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ"
+  },
+  "icu:ProfileNameWarningModal__warning--be-cautious": {
     "messageformat": "ಇತರರಂತೆ ಸೋಗುಹಾಕುವ ಖಾತೆಗಳ ಬಗ್ಗೆ ಜಾಗರೂಕರಾಗಿರಿ"
   },
-  "icu:ProfileNameWarningModal__list--item3--direct": {
+  "icu:ProfileNameWarningModal__warning--dont-share-info": {
     "messageformat": "ನಿಮಗೆ ಪರಿಚಯವಿಲ್ಲದ ಜನರೊಂದಿಗೆ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ"
   },
   "icu:ProfileNameWarningModal__description--group": {
@@ -7224,14 +9047,47 @@
   "icu:SaveMultiDialog__title": {
     "messageformat": "ಲಗತ್ತುಗಳನ್ನು ಸೇವ್ ಮಾಡಿ"
   },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "ಮೆಸೇಜ್"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "ಮೆಸೇಜ್"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "ಗುಂಪಿಗೆ ಸೇರಿಸಿ"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "ಅಡ್ಡಹೆಸರು"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "ಟಿಪ್ಪಣಿಗಳು"
+  },
+  "icu:email-v2": {
+    "messageformat": "ಇಮೇಲ್"
+  },
+  "icu:home-v2": {
+    "messageformat": "ಮನೆ ವಿಳಾಸ"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "ಮೊಬೈಲ್"
+  },
+  "icu:work-v2": {
+    "messageformat": "ಕೆಲಸ"
+  },
+  "icu:phone-v2": {
+    "messageformat": "ಫೋನ್"
+  },
+  "icu:address-v2": {
+    "messageformat": "ವಿಳಾಸ"
+  },
   "icu:WhatsNew__modal-title": {
     "messageformat": "ಹೊಸತೇನಿದೆ"
   },
-  "icu:PreferencesDonations__title": {
-    "messageformat": "ಲಾಭಕ್ಕಿಂತ ಗೌಪ್ಯತೆಗೆ ಹೆಚ್ಚು ಮಹತ್ವ"
+  "icu:PreferencesDonations__title-v2": {
+    "messageformat": "ಲಾಭರಹಿತ ಸಂಸ್ಥೆಯೆಂಬ ಹೆಗ್ಗಳಿಕೆ"
   },
-  "icu:PreferencesDonations__description": {
-    "messageformat": "ಖಾಸಗಿ ಮೆಸೇಜ್ ಮಾಡುವಿಕೆ, ನಿಮ್ಮ ಹಣದಿಂದ. ಜಾಹೀರಾತುಗಳಿಲ್ಲ, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ, ರಾಜಿ ಒಪ್ಪಂದಗಳಿಲ್ಲ. Signal ಅನ್ನು ಬೆಂಬಲಿಸಲು ಈಗಲೇ ದೇಣಿಗೆ ನೀಡಿ. <readMoreLink>ಇನ್ನಷ್ಟು ಓದಿ</readMoreLink>"
+  "icu:PreferencesDonations__description-v2": {
+    "messageformat": "ಖಾಸಗಿ ಮೆಸೇಜ್ ಮಾಡುವಿಕೆಯನ್ನು ಬೆಂಬಲಿಸಲು ದೇಣಿಗೆ ನೀಡಿ. Signal ಅನ್ನು ಸ್ವತಂತ್ರವಾಗಿ ಮತ್ತು ಜಾಹೀರಾತು-ಮುಕ್ತವಾಗಿ ಇರಿಸಿ. <readMoreLink>ಇನ್ನಷ್ಟು ಓದಿ</readMoreLink>"
   },
   "icu:PreferencesDonations__donate-button": {
     "messageformat": "ದೇಣಿಗೆ ನೀಡಿ"
@@ -7254,8 +9110,20 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "ನಿಮ್ಮ ಮಾಹಿತಿಯು ಖಾಸಗಿಯಾಗಿದೆ"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>ನೀವು ದೇಣಿಗೆ ನೀಡುವಾಗ Signal ನಿಮ್ಮ ಯಾವುದೇ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ ಅಥವಾ ಸ್ಟೋರ್ ಮಾಡುವುದಿಲ್ಲ.</paragraph><paragraph>ನಿಮ್ಮ ದೇಣಿಗೆಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ನಾವು Stripe ಅನ್ನು ನಮ್ಮ ಪಾವತಿ ಪ್ರೊಸೆಸರ್ ಆಗಿ ಬಳಸುತ್ತೇವೆ. ನೀವು ಅವರಿಗೆ ಒದಗಿಸುವ ಯಾವುದೇ ಮಾಹಿತಿಯನ್ನು ನಾವು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡುವುದಿಲ್ಲ, ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ ಅಥವಾ ಉಳಿಸುವುದಿಲ್ಲ.</paragraph><paragraph>Signal ನಿಮ್ಮ ದೇಣಿಗೆಯನ್ನು ನಿಮ್ಮ Signal ಖಾತೆಗೆ ಕನೆಕ್ಟ್ ಮಾಡುವುದಿಲ್ಲ ಮತ್ತು ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.</paragraph><paragraph>ನಿಮ್ಮ ಬೆಂಬಲಕ್ಕೆ ಧನ್ಯವಾದಗಳು!</paragraph>"
+  "icu:PreferencesDonations__privacy-modal-intro": {
+    "messageformat": "ಸ್ವತಂತ್ರ ಲಾಭರಹಿತ ಸಂಸ್ಥೆಯಾಗಿ, Signal ಖಾಸಗಿ ಮೆಸೇಜ್ ಕಳುಹಿಸುವಿಕೆ ಮತ್ತು ಕರೆಗಳಿಗೆ ಬದ್ಧವಾಗಿದೆ. ಜಾಹೀರಾತುಗಳಿಲ್ಲ, ಟ್ರ್ಯಾಕರ್‌ಗಳಿಲ್ಲ, ಕಣ್ಗಾವಲಿಲ್ಲ. Signal ಅನ್ನು ಬೆಂಬಲಿಸಲು ಇಂದೇ ದೇಣಿಗೆ ನೀಡಿ."
+  },
+  "icu:PreferencesDonations__privacy-modal-list-1": {
+    "messageformat": "ನೀವು ದೇಣಿಗೆ ನೀಡಿದಾಗ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಐಚ್ಛಿಕ ಬ್ಯಾಡ್ಜ್ ಪಡೆಯಿರಿ"
+  },
+  "icu:PreferencesDonations__privacy-modal-list-2": {
+    "messageformat": "ನಿಮ್ಮ ಗೌಪ್ಯತೆ ನಮ್ಮ ಧ್ಯೇಯವಾಗಿದೆ"
+  },
+  "icu:PreferencesDonations__privacy-modal-list-3": {
+    "messageformat": "Signal 501c3 ಲಾಭರಹಿತ ಸಂಸ್ಥೆಯಾಗಿದೆ. US ದೇಣಿಗೆಗಳಿಗೆ ತೆರಿಗೆ ವಿನಾಯಿತಿ ಇದೆ."
+  },
+  "icu:PreferencesDonations__privacy-modal-icon-accessibility-label": {
+    "messageformat": "Signal ಲೋಗೊ ಶೈಲಿಯಲ್ಲಿ ಹೃದಯದ ಐಕಾನ್"
   },
   "icu:PreferencesDonations__privacy-modal-ok": {
     "messageformat": "ಸರಿ"
@@ -7347,6 +9215,15 @@
   "icu:DonateFlow__discard-dialog-remove-info": {
     "messageformat": "ಮಾಹಿತಿಯನ್ನು ತೆಗೆದುಹಾಕಿ"
   },
+  "icu:DonateFlow__discard-paypal-dialog-body": {
+    "messageformat": "ತೊರೆಯುವುದರಿಂದ ನಿಮ್ಮ ದೇಣಿಗೆ ರದ್ದಾಗುತ್ತದೆ."
+  },
+  "icu:DonateFlow__discard-paypal-dialog-discard": {
+    "messageformat": "ತೊರೆಯಿರಿ"
+  },
+  "icu:DonateFlow__discard-paypal-dialog-cancel": {
+    "messageformat": "ಪುಟದಲ್ಲೇ ಇರಿ"
+  },
   "icu:DonateFlow__continue": {
     "messageformat": "ಮುಂದುವರಿಸಿ"
   },
@@ -7365,8 +9242,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "ಒಂದು ಬಾರಿ"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "Signal ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತಿರುವುದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಮುಕ್ತ ಅಭಿವ್ಯಕ್ತಿಯನ್ನು ರಕ್ಷಿಸುವ ಮತ್ತು ಓಪನ್ ಸೋರ್‍ಸ್ ಗೌಪ್ಯತೆ ತಂತ್ರಜ್ಞಾನದ ಮೂಲಕ ಪ್ರಪಂಚದಾದ್ಯಂತ ಲಕ್ಷಾಂತರ ಜನರಿಗೆ ಸುರಕ್ಷಿತ ಜಾಗತಿಕ ಸಂವಹನವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವ ಧ್ಯೇಯವನ್ನು ಉತ್ತೇಜಿಸಲು ನಿಮ್ಮ ಕೊಡುಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ನೀವು ಯುನೈಟೆಡ್ ಸ್ಟೇಟ್ಸ್ ನಿವಾಸಿಯಾಗಿದ್ದರೆ, ನಿಮ್ಮ ತೆರಿಗೆ ದಾಖಲೆಗಳಿಗಾಗಿ ಈ ರಸೀದಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ. Signal Technology Foundation ಎಂಬುದು ಯುನೈಟೆಡ್ ಸ್ಟೇಟ್ಸ್‌ನಲ್ಲಿ ಆಂತರಿಕ ಕಂದಾಯ ಸಂಹಿತೆಯ ಸೆಕ್ಷನ್ 501c3 ಅಡಿಯಲ್ಲಿ ತೆರಿಗೆ ವಿನಾಯಿತಿ ಪಡೆದ ಲಾಭರಹಿತ ಸಂಸ್ಥೆಯಾಗಿದೆ. ನಮ್ಮ ಫೆಡರಲ್ ತೆರಿಗೆ ಐಡಿ 82-4506840."
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Signal ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತಿರುವುದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಮುಕ್ತ ಅಭಿವ್ಯಕ್ತಿಯನ್ನು ರಕ್ಷಿಸುವ ಮತ್ತು ಓಪನ್ ಸೋರ್‍ಸ್ ಗೌಪ್ಯತೆ ತಂತ್ರಜ್ಞಾನದ ಮೂಲಕ ಪ್ರಪಂಚದಾದ್ಯಂತ ಲಕ್ಷಾಂತರ ಜನರಿಗೆ ಸುರಕ್ಷಿತ ಜಾಗತಿಕ ಸಂವಹನವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವ ಧ್ಯೇಯವನ್ನು ಉತ್ತೇಜಿಸಲು ನಿಮ್ಮ ಕೊಡುಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ನೀವು ಯುನೈಟೆಡ್ ಸ್ಟೇಟ್ಸ್ ನಿವಾಸಿಯಾಗಿದ್ದರೆ, ನಿಮ್ಮ ತೆರಿಗೆ ದಾಖಲೆಗಳಿಗಾಗಿ ಈ ರಸೀದಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ. Signal Technology Foundation ಎಂಬುದು ಯುನೈಟೆಡ್ ಸ್ಟೇಟ್ಸ್‌ನಲ್ಲಿ Internal Revenue Code ನ ಸೆಕ್ಷನ್ 501c3 ಅಡಿಯಲ್ಲಿ ತೆರಿಗೆ ವಿನಾಯಿತಿ ಪಡೆದ ಲಾಭರಹಿತ ಸಂಸ್ಥೆಯಾಗಿದೆ. ನಮ್ಮ Federal Tax ID is 82-4506840. ಈ ಕೊಡುಗೆಯ ಪರಿಗಣನೆಯಲ್ಲಿ Signal ಯಾವುದೇ ಸರಕುಗಳು ಅಥವಾ ಸೇವೆಗಳನ್ನು ಒದಗಿಸುವುದಿಲ್ಲ."
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "ಈಗಲೇ ದೇಣಿಗೆ ನೀಡಿ"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ದೇಣಿಗೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಇಂಟರ್ನೆಟ್‌ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಿ."
@@ -7392,6 +9272,15 @@
   "icu:Donations__Toast__ConfirmationNeeded": {
     "messageformat": "ನಿಮ್ಮಲ್ಲಿ ದೃಢೀಕರಣ ಅಗತ್ಯವಿರುವ ದೇಣಿಗೆ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ."
   },
+  "icu:Donations__Toast__PaypalConfirmationNeeded": {
+    "messageformat": "ನಿಮ್ಮಲ್ಲಿ ದೃಢೀಕರಣ ಅಗತ್ಯವಿರುವ ದೇಣಿಗೆ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ."
+  },
+  "icu:Donations__Toast__PaypalCanceled": {
+    "messageformat": "PayPal ದೇಣಿಗೆ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "icu:Donations__Toast__PaypalError": {
+    "messageformat": "PayPal ದೇಣಿಗೆಯನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುವಲ್ಲಿ ದೋಷ. ನಿಮಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗಿಲ್ಲ."
+  },
   "icu:Donations__BadgeApplicationFailed__Title": {
     "messageformat": "ದೇಣಿಗೆ ಯಶಸ್ವಿಯಾಗಿದೆ, ಆದರೆ ನಿಮ್ಮ ಬ್ಯಾಡ್ಜ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
   },
@@ -7407,11 +9296,41 @@
   "icu:Donations__DonationInterrupted__RetryButton": {
     "messageformat": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
   },
+  "icu:Donations__PaymentMethod": {
+    "messageformat": "ಪಾವತಿ ವಿಧಾನ"
+  },
   "icu:Donations__PaymentMethodDeclined": {
     "messageformat": "ಪಾವತಿ ವಿಧಾನವನ್ನು ನಿರಾಕರಿಸಲಾಗಿದೆ"
   },
   "icu:Donations__PaymentMethodDeclined__Description": {
     "messageformat": "ಇನ್ನೊಂದು ಪಾವತಿ ವಿಧಾನವನ್ನು ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ."
+  },
+  "icu:DonateFlow__PaymentCardIcon__AccessibilityLabel": {
+    "messageformat": "ಪಾವತಿ ಕಾರ್ಡ್ ಐಕಾನ್"
+  },
+  "icu:DonateFlow__CreditOrDebitCard": {
+    "messageformat": "ಕ್ರೆಡಿಟ್ ಅಥವಾ ಡೆಬಿಟ್ ಕಾರ್ಡ್"
+  },
+  "icu:DonateFlow__Paypal__AccessibilityLabel": {
+    "messageformat": "PayPal"
+  },
+  "icu:DonateFlow__Paypal__Cancel": {
+    "messageformat": "ರದ್ದುಮಾಡಿ"
+  },
+  "icu:DonateFlow__Paypal__CompleteDonation": {
+    "messageformat": "ದೇಣಿಗೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ"
+  },
+  "icu:Donations__PaypalCanceled": {
+    "messageformat": "PayPal ದೇಣಿಗೆ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "icu:Donations__PaypalCanceled__Description": {
+    "messageformat": "ನಿಮಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಬೇರೆ ಪಾವತಿ ವಿಧಾನವನ್ನು ಬಳಸಿ."
+  },
+  "icu:Donations__PaypalError": {
+    "messageformat": "PayPal ದೇಣಿಗೆಯನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುವಲ್ಲಿ ದೋಷ"
+  },
+  "icu:Donations__PaypalError__Description": {
+    "messageformat": "ನಿಮಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಬೇರೆ ಪಾವತಿ ವಿಧಾನವನ್ನು ಬಳಸಿ."
   },
   "icu:Donations__Failed3dsValidation": {
     "messageformat": "ದೃಢೀಕರಣ ವಿಫಲವಾಗಿದೆ"
@@ -7473,89 +9392,143 @@
   "icu:Donations__badge-modal--help-text": {
     "messageformat": "ನೀವು ಇದನ್ನು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಾಧನದಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್‍ಗಳು → Signal ಗೆ ದೇಣಿಗೆ ನೀಡುವುದು → ಬ್ಯಾಡ್ಜ್‌ಗಳು ಎಂಬುದರ ಅಡಿಯಲ್ಲಿ ಹೊಂದಿಸಬಹುದು"
   },
-  "icu:CallQualitySurvey__CloseButton__AccessibilityLabel": {
-    "messageformat": "Close"
-  },
-  "icu:CallQualitySurvey__BackButton__AccessibilityLabel": {
-    "messageformat": "Back"
-  },
   "icu:CallQualitySurvey__HowWasYourCall__PageTitle": {
-    "messageformat": "How was your call?"
+    "messageformat": "ನಿಮ್ಮ ಕರೆ ಹೇಗಿತ್ತು?"
   },
   "icu:CallQualitySurvey__HowWasYourCall__PageDescription": {
-    "messageformat": "This helps us improve calls in Signal. No personally identifiable information will be stored."
+    "messageformat": "ಇದು Signal ನಲ್ಲಿ ಕರೆಗಳನ್ನು ಸುಧಾರಿಸಲು ನಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ವೈಯಕ್ತಿಕವಾಗಿ ಗುರುತಿಸಬಹುದಾದ ಯಾವುದೇ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗುವುದಿಲ್ಲ."
   },
   "icu:CallQualitySurvey__HowWasYourCall__Response__HadIssues": {
-    "messageformat": "Had issues"
+    "messageformat": "ಸಮಸ್ಯೆಗಳಿದ್ದವು"
   },
   "icu:CallQualitySurvey__HowWasYourCall__Response__Great": {
-    "messageformat": "Great"
+    "messageformat": "ಅದ್ಭುತ"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__PageTitle": {
-    "messageformat": "What issues did you have?"
+    "messageformat": "ನೀವು ಯಾವ ಸಮಸ್ಯೆಗಳನ್ನು ಎದುರಿಸಿದಿರಿ?"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__IssuesList__Heading": {
-    "messageformat": "Select all that apply"
+    "messageformat": "ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
   },
   "icu:CallQualitySurvey__Issue--AUDIO": {
-    "messageformat": "Audio issue"
+    "messageformat": "ಆಡಿಯೊ ಸಮಸ್ಯೆ"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_STUTTERING": {
-    "messageformat": "Audio stuttering"
+    "messageformat": "ಆಡಿಯೊ ತೊದಲುವಿಕೆ"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_LOCAL_ECHO": {
-    "messageformat": "I heard echo"
+    "messageformat": "ನನಗೆ ಪ್ರತಿಧ್ವನಿ ಕೇಳಿಸಿತು"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_REMOTE_ECHO": {
-    "messageformat": "Others heard echo"
+    "messageformat": "ಇತರರಿಗೆ ಪ್ರತಿಧ್ವನಿ ಕೇಳಿಸಿತು"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_DROP": {
-    "messageformat": "Audio cut out"
+    "messageformat": "ಆಡಿಯೊದಲ್ಲಿ ದಿಢೀರ್ ವ್ಯತ್ಯಯ"
   },
   "icu:CallQualitySurvey__Issue--VIDEO": {
-    "messageformat": "Video issue"
+    "messageformat": "ವೀಡಿಯೊ ಸಮಸ್ಯೆ"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_NO_CAMERA": {
-    "messageformat": "Camera didn't work"
+    "messageformat": "ಕ್ಯಾಮರಾ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_LOW_QUALITY": {
-    "messageformat": "Poor video quality"
+    "messageformat": "ಕಳಪೆ ವೀಡಿಯೊ ಗುಣಮಟ್ಟ"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_LOW_RESOLUTION": {
-    "messageformat": "Low resolution"
+    "messageformat": "ಕಡಿಮೆ ರೆಸಲ್ಯೂಷನ್"
   },
   "icu:CallQualitySurvey__Issue--CALL_DROPPED": {
-    "messageformat": "Call dropped"
+    "messageformat": "ಕರೆ ಕಡಿತಗೊಂಡಿತು"
   },
   "icu:CallQualitySurvey__Issue--OTHER": {
-    "messageformat": "Something else"
+    "messageformat": "ಬೇರೆ ಸಮಸ್ಯೆ"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__AccessibilityLabel": {
-    "messageformat": "Issues description"
+    "messageformat": "ಸಮಸ್ಯೆಗಳ ವಿವರಣೆ"
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__Placeholder": {
+    "messageformat": "ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__HelpText": {
-    "messageformat": "Please include any details relevant to the issue. Anything you share here will be kept private and will only be used to help improve calls in Signal."
+    "messageformat": "ಸಮಸ್ಯೆಗೆ ಸಂಬಂಧಿಸಿದ ಯಾವುದೇ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ. ನೀವು ಇಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳುವ ಯಾವುದೇ ಸಂಗತಿಯನ್ನು ಖಾಸಗಿಯಾಗಿ ಇರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು Signal ನಲ್ಲಿ ಕರೆಗಳನ್ನು ಸುಧಾರಿಸುವುದಕ್ಕೆ ಸಹಾಯ ಮಾಡಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__ErrorText": {
+    "messageformat": "ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__ContinueButton": {
-    "messageformat": "Continue"
+    "messageformat": "ಮುಂದುವರಿಸಿ"
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__ContinueButton__DisabledTooltip": {
+    "messageformat": "ಮುಂದುವರಿಯಲು ಆಯ್ಕೆಯನ್ನು ಮಾಡಿ"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__PageTitle": {
-    "messageformat": "Help us improve"
+    "messageformat": "ಸುಧಾರಿಸಲು ನಮಗೆ ಸಹಾಯ ಮಾಡಿ"
   },
-  "icu:CallQualitySurvey__ConfirmSubmission__PageDescription": {
-    "messageformat": "This helps us learn more about calls and what is working or not working. You can view your debug log before submitting."
+  "icu:CallQualitySurvey__ConfirmSubmission__PageDescriptionWithDiagnosticLink": {
+    "messageformat": "ಸಲ್ಲಿಸುವುದರಿಂದ <diagnosticInfoLink>ನಿಮ್ಮ ಕರೆಯ ಕುರಿತ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ ಮಾಹಿತಿ</diagnosticInfoLink> ಜೊತೆಗೆ ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ . ಕರೆಯ ಗುಣಮಟ್ಟವನ್ನು ಸುಧಾರಿಸಲು ನಮಗೆ ಸಹಾಯ ಮಾಡುವುದಕ್ಕೆ ನೀವು ಐಚ್ಛಿಕವಾಗಿ ಡೀಬಗ್ ಲಾಗ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಬಹುದು."
   },
   "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__Label": {
-    "messageformat": "Share debug log"
+    "messageformat": "ಡೀಬಗ್ ಲಾಗ್ ಹಂಚಿಕೊಳ್ಳಿ"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__ViewButton": {
-    "messageformat": "View"
+    "messageformat": "ವೀಕ್ಷಿಸಿ"
   },
-  "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__HelpText": {
-    "messageformat": "Debug logs contain low level app information and do not reveal any of your message contents."
+  "icu:CallQualitySurvey__ConfirmSubmission__PrivacyNote": {
+    "messageformat": "ನಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾದ ಮಾಹಿತಿಯು ಕೆಳಹಂತದ ಆ್ಯಪ್ ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಿದೆ ಮತ್ತು ನಿಮ್ಮ ಕರೆಗಳ ವಿಷಯಗಳನ್ನು ಒಳಗೊಂಡಿಲ್ಲ."
+  },
+  "icu:CallDiagnosticWindow__title": {
+    "messageformat": "ಡಯಾಗ್ನಾಸ್ಟಿಕ್ ಮಾಹಿತಿ"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__SubmitButton": {
-    "messageformat": "Submit"
+    "messageformat": "ಸಲ್ಲಿಸಿ"
+  },
+  "icu:CallQualitySurvey__SubmissionFailed": {
+    "messageformat": "ಸಮೀಕ್ಷೆಯನ್ನು ಸಲ್ಲಿಸಲು ವಿಫಲವಾಗಿದೆ"
+  },
+  "icu:CallQualitySurvey__SubmissionFailed__Retry": {
+    "messageformat": "ಮರುಪ್ರಯತ್ನಿಸಿ"
+  },
+  "icu:CallQualitySurvey__SubmissionSuccess": {
+    "messageformat": "ನಿಮ್ಮ ಫೀಡ್‌ಬ್ಯಾಕ್‌ಗೆ ಧನ್ಯವಾದಗಳು!"
+  },
+  "icu:Megaphone__ExpandNarrowSidebar": {
+    "messageformat": "ಮೆಗಾಫೋನ್‌ನೊಂದಿಗೆ ಸಂವಹನ ನಡೆಸಲು ಸೈಡ್‌ಬಾರ್ ಅನ್ನು ವಿಸ್ತರಿಸಿ"
+  },
+  "icu:Carousel--Role": {
+    "messageformat": "ಕರೌಸೆಲ್"
+  },
+  "icu:Carousel__Slide--Role": {
+    "messageformat": "ಸ್ಲೈಡ್"
+  },
+  "icu:MaybeTransferModal__title": {
+    "messageformat": "ನಿಮ್ಮ ಫೋನ್‌ನ ಸಂದೇಶ ಇತಿಹಾಸವನ್ನು ಈ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ವರ್ಗಾಯಿಸಬೇಕೆ?"
+  },
+  "icu:MaybeTransferModal__description": {
+    "messageformat": "ನೀವು ಈ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಮರು-ಲಿಂಕ್ ಮಾಡಿದಾಗ, ನಿಮ್ಮ ಫೋನ್‌ನ ಸಂದೇಶ ಇತಿಹಾಸವನ್ನು ಈ ಸಾಧನಕ್ಕೆ ವರ್ಗಾಯಿಸಬಹುದು."
+  },
+  "icu:MaybeTransferModal__learnMore": {
+    "messageformat": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "icu:MaybeTransferModal__replaceHistory": {
+    "messageformat": "ಇದು ಈ ಡೆಸ್ಕ್‌ಟಾಪ್‌ನ ಸಂದೇಶ ಇತಿಹಾಸವನ್ನು <bold>ಬದಲಾಯಿಸುತ್ತದೆ</bold>."
+  },
+  "icu:MaybeTransferModal__scanQrCode": {
+    "messageformat": "QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಮೂಲಕ ನೀವು ಮರುಲಿಂಕ್ ಮಾಡಬೇಕಾಗುತ್ತದೆ."
+  },
+  "icu:MaybeTransferModal__media": {
+    "messageformat": "ನಿಮ್ಮಲ್ಲಿ ಪಾವತಿಸಿದ Signal ಸುರಕ್ಷಿತ ಬ್ಯಾಕಪ್‌ಗಳು ಇದ್ದರೆ, ನಿಮ್ಮ ಎಲ್ಲಾ ಮೀಡಿಯಾವನ್ನು ವರ್ಗಾಯಿಸಲಾಗುತ್ತದೆ. ಇಲ್ಲದಿದ್ದರೆ, ನಿಮ್ಮ ಕಳೆದ 45 ದಿನಗಳ ಮೀಡಿಯಾವನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ."
+  },
+  "icu:MaybeTransferModal__transfer": {
+    "messageformat": "ವರ್ಗಾವಣೆ"
+  },
+  "icu:MaybeTransferModal__dontTransfer": {
+    "messageformat": "ವರ್ಗಾವಣೆ ಮಾಡಬೇಡಿ"
+  },
+  "icu:DeleteDataAndRelinkConfirmationDialog__title": {
+    "messageformat": "ಎಲ್ಲ ಡೇಟಾ ಅಳಿಸುವುದೇ?"
+  },
+  "icu:DeleteDataAndRelinkConfirmationDialog__body": {
+    "messageformat": "ಸಿಗ್ನಲ್ ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿರುವ ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಡೇಟಾವನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. ಆಗ ನೀವು QR ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಬಹುದು ಮತ್ತು ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ನಿಮ್ಮ ಸಂದೇಶ ಇತಿಹಾಸವನ್ನು ವರ್ಗಾಯಿಸಬಹುದು."
   },
   "icu:WhatsNew__bugfixes": {
     "messageformat": " Signal ಅನ್ನು ಸರಾಗವಾಗಿ ಚಾಲ್ತಿಯಲ್ಲಿಡಲು ಈ ಆವೃತ್ತಿಯು ಸಾಕಷ್ಟು ಸಣ್ಣ ಟ್ವೀಕ್‌ಗಳನ್ನು ಹೊಂದಿದೆ ಮತ್ತು ಬಗ್ ಫಿಕ್ಸ್‌ಗಳನ್ನು ಹೊಂದಿದೆ.",
@@ -7585,16 +9558,16 @@
     "messageformat": "ಸಣ್ಣ ಟ್ವೀಕ್‌ಗಳು, ಬಗ್ ಫಿಕ್ಸ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ವರ್ಧನೆಗಳು. Signal ಬಳಸುತ್ತಿರುವುದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__7.79-1": {
-    "messageformat": "ನಾವು ಆ್ಯಪ್‌ನಾದ್ಯಂತ ಸ್ಕ್ರಾಲ್‌ಬಾರ್‌ಗಳ ರೂಪ ಮತ್ತು ಶೈಲಿಯ ಸ್ಥಿರತೆಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿದ್ದೇವೆ. ಸಾಮಾನ್ಯವಾಗಿ ನೀವು ತುಂಬಾ ವೇಗವಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿದರೆ ನಿಮಗೆ ಏನಾದರೂ ಮಿಸ್ ಆಗಬಹುದು, ಆದರೆ ಈ ಸಂದರ್ಭದಲ್ಲಿ ಸ್ಕ್ರಾಲಿಂಗ್ ಮಾತ್ರ ಅದನ್ನು ನೋಡಲು ಏಕೈಕ ಮಾರ್ಗವಾಗಿದೆ."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "ಸಿಗ್ನಲ್ ಡೆಸ್ಕ್‌ಟಾಪ್ ಈಗ ಸಂಪರ್ಕಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳುವುದನ್ನೂ ಬೆಂಬಲಿಸುತ್ತದೆ; ಹೀಗಾಗಿ, ನಿಮ್ಮ ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಅನ್ನು ಮುಟ್ಟುವ ಅಗತ್ಯವಿಲ್ಲದೆಯೇ, ನೀವು ಕಂಪ್ಯೂಟರ್ ಸ್ಕ್ರೀನ್ ಕಡೆಗೆ ಗಮನವಿಟ್ಟು ಕೆಲಸ ಮುಂದುವರಿಸಬಹುದು."
   },
-  "icu:WhatsNew__7.79-2": {
-    "messageformat": "ಕಾಪಿ/ಪೇಸ್ಟ್ ಗಳಲ್ಲಿನ ಸುಧಾರಣೆಗಳು ಹಳೆಯ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಅನ್ನು ಯಥಾಪ್ರಕಾರವಾಗಿ ಪಡೆಯದೆ ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆ ಮಾಡಲು ಮತ್ತು ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಪಠ್ಯವನ್ನು ಬದಲಾಯಿಸಲು ಸುಲಭಗೊಳಿಸುತ್ತವೆ. ಧನ್ಯವಾದಗಳು, <brianHarder></brianHarder>!"
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "ಕನೆಕ್ಟ್ ಆಗಿರುವ ಆಡಿಯೊ ಸಾಧನಗಳಿಗಾಗಿ ಸುಧಾರಿತ ನಿರ್ವಹಣೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ."
   },
-  "icu:WhatsNew__7.80-1": {
-    "messageformat": "Signal ಸಮೀಕ್ಷೆಗಳು ಇಲ್ಲಿವೆ! ನೀವು ಮತ್ತು ನಿಮ್ಮ ಸ್ನೇಹಿತರು ಒಂದೇ ನಿಲುವು ಹೊಂದಿದ್ದೀರಾ ಅಥವಾ ನೀವು ಸಮೀಕ್ಷೆ ಕುರಿತು ವಿರುದ್ಧ ನಿಲುವು ಹೊಂದಿದ್ದೀರಾ? ನಿಮ್ಮ ಗುಂಪು ಚಾಟ್ ನಿಜವಾಗಿಯೂ ಏನು ಭಾವಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಲು ಸಮೀಕ್ಷೆಗಳು ಸುಲಭವಾದ ವಿಧಾನವಾಗಿವೆ. ಸ್ಪರ್ಧಾತ್ಮಕ ರಾತ್ರಿ ಭೋಜನ ಆಯ್ಕೆಗಳು, ರಜಾದಿನದ ತಾಣಗಳು, ಮುಂಬರುವ ರೋಡ್ ಟ್ರಿಪ್‌ಗಾಗಿ ಸಂಗೀತದ ಆದ್ಯತೆಗಳು ಅಥವಾ ಯಾವುದೇ ಇತರ ಪ್ರಮುಖ ಆಯ್ಕೆಗಳೊಂದಿಗೆ ಸಮೀಕ್ಷೆಯನ್ನು ರಚಿಸಿ. ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರೂ ವೋಟ್ ಮಾಡಬಹುದು ಮತ್ತು ಪರಸ್ಪರರ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ನೋಡಬಹುದು ಮತ್ತು ಅನೇಕ ವೋಟ್‌ಗಳನ್ನು ಅನುಮತಿಸಬೇಕೇ ಅಥವಾ ಬೇಡವೇ ಎಂಬುದನ್ನು ನೀವು ನಿರ್ಧರಿಸಬಹುದು."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__7.81-1": {
-    "messageformat": "ಮೀಡಿಯಾ ಗ್ಯಾಲರಿಯು ಈಗ ಆಡಿಯೊ ಸಂದೇಶಗಳು ಮತ್ತು ಲಿಂಕ್ ಪೂರ್ವನೋಟಗಳಿಗಾಗಿ ಎರಡು ಹೊಸ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಒಳಗೊಂಡಿದೆ. ಗುಂಪು ಚಾಟ್‌ನಲ್ಲಿ ಲಿಂಕ್ ಕಂಡುಬಂದರೆ, ಅದು ಸೌಂಡ್ ಮಾಡುತ್ತದೆಯೇ?"
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಈಗ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ದೊರೆಯಲಿವೆ. ನಿಮಗೆ ಇಷ್ಟವಾದ ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ಸುಲಭವಾಗಿ ಬಳಸುವಂತಾಗಲು, ಅವುಗಳನ್ನು ನಿಮ್ಮ ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ."
   }
 }

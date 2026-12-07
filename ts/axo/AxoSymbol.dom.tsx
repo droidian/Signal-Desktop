@@ -1,37 +1,60 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-import type { FC } from 'react';
-import React, { memo, useMemo } from 'react';
+import type { CSSProperties, FC, JSX } from 'react';
+import { memo, useMemo } from 'react';
 import { Direction } from 'radix-ui';
 import { VisuallyHidden } from 'react-aria';
-import { tw } from './tw.dom.js';
 import {
-  getAxoSymbolIcon,
-  getAxoSymbolInlineGlyph,
-} from './_internal/AxoSymbolDefs.generated.std.js';
-import type {
-  AxoSymbolIconName,
-  AxoSymbolInlineGlyphName,
-} from './_internal/AxoSymbolDefs.generated.std.js';
+  _getAxoSymbolIcon,
+  _getAxoSymbolInlineGlyph,
+} from './_internal/AxoSymbolDefs.generated.std.ts';
+import type { _AxoSymbolName } from './_internal/AxoSymbolDefs.generated.std.ts';
+import type { UnionToTuple } from 'type-fest';
 
 const { useDirection } = Direction;
 
-const Namespace = 'AxoSymbol';
-
+/**
+ * Renders symbols from the Axo symbol font — either as a fixed-size block icon
+ * or as an inline glyph that flows with surrounding text.
+ *
+ * @example Anatomy
+ * ```tsx
+ * // Fixed-size icon, e.g. in buttons or list items
+ * <AxoSymbol.Icon size={20} symbol="check" label={null} />
+ *
+ * // Inline glyph, e.g. directional arrows inside button labels
+ * <AxoSymbol.InlineGlyph symbol="arrow-end" label={null} />
+ * ```
+ */
 export namespace AxoSymbol {
-  const symbolStyles = tw('font-symbols select-none');
-  const labelStyles = tw('select-none');
+  export type Name = _AxoSymbolName;
 
-  // eslint-disable-next-line no-inner-declarations
+  export type Weight = 300 | 400 | 600;
+
+  /**
+   * useRenderSymbol()
+   * --------------------------------------
+   */
+
+  /** @internal */
   function useRenderSymbol(glyph: string, label: string | null): JSX.Element {
     return useMemo(() => {
       return (
         <>
-          <span aria-hidden className={symbolStyles}>
-            {glyph}
-          </span>
+          {/*
+           * The glyph is rendered with CSS (see `.axo-symbol-glyph::before`)
+           * so that it isn't included in the `textContent` of its parents
+           * (Ex: menu item typeahead, copied text)
+           */}
+          <span
+            aria-hidden
+            className="axo-symbol-glyph"
+            data-axo-symbol-glyph={glyph}
+          />
           {label != null && (
-            <VisuallyHidden className={labelStyles}>{label}</VisuallyHidden>
+            <VisuallyHidden className="axo-symbol-label">
+              {label}
+            </VisuallyHidden>
           )}
         </>
       );
@@ -39,80 +62,111 @@ export namespace AxoSymbol {
   }
 
   /**
-   * Component: <AxoSymbol.InlineGlyph>
-   * --------------------------------------
+   * <AxoSymbol.InlineGlyph>
+   * --------------------------------------------------------------------------
    */
 
-  export type InlineGlyphName = AxoSymbolInlineGlyphName;
-
   export type InlineGlyphProps = Readonly<{
-    symbol: InlineGlyphName;
+    /** The icon to render. */
+    symbol: Name;
+    /**
+     * Accessible label for screen readers. Pass `null` if the glyph is purely
+     * decorative and the surrounding context (Ex: a button's aria-label) already
+     * conveys the meaning.
+     */
     label: string | null;
+    /** Prefer the -wide variants of glyphs (if available) */
+    preferWide?: boolean;
   }>;
 
+  /**
+   * An inline symbol that flows with surrounding text. Use when you want to
+   * match the font size and don't care about the width of the icon.
+   *
+   * @example Within a labeled element
+   * ```tsx
+   * <button>
+   *   Expand items
+   *   <AxoSymbol.InlineGlyph symbol="arrow-down" label={null} />
+   * </button>
+   * ```
+   *
+   * @example Outside a labeled element
+   * ```tsx
+   * <p>
+   *   {"Then click on the "}
+   *   <AxoSymbol.InlineGlyph symbol="arrow-[end]" label="Next page" />
+   *   {" button"}
+   * </p>
+   * ```
+   */
   export const InlineGlyph: FC<InlineGlyphProps> = memo(props => {
     const direction = useDirection();
-    const glyph = getAxoSymbolInlineGlyph(props.symbol, direction);
+    const glyph = props.preferWide
+      ? _getAxoSymbolIcon(props.symbol, direction)
+      : _getAxoSymbolInlineGlyph(props.symbol, direction);
     const content = useRenderSymbol(glyph, props.label);
     return content;
   });
 
-  InlineGlyph.displayName = `${Namespace}.InlineGlyph`;
+  InlineGlyph.displayName = 'AxoSymbol.InlineGlyph';
 
   /**
-   * Component: <AxoSymbol.Icon>
-   * --------------------------------------
+   * <AxoSymbol.Icon>
+   * --------------------------------------------------------------------------
    */
 
-  export type IconName = AxoSymbolIconName;
-  export type IconSize = 12 | 14 | 16 | 18 | 20 | 24 | 48;
+  /** Available icon sizes in pixels. */
+  export type IconSize = 12 | 14 | 16 | 18 | 20 | 24 | 32 | 36 | 48 | 60;
 
-  type IconSizeConfig = { size: number; fontSize: number };
-
-  const IconSizes: Record<IconSize, IconSizeConfig> = {
-    12: { size: 12, fontSize: 10 },
-    14: { size: 14, fontSize: 12 },
-    16: { size: 16, fontSize: 14 },
-    18: { size: 18, fontSize: 16 },
-    20: { size: 20, fontSize: 18 },
-    24: { size: 24, fontSize: 22 },
-    48: { size: 48, fontSize: 44 },
-  };
-
-  export function _getAllIconSizes(): ReadonlyArray<IconSize> {
-    return Object.keys(IconSizes).map(size => Number(size) as IconSize);
+  export function getAllIconSizes(): UnionToTuple<IconSize> {
+    return [12, 14, 16, 18, 20, 24, 32, 36, 48, 60];
   }
 
   export type IconProps = Readonly<{
+    /** Size of the icon in pixels. */
     size: IconSize;
-    symbol: IconName;
+    /** The icon to render. Automatically mirrored in RTL layouts. */
+    symbol: Name;
+    /**
+     * Accessible label for screen readers. Pass `null` if the icon is purely
+     * decorative and the surrounding context (Ex: a button's aria-label) already
+     * conveys the meaning.
+     */
     label: string | null;
   }>;
 
-  const iconStyles = tw(
-    'inline-flex size-[1em] shrink-0 items-center justify-center align-middle leading-none'
-  );
-
+  /**
+   * A fixed-size icon. Prefer using this when the width and height both matter.
+   *
+   * @example Within a labeled element
+   * ```tsx
+   * <button aria-label="Expand items">
+   *   <AxoSymbol.Icon size={20} symbol="arrow-down" label={null} />
+   * </button>
+   * ```
+   *
+   * @example Outside a labeled element
+   * ```tsx
+   * <AxoSymbol.Icon size={20} symbol="shield-check" label="Verified" />
+   * ```
+   */
   export const Icon: FC<IconProps> = memo(props => {
-    const config = IconSizes[props.size];
+    const { size } = props;
     const direction = useDirection();
-    const glyph = getAxoSymbolIcon(props.symbol, direction);
+    const glyph = _getAxoSymbolIcon(props.symbol, direction);
     const content = useRenderSymbol(glyph, props.label);
 
-    const style = useMemo(() => {
-      return {
-        width: config.size,
-        height: config.size,
-        fontSize: config.fontSize,
-      };
-    }, [config]);
+    const style = useMemo((): CSSProperties => {
+      return { fontSize: size };
+    }, [size]);
 
     return (
-      <span className={iconStyles} style={style}>
+      <span className="axo-symbol-icon" style={style}>
         {content}
       </span>
     );
   });
 
-  Icon.displayName = `${Namespace}.Icon`;
+  Icon.displayName = 'AxoSymbol.Icon';
 }

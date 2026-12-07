@@ -1,32 +1,51 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Transform } from 'node:stream';
+// oxlint-disable max-classes-per-file
 
-import { createLogger } from '../logging/log.std.js';
-import { SignalService as Proto } from '../protobuf/index.std.js';
-import protobuf from '../protobuf/wrap.std.js';
-import { DurationInSeconds } from '../util/durations/index.std.js';
+import { Readable } from 'node:stream';
+import PQueue from 'p-queue';
+
+import { createLogger } from '../logging/log.std.ts';
+import { SignalService as Proto } from '../protobuf/index.std.ts';
+import { DurationInSeconds } from '../util/durations/index.std.ts';
+import { DelimitedStream } from '../util/DelimitedStream.node.ts';
 import {
   getAbsoluteAttachmentPath,
+  readAttachmentData,
   writeNewAttachmentData,
-  deleteAttachmentData,
-} from '../util/migrations.preload.js';
-import type { ContactAvatarType } from '../types/Avatar.std.js';
-import type { AttachmentType } from '../types/Attachment.std.js';
-import type { AciString } from '../types/ServiceId.std.js';
-import { computeHash } from '../Crypto.node.js';
-import { dropNull } from '../util/dropNull.std.js';
-import { fromAciUuidBytesOrString } from '../util/ServiceId.node.js';
-import * as Bytes from '../Bytes.std.js';
-import { decryptAttachmentV2ToSink } from '../AttachmentCrypto.node.js';
+} from '../util/migrations.preload.ts';
+import { strictAssert } from '../util/assert.std.ts';
+import { computeHash, getRandomBytes } from '../Crypto.node.ts';
+import {
+  fromAciUuidBytesOrString,
+  toAciObject,
+} from '../util/ServiceId.node.ts';
+import * as Bytes from '../Bytes.std.ts';
+import {
+  decryptAttachmentV2ToSink,
+  encryptAttachmentV2ToDisk,
+} from '../AttachmentCrypto.node.ts';
+import { drop } from '../util/drop.std.ts';
+import { encodeDelimited } from '../util/encodeDelimited.std.ts';
+import { CURRENT_ATTACHMENT_VERSION } from '../../app/attachments.node.ts';
+import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
+import { isNumber } from 'lodash';
+import { toLogFormat } from '../types/errors.std.ts';
+import {
+  APPLICATION_OCTET_STREAM,
+  stringToMIMEType,
+} from '../types/MIME.std.ts';
+import { KEY_SET_LENGTH } from '../types/Crypto.std.ts';
 
-import Avatar = Proto.ContactDetails.IAvatar;
-import { stringToMIMEType } from '../types/MIME.std.js';
+import type { ContactAvatarType } from '../types/Avatar.std.ts';
+import type { AttachmentType } from '../types/Attachment.std.ts';
+import type { AciString } from '../types/ServiceId.std.ts';
+import type { ConversationModel } from '../models/conversations.preload.ts';
+
+import Avatar = Proto.ContactDetails.Avatar.Params;
 
 const log = createLogger('ContactsParser');
-
-const { Reader } = protobuf;
 
 type OptionalFields = {
   avatar?: Avatar | null;
@@ -36,7 +55,7 @@ type OptionalFields = {
 
 type MessageWithAvatar<Message extends OptionalFields> = Omit<
   Message,
-  'avatar' | 'toJSON' | 'aci' | 'aciBinary'
+  'avatar' | 'toJSON' | 'aci' | 'aciBinary' | 'expireTimer'
 > & {
   aci: AciString;
   avatar?: ContactAvatarType;
@@ -45,7 +64,8 @@ type MessageWithAvatar<Message extends OptionalFields> = Omit<
   number?: string | undefined;
 };
 
-export type ContactDetailsWithAvatar = MessageWithAvatar<Proto.IContactDetails>;
+export type ContactDetailsWithAvatar =
+  MessageWithAvatar<Proto.ContactDetails.Params>;
 
 export async function parseContactsV2(
   attachment: AttachmentType
@@ -61,6 +81,8 @@ export async function parseContactsV2(
   }
 
   const parseContactsTransform = new ParseContactsTransform();
+  const contacts = new Array<ContactDetailsWithAvatar>();
+  parseContactsTransform.on('data', contact => contacts.push(contact));
 
   await decryptAttachmentV2ToSink(
     {
@@ -74,153 +96,214 @@ export async function parseContactsV2(
     parseContactsTransform
   );
 
-  return parseContactsTransform.contacts;
+  return contacts;
 }
 
-// This transform pulls contacts and their avatars from a stream of bytes. This is tricky,
-//   because the chunk boundaries might fall in the middle of a contact or their avatar.
-//   So we are ready for decodeDelimited() to throw, and to keep activeContact around
-//   while we wait for more chunks to get to the expected avatar size.
-// Note: exported only for testing
-export class ParseContactsTransform extends Transform {
-  public contacts: Array<ContactDetailsWithAvatar> = [];
+class EncodeContactsStream extends Readable {
+  readonly #contacts: ReadonlyArray<ConversationModel>;
+  readonly #queue = new PQueue({ concurrency: 1 });
+  readonly #onComplete: (size: number) => void;
 
-  public activeContact: Proto.ContactDetails | undefined;
-  #unused: Uint8Array | undefined;
+  #index = 0;
+  #byteCount = 0;
 
-  override async _transform(
-    chunk: Buffer | undefined,
-    _encoding: string,
-    done: (error?: Error) => void
-  ): Promise<void> {
-    if (!chunk || chunk.byteLength === 0) {
-      done();
+  constructor({
+    contacts,
+    onComplete,
+  }: {
+    contacts: ReadonlyArray<ConversationModel>;
+    onComplete: (size: number) => void;
+  }) {
+    super();
+    this.#contacts = contacts;
+    this.#onComplete = onComplete;
+  }
+
+  override push(
+    chunk: Uint8Array<ArrayBuffer> | null,
+    encoding?: BufferEncoding
+  ): boolean {
+    this.#byteCount += chunk?.byteLength ?? 0;
+
+    return super.push(chunk, encoding);
+  }
+
+  override _read(): void {
+    if (this.#index >= this.#contacts.length) {
+      drop(
+        this.#queue.add(() => {
+          this.push(null);
+          this.#onComplete(this.#byteCount);
+        })
+      );
       return;
     }
 
-    try {
-      let data = chunk;
-      if (this.#unused) {
-        data = Buffer.concat([this.#unused, data]);
-        this.#unused = undefined;
-      }
+    const contact = this.#contacts[this.#index];
+    this.#index += 1;
 
-      const reader = Reader.create(data);
-      while (reader.pos < reader.len) {
-        const startPos = reader.pos;
+    if (!contact) {
+      return this._read();
+    }
 
-        if (!this.activeContact) {
+    const aci = contact.getAci();
+    if (!aci) {
+      return this._read();
+    }
+
+    drop(
+      this.#queue.add(async () => {
+        const given = contact.get('systemGivenName');
+        const family = contact.get('systemFamilyName');
+
+        const fullName =
+          given && family ? `${given} ${family}` : given || family;
+        const avatar = contact.get('avatar');
+
+        let avatarData: Uint8Array<ArrayBuffer> | undefined;
+        let contentType = 'image/jpeg';
+        if (avatar?.path) {
           try {
-            this.activeContact = Proto.ContactDetails.decodeDelimited(reader);
-          } catch (err) {
-            // We get a RangeError if there wasn't enough data to read the next record.
-            if (err instanceof RangeError) {
-              // Note: A failed decodeDelimited() does in fact update reader.pos, so we
-              //   must reset to startPos
-              this.#unused = data.subarray(startPos);
-              done();
-              return;
+            avatarData = await readAttachmentData(avatar);
+
+            if (avatar.contentType) {
+              contentType = avatar.contentType;
             }
-
-            // Something deeper has gone wrong; the proto is malformed or something
-            done(err);
-            return;
+          } catch (error) {
+            log.error(
+              'encodeContact: Failed to load avatar data',
+              toLogFormat(error)
+            );
+            avatarData = undefined;
           }
         }
 
-        // Something has really gone wrong if the above parsing didn't throw but gave
-        //   us nothing back. Let's end the parse.
-        if (!this.activeContact) {
-          done(new Error('ParseContactsTransform: No active contact!'));
-          return;
+        const details = Proto.ContactDetails.encode({
+          number: contact.get('e164') ?? null,
+          aci,
+          aciBinary: toAciObject(aci).getRawUuidBytes(),
+          name: fullName ?? null,
+          avatar: Bytes.isNotEmpty(avatarData)
+            ? {
+                contentType,
+                length: avatarData.byteLength,
+              }
+            : null,
+          expireTimer: contact.get('expireTimer') ?? 0,
+          expireTimerVersion:
+            contact.get('expireTimerVersion') ?? INITIAL_EXPIRE_TIMER_VERSION,
+          inboxPosition: null,
+        });
+
+        const [varintSize] = encodeDelimited(details);
+
+        // First the size of the Contact proto, then the proto, then the avatar
+        this.push(varintSize);
+        this.push(details);
+        if (Bytes.isNotEmpty(avatarData)) {
+          this.push(avatarData);
         }
-
-        const attachmentSize = this.activeContact?.avatar?.length ?? 0;
-        if (attachmentSize === 0) {
-          // No avatar attachment for this contact
-          const prepared = prepareContact(this.activeContact);
-          if (prepared) {
-            this.contacts.push(prepared);
-          }
-          this.activeContact = undefined;
-
-          continue;
-        }
-
-        const spaceLeftAfterRead = reader.len - (reader.pos + attachmentSize);
-        if (spaceLeftAfterRead >= 0) {
-          // We've read enough data to read the entire attachment
-          const avatarData = reader.buf.subarray(
-            reader.pos,
-            reader.pos + attachmentSize
-          );
-          const hash = computeHash(avatarData);
-
-          const local =
-            // eslint-disable-next-line no-await-in-loop
-            await writeNewAttachmentData(avatarData);
-
-          const contentType = this.activeContact.avatar?.contentType;
-          const prepared = prepareContact(this.activeContact, {
-            ...this.activeContact.avatar,
-            ...local,
-            contentType: contentType
-              ? stringToMIMEType(contentType)
-              : undefined,
-            hash,
-          });
-          if (prepared) {
-            this.contacts.push(prepared);
-          } else {
-            // eslint-disable-next-line no-await-in-loop
-            await deleteAttachmentData(local.path);
-          }
-          this.activeContact = undefined;
-
-          reader.skip(attachmentSize);
-        } else {
-          // We have an attachment, but we haven't read enough data yet. We need to
-          //   wait for another chunk.
-          this.#unused = data.subarray(reader.pos);
-          done();
-          return;
-        }
-      }
-
-      // No need to push; no downstream consumers!
-    } catch (error) {
-      done(error);
-      return;
-    }
-
-    done();
+      })
+    );
   }
 }
 
-function prepareContact(
+export async function encodeContactsV2(
+  contacts: ReadonlyArray<ConversationModel>
+): Promise<AttachmentType> {
+  let plaintextSize: number | undefined = undefined;
+
+  const stream = new EncodeContactsStream({
+    contacts,
+    onComplete: size => {
+      plaintextSize = size;
+    },
+  });
+  const keys = getRandomBytes(KEY_SET_LENGTH);
+
+  const { plaintextHash, path } = await encryptAttachmentV2ToDisk({
+    plaintext: {
+      stream,
+    },
+    keys,
+    needIncrementalMac: false,
+    getAbsoluteAttachmentPath,
+  });
+
+  strictAssert(
+    isNumber(plaintextSize),
+    'encodeContactsV2: Expect to get a plaintext size, even if it is zero'
+  );
+
+  return {
+    version: CURRENT_ATTACHMENT_VERSION,
+    contentType: APPLICATION_OCTET_STREAM,
+    plaintextHash,
+    size: plaintextSize,
+    path,
+    localKey: Bytes.toBase64(keys),
+  };
+}
+
+// Note: exported only for testing
+export class ParseContactsTransform extends DelimitedStream {
+  protected override getTrailerSize(frame: Buffer<ArrayBuffer>): number {
+    const contact = Proto.ContactDetails.decode(frame);
+    return contact.avatar?.length ?? 0;
+  }
+
+  protected override async pushFrame(
+    frame: Buffer<ArrayBuffer>,
+    avatarData: Buffer<ArrayBuffer>
+  ): Promise<void> {
+    const contact = Proto.ContactDetails.decode(frame);
+
+    this.push(await prepareContact(contact, avatarData));
+  }
+}
+
+async function prepareContact(
   { aci: rawAci, aciBinary, ...proto }: Proto.ContactDetails,
-  avatar?: ContactAvatarType
-): ContactDetailsWithAvatar | undefined {
+  avatarData: Uint8Array<ArrayBuffer>
+): Promise<ContactDetailsWithAvatar | undefined> {
   const expireTimer =
     proto.expireTimer != null
       ? DurationInSeconds.fromSeconds(proto.expireTimer)
       : undefined;
 
-  const aci = fromAciUuidBytesOrString(aciBinary, rawAci, 'ContactBuffer.aci');
+  const aci = fromAciUuidBytesOrString(
+    aciBinary,
+    rawAci ?? '',
+    'ContactBuffer.aci'
+  );
 
   if ((Bytes.isNotEmpty(aciBinary) || rawAci) && aci == null) {
     log.warn('ParseContactsTransform: Dropping contact with invalid aci');
     return undefined;
   }
 
-  const result = {
+  let avatar: ContactAvatarType | undefined;
+  if (avatarData.byteLength > 0) {
+    strictAssert(proto.avatar != null, 'Expected avatar with avatar data');
+
+    const hash = computeHash(avatarData);
+
+    const local = await writeNewAttachmentData(avatarData);
+
+    const contentType = proto.avatar?.contentType;
+    avatar = {
+      ...proto.avatar,
+      ...local,
+      contentType: contentType ? stringToMIMEType(contentType) : undefined,
+      hash,
+    };
+  }
+
+  return {
     ...proto,
     expireTimer,
-    expireTimerVersion: proto.expireTimerVersion ?? null,
     aci,
     avatar,
-    number: dropNull(proto.number),
+    number: proto.number ?? '',
   };
-
-  return result;
 }

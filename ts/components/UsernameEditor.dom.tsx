@@ -1,39 +1,42 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, {
+import {
   useEffect,
   useState,
   useCallback,
   useMemo,
   useRef,
+  type JSX,
+  type MouseEvent,
+  useId,
 } from 'react';
-import classNames from 'classnames';
 import lodash from 'lodash';
 
-import type { LocalizerType } from '../types/Util.std.js';
-import type { UsernameReservationType } from '../types/Username.std.js';
-import { ToastType } from '../types/Toast.dom.js';
-import { missingCaseError } from '../util/missingCaseError.std.js';
+import type { LocalizerType } from '../types/Util.std.ts';
+import type { UsernameReservationType } from '../types/Username.std.ts';
+import { ToastType } from '../types/Toast.dom.tsx';
+import { missingCaseError } from '../util/missingCaseError.std.ts';
 import {
   getNickname,
   getDiscriminator,
   isCaseChange,
-} from '../types/Username.std.js';
+} from '../types/Username.std.ts';
 import {
   UsernameReservationState,
   UsernameReservationError,
-} from '../state/ducks/usernameEnums.std.js';
-import type { ReserveUsernameOptionsType } from '../state/ducks/username.preload.js';
-import type { ShowToastAction } from '../state/ducks/toast.preload.js';
-import { AutoSizeInput } from './AutoSizeInput.dom.js';
-import { ConfirmationDialog } from './ConfirmationDialog.dom.js';
-import { Input } from './Input.dom.js';
-import { Spinner } from './Spinner.dom.js';
-import { Modal } from './Modal.dom.js';
-import { Button, ButtonVariant } from './Button.dom.js';
-import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.js';
-import { AxoButton } from '../axo/AxoButton.dom.js';
+} from '../state/ducks/usernameEnums.std.ts';
+import type { ReserveUsernameOptionsType } from '../state/ducks/username.preload.ts';
+import type { ShowToastAction } from '../state/ducks/toast.preload.ts';
+import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
+import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoFieldGroup } from '../axo/fields/AxoFieldGroup.dom.tsx';
+import { AxoTextField } from '../axo/fields/AxoTextField.dom.tsx';
+import { AxoFieldList } from '../axo/items/AxoFieldList.dom.tsx';
+import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
 
 const { noop } = lodash;
 
@@ -50,17 +53,17 @@ export type PropsDataType = Readonly<{
 }>;
 
 export type ActionPropsDataType = Readonly<{
-  setUsernameReservationError(
+  setUsernameReservationError: (
     error: UsernameReservationError | undefined
-  ): void;
-  clearUsernameReservation(): void;
-  reserveUsername(optiona: ReserveUsernameOptionsType): void;
-  confirmUsername(): void;
+  ) => void;
+  clearUsernameReservation: () => void;
+  reserveUsername: (optiona: ReserveUsernameOptionsType) => void;
+  confirmUsername: () => void;
   showToast: ShowToastAction;
 }>;
 
 export type ExternalPropsDataType = Readonly<{
-  onClose(): void;
+  onClose: () => void;
 }>;
 
 export type PropsType = PropsDataType &
@@ -115,6 +118,9 @@ export function UsernameEditor({
     string | undefined
   >(undefined);
 
+  const nicknameInputId = useId();
+  const discriminatorInputId = useId();
+
   const discriminator = useMemo(() => {
     // Always give preference to user-selected custom discriminator.
     if (
@@ -145,6 +151,7 @@ export function UsernameEditor({
     if (customDiscriminator !== '' || !reservation) {
       return;
     }
+    // oxlint-disable-next-line react/set-state-in-effect
     setCustomDiscriminator(undefined);
   }, [customDiscriminator, reservation]);
 
@@ -286,17 +293,21 @@ export function UsernameEditor({
     onClose();
   }, [onClose]);
 
-  const onLearnMore = useCallback((e: React.MouseEvent) => {
+  const onLearnMore = useCallback((e: MouseEvent) => {
     e.preventDefault();
 
     setIsLearnMoreVisible(true);
   }, []);
 
-  const tryClose = useRef<() => void | undefined>();
+  const tryClose = useRef<(() => void) | null>(null);
   const [confirmDiscardModal, confirmDiscardIf] = useConfirmDiscard({
     i18n,
     name: 'UsernameEditor',
     tryClose,
+    // @ts-expect-error ConfirmationDialog migration: Needs title
+    title: null,
+    // @ts-expect-error ConfirmationDialog migration: Needs description
+    description: null,
   });
 
   const onTryClose = useCallback(() => {
@@ -304,7 +315,7 @@ export function UsernameEditor({
     confirmDiscardIf(
       Boolean(
         currentNickname !== nickname ||
-          (customDiscriminator && customDiscriminator !== currentDiscriminator)
+        (customDiscriminator && customDiscriminator !== currentDiscriminator)
       ),
       onDiscard
     );
@@ -315,6 +326,7 @@ export function UsernameEditor({
     customDiscriminator,
     nickname,
   ]);
+  // oxlint-disable-next-line react/refs
   tryClose.current = onTryClose;
 
   let title = i18n('icu:ProfileEditor--username--title');
@@ -322,68 +334,99 @@ export function UsernameEditor({
     title = `${nickname}.${discriminator}`;
   }
 
-  const learnMoreTitle = (
-    <>
-      <i className="UsernameEditor__learn-more__hashtag" />
-      {i18n('icu:EditUsernameModalBody__learn-more__title')}
-    </>
-  );
-
   return (
     <>
-      <div className="UsernameEditor__header">
-        <div className="UsernameEditor__header__large-at" />
-
-        <div className="UsernameEditor__header__preview">{title}</div>
+      <div className={tw('mt-6 mb-4 flex flex-col items-center gap-4')}>
+        <div
+          className={tw(
+            'flex size-16 items-center justify-center rounded-full',
+            'bg-primary text-primary',
+            'forced-colors:border'
+          )}
+        >
+          <AxoSymbol.Icon symbol="at" size={36} label={null} />
+        </div>
+        <div className={tw('type-body-large font-medium text-primary')}>
+          {title}
+        </div>
       </div>
-      <Input
-        moduleClassName="UsernameEditor__input"
-        i18n={i18n}
-        disableSpellcheck
-        disabled={isConfirming}
-        onChange={onChange}
-        onEnter={onSave}
-        placeholder={i18n('icu:EditUsernameModalBody__username-placeholder')}
-        value={nickname}
-      >
-        {isReserving && <Spinner size="16px" svgSize="small" />}
-        {isDiscriminatorVisible ? (
+
+      <AxoFieldList.Root
+        footerDescription={
           <>
-            <div className="UsernameEditor__divider" />
-            <AutoSizeInput
-              moduleClassName="UsernameEditor__discriminator"
-              disableSpellcheck
-              disabled={isConfirming}
-              value={discriminator}
-              onChange={updateCustomDiscriminator}
-              placeholder="00"
-              maxLength={DISCRIMINATOR_MAX_LENGTH}
-            />
+            {i18n('icu:EditUsernameModalBody__username-helper')}{' '}
+            <button
+              type="button"
+              className={tw(
+                'rounded-xs text-accent hover:underline focus-visible:axo-focus-ring',
+                'forced-colors:text-[LinkText] forced-colors:underline'
+              )}
+              onClick={onLearnMore}
+            >
+              {i18n('icu:EditUsernameModalBody__learn-more')}
+            </button>
           </>
-        ) : null}
-      </Input>
-      {errorString && (
-        <div className="UsernameEditor__error">{errorString}</div>
-      )}
+        }
+      >
+        <AxoFieldList.Item>
+          <AxoFieldGroup.Root readOnly={isConfirming}>
+            <label htmlFor={nicknameInputId} className={tw('sr-only')}>
+              {i18n('icu:EditUsernameModalBody__username-label')}
+            </label>
+            <AxoTextField.Root
+              id={nicknameInputId}
+              value={nickname ?? ''}
+              onValueChange={onChange}
+              maxBytes={maxNickname}
+              maxGraphemes={maxNickname}
+            >
+              <AxoTextField.Input
+                placeholder={i18n(
+                  'icu:EditUsernameModalBody__username-placeholder'
+                )}
+                spellCheck={false}
+              />
+              <AxoTextField.Count />
+              <AxoTextField.LoadingIndicator pending={isReserving} />
+              {errorString != null && (
+                <AxoTextField.ValidationError>
+                  {errorString}
+                </AxoTextField.ValidationError>
+              )}
+            </AxoTextField.Root>
+            {isDiscriminatorVisible && (
+              <>
+                <AxoFieldGroup.Separator />
+                <label htmlFor={discriminatorInputId} className={tw('sr-only')}>
+                  {i18n('icu:EditUsernameModalBody__discriminator-label')}
+                </label>
+                <AxoTextField.Root
+                  id={discriminatorInputId}
+                  value={discriminator ?? ''}
+                  onValueChange={updateCustomDiscriminator}
+                  maxBytes={DISCRIMINATOR_MAX_LENGTH}
+                  maxGraphemes={DISCRIMINATOR_MAX_LENGTH}
+                >
+                  <AxoTextField.Input
+                    placeholder="00"
+                    spellCheck={false}
+                    sizing="fit"
+                    tabularNums
+                  />
+                </AxoTextField.Root>
+              </>
+            )}
+          </AxoFieldGroup.Root>
+        </AxoFieldList.Item>
+      </AxoFieldList.Root>
+
       <div
-        className={classNames(
-          'UsernameEditor__info',
-          !errorString ? 'UsernameEditor__info--no-error' : undefined
+        className={tw(
+          'mt-4 flex flex-wrap items-center justify-end-safe gap-2'
         )}
       >
-        {i18n('icu:EditUsernameModalBody__username-helper')}
-        &nbsp;
-        <button
-          type="button"
-          className="UsernameEditor__learn-more-button"
-          onClick={onLearnMore}
-        >
-          {i18n('icu:EditUsernameModalBody__learn-more')}
-        </button>
-      </div>
-      <div className="UsernameEditor__button-footer">
         <AxoButton.Root
-          variant="secondary"
+          variant="strong-secondary"
           size="lg"
           disabled={isConfirming}
           onClick={onCancel}
@@ -391,13 +434,11 @@ export function UsernameEditor({
           {i18n('icu:cancel')}
         </AxoButton.Root>
         <AxoButton.Root
-          variant="primary"
+          variant="strong-primary"
           size="lg"
           disabled={!canSave}
           onClick={onSave}
-          experimentalSpinner={
-            isConfirming ? { 'aria-label': i18n('icu:loading') } : null
-          }
+          pending={isConfirming}
         >
           {i18n('icu:save')}
         </AxoButton.Root>
@@ -405,92 +446,93 @@ export function UsernameEditor({
 
       {confirmDiscardModal}
 
-      {isLearnMoreVisible && (
-        <Modal
-          modalName="UsernameEditor.LearnMore"
-          moduleClassName="UsernameEditor__learn-more"
-          i18n={i18n}
-          onClose={() => setIsLearnMoreVisible(false)}
-          title={learnMoreTitle}
-        >
-          {i18n('icu:EditUsernameModalBody__learn-more__body')}
+      <AxoDialog.Root
+        open={isLearnMoreVisible}
+        onOpenChange={setIsLearnMoreVisible}
+      >
+        <AxoDialog.Content size="sm" escape="cancel-is-noop">
+          <AxoDialog.Header>
+            <AxoDialog.Title>
+              <AxoSymbol.InlineGlyph symbol="number" label={null} />
+              &nbsp;
+              {i18n('icu:EditUsernameModalBody__learn-more__title')}
+            </AxoDialog.Title>
+          </AxoDialog.Header>
+          <AxoDialog.Body>
+            <AxoDialog.Description>
+              {i18n('icu:EditUsernameModalBody__learn-more__body')}
+            </AxoDialog.Description>
+          </AxoDialog.Body>
+          <AxoDialog.Footer>
+            <AxoDialog.Actions width="fill">
+              <AxoDialog.Action
+                variant="strong-primary"
+                onClick={() => setIsLearnMoreVisible(false)}
+              >
+                {i18n('icu:ok')}
+              </AxoDialog.Action>
+            </AxoDialog.Actions>
+          </AxoDialog.Footer>
+        </AxoDialog.Content>
+      </AxoDialog.Root>
 
-          <div className="UsernameEditor__button-footer">
-            <Button
-              onClick={() => setIsLearnMoreVisible(false)}
-              variant={ButtonVariant.Secondary}
-            >
-              {i18n('icu:ok')}
-            </Button>
-          </div>
-        </Modal>
-      )}
-      {error === UsernameReservationError.General && (
-        <ConfirmationDialog
-          dialogName="UsernameEditor.generalError"
-          cancelText={i18n('icu:ok')}
-          cancelButtonVariant={ButtonVariant.Secondary}
-          i18n={i18n}
-          onClose={() => setUsernameReservationError(undefined)}
+      <AxoConfirmDialog.Root
+        open={error === UsernameReservationError.General}
+        onOpenChange={() => setUsernameReservationError(undefined)}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:ProfileEditor--username--general-error')}
+      >
+        <AxoConfirmDialog.Ok />
+      </AxoConfirmDialog.Root>
+
+      <AxoConfirmDialog.Root
+        open={error === UsernameReservationError.ConflictOrGone}
+        onOpenChange={() => {
+          if (nickname) {
+            reserveUsername({ nickname, customDiscriminator });
+          }
+        }}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:ProfileEditor--username--reservation-gone', {
+          username: reservation?.username ?? nickname ?? '',
+        })}
+      >
+        <AxoConfirmDialog.Ok />
+      </AxoConfirmDialog.Root>
+
+      <AxoConfirmDialog.Root
+        open={isConfirmingSave}
+        onOpenChange={onCancelSave}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:EditUsernameModalBody__change-confirmation')}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={onConfirmUsername}
         >
-          {i18n('icu:ProfileEditor--username--general-error')}
-        </ConfirmationDialog>
-      )}
-      {error === UsernameReservationError.ConflictOrGone && (
-        <ConfirmationDialog
-          dialogName="UsernameEditor.conflictOrGone"
-          cancelText={i18n('icu:ok')}
-          cancelButtonVariant={ButtonVariant.Secondary}
-          i18n={i18n}
-          onClose={() => {
-            if (nickname) {
-              reserveUsername({ nickname, customDiscriminator });
-            }
-          }}
+          {i18n('icu:EditUsernameModalBody__change-confirmation__continue')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
+
+      <AxoConfirmDialog.Root
+        open={isConfirmingReset}
+        onOpenChange={onCancelSave}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:EditUsernameModalBody__recover-confirmation')}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={onConfirmUsername}
         >
-          {i18n('icu:ProfileEditor--username--reservation-gone', {
-            username: reservation?.username ?? nickname ?? '',
-          })}
-        </ConfirmationDialog>
-      )}
-      {isConfirmingSave && (
-        <ConfirmationDialog
-          dialogName="UsernameEditor.confirmChange"
-          cancelText={i18n('icu:cancel')}
-          actions={[
-            {
-              action: onConfirmUsername,
-              style: 'negative',
-              text: i18n(
-                'icu:EditUsernameModalBody__change-confirmation__continue'
-              ),
-            },
-          ]}
-          i18n={i18n}
-          onClose={onCancelSave}
-        >
-          {i18n('icu:EditUsernameModalBody__change-confirmation')}
-        </ConfirmationDialog>
-      )}
-      {isConfirmingReset && (
-        <ConfirmationDialog
-          dialogName="UsernameEditor.confirmReset"
-          cancelText={i18n('icu:cancel')}
-          actions={[
-            {
-              action: onConfirmUsername,
-              style: 'negative',
-              text: i18n(
-                'icu:EditUsernameModalBody__change-confirmation__continue'
-              ),
-            },
-          ]}
-          i18n={i18n}
-          onClose={onCancelSave}
-        >
-          {i18n('icu:EditUsernameModalBody__recover-confirmation')}
-        </ConfirmationDialog>
-      )}
+          {i18n('icu:EditUsernameModalBody__change-confirmation__continue')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
     </>
   );
 }

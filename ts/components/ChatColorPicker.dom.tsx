@@ -1,282 +1,301 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { MouseEvent, ReactNode } from 'react';
-import React, { useCallback, useState } from 'react';
+import type { MouseEvent, ReactNode, JSX, CSSProperties } from 'react';
+import { useCallback, useState } from 'react';
 import classNames from 'classnames';
-import { ConfirmationDialog } from './ConfirmationDialog.dom.js';
-import { CustomColorEditor } from './CustomColorEditor.dom.js';
-import { Modal } from './Modal.dom.js';
-import type {
-  ConversationColorType,
-  CustomColorType,
-} from '../types/Colors.std.js';
-import { ConversationColors } from '../types/Colors.std.js';
-import type { ConversationType } from '../state/ducks/conversations.preload.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { SampleMessageBubbles } from './SampleMessageBubbles.dom.js';
-import { PanelRow } from './conversation/conversation-details/PanelRow.dom.js';
-import { getCustomColorStyle } from '../util/getCustomColorStyle.dom.js';
+import { CustomColorEditorDialog } from './CustomColorEditorDialog.dom.tsx';
+import { ConversationColors, type ChatStyle } from '../types/ChatStyle.std.ts';
+import type { ConversationType } from '../state/ducks/conversations.preload.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { SampleMessageBubbles } from './SampleMessageBubbles.dom.tsx';
+import {
+  getCustomColorBackground,
+  resolveBubbleColorRenderData,
+} from '../util/getCustomColorStyle.std.ts';
+import { useDelayedRestoreFocus } from '../hooks/useRestoreFocus.dom.ts';
+import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { tw } from '../axo/tw.dom.tsx';
+import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoContainer } from '../axo/AxoContainer.dom.tsx';
+import { AxoList } from '../axo/items/AxoList.dom.tsx';
+import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
+import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
+import { AxoTokens } from '../axo/AxoTokens.std.ts';
+import { INITIAL_CUSTOM_CHAT_COLOR } from './CustomColorEditor.dom.tsx';
 
-import { useDelayedRestoreFocus } from '../hooks/useRestoreFocus.dom.js';
-import { AxoDropdownMenu } from '../axo/AxoDropdownMenu.dom.js';
-import { tw } from '../axo/tw.dom.js';
+type GetConversationsWithCustomChatColor = (
+  colorId: ChatStyle.CustomChatColor['id']
+) => ReadonlyArray<ConversationType>;
 
-type CustomColorDataType = {
-  id?: string;
-  value?: CustomColorType;
-};
+type EditingCustomColor = Readonly<{
+  id: ChatStyle.CustomChatColor['id'] | null;
+  color: ChatStyle.CustomChatColor['color'];
+}>;
 
-export type PropsDataType = {
-  conversationId?: string;
-  customColors?: Record<string, CustomColorType>;
-  getConversationsWithCustomColor: (colorId: string) => Array<ConversationType>;
+export type ChatColorPickerProps = Readonly<{
   i18n: LocalizerType;
-  isGlobal?: boolean;
-  selectedColor?: ConversationColorType;
-  selectedCustomColor: CustomColorDataType;
-};
+  conversationId: string | null;
+  selectedBubbleColor: ChatStyle['bubbleColor'];
+  defaultBubbleColor: ChatStyle['bubbleColor'];
+  customChatColors: ReadonlyArray<ChatStyle.CustomChatColor>;
+  getConversationsWithCustomColor: GetConversationsWithCustomChatColor;
 
-type PropsActionType = {
-  addCustomColor: (color: CustomColorType, conversationId?: string) => unknown;
-  colorSelected: (payload: {
+  onAddCustomChatColor: (
+    color: ChatStyle.CustomChatColor['color'],
+    conversationId: string | null
+  ) => void;
+  onSelectBubbleColor: (payload: {
     conversationId: string;
-    conversationColor?: ConversationColorType;
-    customColorData?: {
-      id: string;
-      value: CustomColorType;
-    };
-  }) => unknown;
-  editCustomColor: (colorId: string, color: CustomColorType) => unknown;
-  removeCustomColor: (colorId: string) => unknown;
-  removeCustomColorOnConversations: (colorId: string) => unknown;
-  resetAllChatColors: () => unknown;
-  resetDefaultChatColor: () => unknown;
-  setGlobalDefaultConversationColor: (
-    color: ConversationColorType,
-    customColorData?: {
-      id: string;
-      value: CustomColorType;
-    }
-  ) => unknown;
-};
-
-export type PropsType = PropsDataType & PropsActionType;
+    bubbleColor: ChatStyle['bubbleColor'] | null;
+  }) => void;
+  onEditCustomChatColor: (customChatColor: ChatStyle.CustomChatColor) => void;
+  onRemoveCustomChatColor: (
+    customChatColorId: ChatStyle.CustomChatColor['id']
+  ) => void;
+  onResetAllChatColors: () => void;
+  onResetDefaultBubbleColor: () => void;
+  onChangeGlobalDefaultBubbleColor: (
+    bubbleColor: ChatStyle['bubbleColor']
+  ) => void;
+}>;
 
 export function ChatColorPicker({
-  addCustomColor,
-  colorSelected,
+  onAddCustomChatColor,
+  onSelectBubbleColor,
   conversationId,
-  customColors = {},
-  editCustomColor,
+  customChatColors,
+  onEditCustomChatColor,
   getConversationsWithCustomColor,
   i18n,
-  isGlobal = false,
-  removeCustomColor,
-  removeCustomColorOnConversations,
-  resetAllChatColors,
-  resetDefaultChatColor,
-  selectedColor = ConversationColors[0],
-  selectedCustomColor,
-  setGlobalDefaultConversationColor,
-}: PropsType): JSX.Element {
+  onRemoveCustomChatColor,
+  onResetAllChatColors,
+  onResetDefaultBubbleColor,
+  selectedBubbleColor,
+  defaultBubbleColor,
+  onChangeGlobalDefaultBubbleColor,
+}: ChatColorPickerProps): JSX.Element {
   const [confirmResetAll, setConfirmResetAll] = useState(false);
   const [confirmResetWhat, setConfirmResetWhat] = useState(false);
-  const [customColorToEdit, setCustomColorToEdit] = useState<
-    CustomColorDataType | undefined
-  >(undefined);
+  const [customColorToEdit, setCustomColorToEdit] =
+    useState<EditingCustomColor | null>(null);
 
   const [focusRef] = useDelayedRestoreFocus();
 
-  const onSelectColor = (
-    conversationColor: ConversationColorType,
-    customColorData?: { id: string; value: CustomColorType }
-  ): void => {
+  const onSelectColor = (bubbleColor: ChatStyle['bubbleColor']): void => {
     if (conversationId) {
-      colorSelected({
-        conversationId,
-        conversationColor,
-        customColorData,
-      });
+      onSelectBubbleColor({ conversationId, bubbleColor });
     } else {
-      setGlobalDefaultConversationColor(conversationColor, customColorData);
+      onChangeGlobalDefaultBubbleColor(bubbleColor);
     }
   };
 
-  const renderCustomColorEditorWrapper = () => (
-    <CustomColorEditorWrapper
-      customColorToEdit={customColorToEdit}
+  const renderCustomColorEditorDialog = () => (
+    <CustomColorEditorDialog
       i18n={i18n}
-      onClose={() => setCustomColorToEdit(undefined)}
-      onSave={(color: CustomColorType) => {
-        if (customColorToEdit?.id) {
-          editCustomColor(customColorToEdit.id, color);
-          onSelectColor('custom', {
+      initialColor={customColorToEdit?.color ?? null}
+      onClose={() => setCustomColorToEdit(null)}
+      onSave={(color: ChatStyle.CustomChatColor['color']) => {
+        if (customColorToEdit?.id != null) {
+          onEditCustomChatColor({
             id: customColorToEdit.id,
-            value: color,
+            color,
           });
         } else {
-          addCustomColor(color, conversationId);
+          onAddCustomChatColor(color, conversationId);
         }
       }}
     />
   );
 
   return (
-    <div className="ChatColorPicker__container">
-      {customColorToEdit ? renderCustomColorEditorWrapper() : null}
-      {confirmResetWhat ? (
-        <ConfirmationDialog
-          dialogName="ChatColorPicker.confirmReset"
-          actions={[
-            {
-              action: resetDefaultChatColor,
-              style: 'affirmative',
-              text: i18n('icu:ChatColorPicker__confirm-reset-default'),
-            },
-            {
-              action: () => {
-                resetDefaultChatColor();
-                resetAllChatColors();
-              },
-              style: 'affirmative',
-              text: i18n('icu:ChatColorPicker__resetAll'),
-            },
-          ]}
-          i18n={i18n}
-          onClose={() => {
-            setConfirmResetWhat(false);
-          }}
-          title={i18n('icu:ChatColorPicker__resetDefault')}
+    <AxoContainer.Root>
+      {customColorToEdit ? renderCustomColorEditorDialog() : null}
+
+      <AxoConfirmDialog.Root
+        open={confirmResetWhat}
+        onOpenChange={setConfirmResetWhat}
+        title={i18n('icu:ChatColorPicker__resetDefault')}
+        description={i18n('icu:ChatColorPicker__confirm-reset-message')}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-primary"
+          onClick={onResetDefaultBubbleColor}
         >
-          {i18n('icu:ChatColorPicker__confirm-reset-message')}
-        </ConfirmationDialog>
-      ) : null}
-      {confirmResetAll ? (
-        <ConfirmationDialog
-          dialogName="ChatColorPicker.confirmResetAll"
-          actions={[
-            {
-              action: resetAllChatColors,
-              style: 'affirmative',
-              text: i18n('icu:ChatColorPicker__confirm-reset'),
-            },
-          ]}
-          i18n={i18n}
-          onClose={() => {
-            setConfirmResetAll(false);
+          {i18n('icu:ChatColorPicker__confirm-reset-default')}
+        </AxoConfirmDialog.Action>
+        <AxoConfirmDialog.Action
+          variant="strong-primary"
+          onClick={() => {
+            onResetDefaultBubbleColor();
+            onResetAllChatColors();
           }}
-          title={i18n('icu:ChatColorPicker__resetAll')}
         >
-          {i18n('icu:ChatColorPicker__confirm-reset-message')}
-        </ConfirmationDialog>
-      ) : null}
-      <SampleMessageBubbles
-        backgroundStyle={getCustomColorStyle(selectedCustomColor.value)}
-        color={selectedColor}
-        i18n={i18n}
-      />
-      <hr />
-      <div className="ChatColorPicker__bubbles">
-        <div role="listbox" className={tw('contents')}>
-          {ConversationColors.map((color, i) => (
-            <button
-              type="button"
-              role="option"
-              aria-label={color}
-              aria-selected={color === selectedColor}
-              className={classNames(
-                `ChatColorPicker__bubble ChatColorPicker__bubble--${color}`,
-                {
-                  'ChatColorPicker__bubble--selected': color === selectedColor,
-                }
-              )}
-              key={color}
-              onClick={() => onSelectColor(color)}
-              ref={i === 0 ? focusRef : undefined}
-            />
-          ))}
-          {Object.keys(customColors).map(colorId => {
-            const colorValues = customColors[colorId];
-            return (
-              <CustomColorBubble
-                color={colorValues}
-                colorId={colorId}
-                getConversationsWithCustomColor={
-                  getConversationsWithCustomColor
-                }
-                key={colorId}
-                i18n={i18n}
-                isSelected={colorId === selectedCustomColor.id}
-                onChoose={() => {
-                  onSelectColor('custom', {
-                    id: colorId,
-                    value: colorValues,
+          {i18n('icu:ChatColorPicker__resetAll')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
+
+      <AxoConfirmDialog.Root
+        open={confirmResetAll}
+        onOpenChange={setConfirmResetAll}
+        title={i18n('icu:ChatColorPicker__resetAll')}
+        description={i18n('icu:ChatColorPicker__confirm-reset-message')}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-primary"
+          onClick={onResetAllChatColors}
+        >
+          {i18n('icu:ChatColorPicker__confirm-reset')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
+
+      <div
+        className={tw(
+          'mb-4 bg-surface-primary',
+          'border-[0.5px] border-secondary py-4',
+          'curved-2xl'
+        )}
+      >
+        <SampleMessageBubbles
+          bubbleColor={resolveBubbleColorRenderData(
+            selectedBubbleColor,
+            defaultBubbleColor,
+            customChatColors
+          )}
+          i18n={i18n}
+        />
+      </div>
+
+      <AxoList.Group>
+        <AxoList.Root>
+          <AxoList.Body>
+            <div className="ChatColorPicker__bubbles">
+              <div role="listbox" className={tw('contents')}>
+                {ConversationColors.map((color, i) => {
+                  const isSelected =
+                    selectedBubbleColor.bubbleColorPreset != null &&
+                    color === selectedBubbleColor.bubbleColorPreset;
+                  return (
+                    <button
+                      type="button"
+                      role="option"
+                      aria-label={color}
+                      aria-selected={isSelected}
+                      className={classNames('ChatColorPicker__bubble', {
+                        'ChatColorPicker__bubble--selected': isSelected,
+                      })}
+                      key={color}
+                      onClick={() =>
+                        onSelectColor({ bubbleColorPreset: color })
+                      }
+                      ref={i === 0 ? focusRef : undefined}
+                      style={
+                        {
+                          '--chat-color-picker-bg':
+                            AxoTokens.ChatBubble.anyColorNameToCssBackground(
+                              color
+                            ),
+                        } as CSSProperties
+                      }
+                    />
+                  );
+                })}
+                {customChatColors.map(customChatColor => {
+                  const isSelected =
+                    selectedBubbleColor.customChatColorId ===
+                    customChatColor.id;
+                  return (
+                    <CustomColorBubble
+                      key={customChatColor.id}
+                      color={customChatColor}
+                      getConversationsWithCustomColor={
+                        getConversationsWithCustomColor
+                      }
+                      i18n={i18n}
+                      isSelected={isSelected}
+                      onChoose={() => {
+                        onSelectColor({
+                          customChatColorId: customChatColor.id,
+                        });
+                      }}
+                      onDelete={() => {
+                        onRemoveCustomChatColor(customChatColor.id);
+                      }}
+                      onDupe={() => {
+                        onAddCustomChatColor(
+                          customChatColor.color,
+                          conversationId
+                        );
+                      }}
+                      onEdit={() => {
+                        setCustomColorToEdit(customChatColor);
+                      }}
+                    />
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                aria-label={i18n('icu:ChatColorPicker__custom-color--label')}
+                className="ChatColorPicker__bubble ChatColorPicker__bubble--custom"
+                onClick={() => {
+                  setCustomColorToEdit({
+                    id: null,
+                    color: INITIAL_CUSTOM_CHAT_COLOR,
                   });
                 }}
-                onDelete={() => {
-                  removeCustomColor(colorId);
-                  removeCustomColorOnConversations(colorId);
-                }}
-                onDupe={() => {
-                  addCustomColor(colorValues, conversationId);
-                }}
-                onEdit={() => {
-                  setCustomColorToEdit({ id: colorId, value: colorValues });
+              >
+                <i className="ChatColorPicker__add-icon" />
+              </button>
+            </div>
+          </AxoList.Body>
+        </AxoList.Root>
+
+        <AxoList.Root>
+          <AxoList.Body>
+            <AxoItem.Group>
+              {conversationId != null && (
+                <AxoClickableItem.Root
+                  label={i18n('icu:ChatColorPicker__reset')}
+                  onClick={() => {
+                    onSelectBubbleColor({ conversationId, bubbleColor: null });
+                  }}
+                />
+              )}
+
+              <AxoClickableItem.Root
+                label={i18n('icu:ChatColorPicker__resetAll')}
+                onClick={() => {
+                  if (conversationId == null) {
+                    setConfirmResetWhat(true);
+                  } else {
+                    setConfirmResetAll(true);
+                  }
                 }}
               />
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          aria-label={i18n('icu:ChatColorPicker__custom-color--label')}
-          className="ChatColorPicker__bubble ChatColorPicker__bubble--custom"
-          onClick={() => {
-            setCustomColorToEdit({ id: undefined, value: undefined });
-          }}
-        >
-          <i className="ChatColorPicker__add-icon" />
-        </button>
-      </div>
-      <hr />
-      {conversationId ? (
-        <PanelRow
-          label={i18n('icu:ChatColorPicker__reset')}
-          onClick={() => {
-            colorSelected({ conversationId });
-          }}
-        />
-      ) : null}
-      <PanelRow
-        label={i18n('icu:ChatColorPicker__resetAll')}
-        onClick={() => {
-          if (isGlobal) {
-            setConfirmResetWhat(true);
-          } else {
-            setConfirmResetAll(true);
-          }
-        }}
-      />
-    </div>
+            </AxoItem.Group>
+          </AxoList.Body>
+        </AxoList.Root>
+      </AxoList.Group>
+    </AxoContainer.Root>
   );
 }
 
 type CustomColorBubblePropsType = {
-  color: CustomColorType;
-  colorId: string;
-  getConversationsWithCustomColor: (colorId: string) => Array<ConversationType>;
+  color: ChatStyle.CustomChatColor;
+  getConversationsWithCustomColor: GetConversationsWithCustomChatColor;
   i18n: LocalizerType;
   isSelected: boolean;
-  onDelete: () => unknown;
-  onDupe: () => unknown;
-  onEdit: () => unknown;
-  onChoose: () => unknown;
+  onDelete: () => void;
+  onDupe: () => void;
+  onEdit: () => void;
+  onChoose: () => void;
 };
 
 function CustomColorBubble({
   color,
-  colorId,
   getConversationsWithCustomColor,
   i18n,
   isSelected,
@@ -300,37 +319,32 @@ function CustomColorBubble({
   );
 
   const handleDelete = useCallback(() => {
-    const conversations = getConversationsWithCustomColor(colorId);
+    const conversations = getConversationsWithCustomColor(color.id);
     if (!conversations.length) {
       onDelete();
     } else {
       setConfirmDeleteCount(conversations.length);
     }
-  }, [getConversationsWithCustomColor, colorId, onDelete]);
+  }, [getConversationsWithCustomColor, color.id, onDelete]);
 
   return (
     <>
-      {confirmDeleteCount != null && (
-        <ConfirmationDialog
-          dialogName="ChatColorPicker.confirmDelete"
-          actions={[
-            {
-              action: onDelete,
-              style: 'negative',
-              text: i18n('icu:ChatColorPicker__context--delete'),
-            },
-          ]}
-          i18n={i18n}
-          onClose={() => {
-            setConfirmDeleteCount(undefined);
-          }}
-          title={i18n('icu:ChatColorPicker__delete--title')}
+      <AxoConfirmDialog.Root
+        open={confirmDeleteCount != null}
+        onOpenChange={() => setConfirmDeleteCount(undefined)}
+        title={i18n('icu:ChatColorPicker__delete--title')}
+        description={i18n('icu:ChatColorPicker__delete--message', {
+          num: confirmDeleteCount ?? 0,
+        })}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={onDelete}
         >
-          {i18n('icu:ChatColorPicker__delete--message', {
-            num: confirmDeleteCount,
-          })}
-        </ConfirmationDialog>
-      )}
+          {i18n('icu:ChatColorPicker__context--delete')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
       <CustomColorBubbleDropdownMenu
         i18n={i18n}
         onEdit={onEdit}
@@ -341,7 +355,7 @@ function CustomColorBubble({
         <button
           type="button"
           role="option"
-          aria-label={colorId}
+          aria-label={`${color.id}`}
           aria-selected={isSelected}
           className={classNames({
             ChatColorPicker__bubble: true,
@@ -349,7 +363,11 @@ function CustomColorBubble({
             'ChatColorPicker__bubble--selected': isSelected,
           })}
           onClick={handleClick}
-          style={getCustomColorStyle(color)}
+          style={
+            {
+              '--chat-color-picker-bg': getCustomColorBackground(color.color),
+            } as CSSProperties
+          }
         />
       </CustomColorBubbleDropdownMenu>
     </>
@@ -391,42 +409,5 @@ function CustomColorBubbleDropdownMenu(props: {
         </AxoDropdownMenu.Item>
       </AxoDropdownMenu.Content>
     </AxoDropdownMenu.Root>
-  );
-}
-
-type CustomColorEditorWrapperPropsType = {
-  customColorToEdit?: CustomColorDataType;
-  i18n: LocalizerType;
-  onClose: () => unknown;
-  onSave: (color: CustomColorType) => unknown;
-};
-
-function CustomColorEditorWrapper({
-  customColorToEdit,
-  i18n,
-  onClose,
-  onSave,
-}: CustomColorEditorWrapperPropsType): JSX.Element {
-  const editor = (
-    <CustomColorEditor
-      customColor={customColorToEdit?.value}
-      i18n={i18n}
-      onClose={onClose}
-      onSave={onSave}
-    />
-  );
-
-  return (
-    <Modal
-      modalName="ChatColorPicker"
-      hasXButton
-      i18n={i18n}
-      moduleClassName="ChatColorPicker__modal"
-      noMouseClose
-      onClose={onClose}
-      title={i18n('icu:CustomColorEditor__title')}
-    >
-      {editor}
-    </Modal>
   );
 }

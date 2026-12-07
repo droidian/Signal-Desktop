@@ -1,16 +1,17 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import * as React from 'react';
-import { ContactName } from './ContactName.dom.js';
-import { Button, ButtonVariant } from '../Button.dom.js';
-import type { MessageRequestActionsConfirmationProps } from './MessageRequestActionsConfirmation.dom.js';
+import { useState, type JSX } from 'react';
+import { ContactName } from './ContactName.dom.tsx';
+import type { MessageRequestActionsConfirmationProps } from './MessageRequestActionsConfirmation.dom.tsx';
 import {
   MessageRequestActionsConfirmation,
   MessageRequestState,
-} from './MessageRequestActionsConfirmation.dom.js';
-import { I18n } from '../I18n.dom.js';
-import type { LocalizerType } from '../../types/Util.std.js';
+} from './MessageRequestActionsConfirmation.dom.tsx';
+import { I18n } from '../I18n.dom.tsx';
+import type { LocalizerType } from '../../types/Util.std.ts';
+import { tw } from '../../axo/tw.dom.tsx';
+import { AxoButton } from '../../axo/AxoButton.dom.tsx';
 
 export type Props = {
   i18n: LocalizerType;
@@ -22,6 +23,7 @@ export type Props = {
   | 'conversationName'
   | 'isBlocked'
   | 'isReported'
+  | 'isSignalConversation'
   | 'acceptConversation'
   | 'reportSpam'
   | 'blockAndReportSpam'
@@ -34,7 +36,7 @@ const learnMoreLink = (parts: Array<JSX.Element | string>) => (
     href="https://support.signal.org/hc/articles/360007459591"
     target="_blank"
     rel="noreferrer"
-    className="module-message-request-actions__message__learn-more"
+    className={tw('no-underline')}
   >
     {parts}
   </a>
@@ -44,25 +46,23 @@ export function MandatoryProfileSharingActions({
   addedByName,
   conversationId,
   conversationType,
-  conversationName,
+  conversationName = { title: '' },
   i18n,
   isBlocked,
   isReported,
+  isSignalConversation,
   acceptConversation,
   reportSpam,
   blockAndReportSpam,
   blockConversation,
   deleteConversation,
 }: Props): JSX.Element {
-  const [mrState, setMrState] = React.useState(MessageRequestState.default);
+  const [mrState, setMrState] = useState(MessageRequestState.default);
 
   const firstNameContact = (
-    <strong
-      key="name"
-      className="module-message-request-actions__message__name"
-    >
+    <span key="name" className={tw('font-semibold')}>
       <ContactName {...conversationName} preferFirstName />
-    </strong>
+    </span>
   );
 
   return (
@@ -76,6 +76,7 @@ export function MandatoryProfileSharingActions({
           i18n={i18n}
           isBlocked={isBlocked}
           isReported={isReported}
+          isSignalConversation={isSignalConversation}
           state={mrState}
           acceptConversation={() => {
             throw new Error(
@@ -89,8 +90,11 @@ export function MandatoryProfileSharingActions({
           onChangeState={setMrState}
         />
       ) : null}
-      <div className="module-message-request-actions">
-        <p className="module-message-request-actions__message">
+      <div
+        className={tw('px-4 pt-2 pb-3')}
+        data-testid="profile-sharing-actions"
+      >
+        <p className={tw('mb-3 text-center type-body-medium text-secondary')}>
           {conversationType === 'direct' ? (
             <I18n
               i18n={i18n}
@@ -105,30 +109,33 @@ export function MandatoryProfileSharingActions({
             />
           )}
         </p>
-        <div className="module-message-request-actions__buttons">
-          <Button
+        <AxoButton.Group>
+          <AxoButton.Root
             onClick={() => {
               setMrState(MessageRequestState.blocking);
             }}
-            variant={ButtonVariant.SecondaryDestructive}
+            size="md"
+            variant="subtle-destructive"
           >
             {i18n('icu:MessageRequests--block')}
-          </Button>
-          <Button
+          </AxoButton.Root>
+          <AxoButton.Root
             onClick={() => {
               setMrState(MessageRequestState.deleting);
             }}
-            variant={ButtonVariant.SecondaryDestructive}
+            size="md"
+            variant="subtle-destructive"
           >
             {i18n('icu:MessageRequests--delete')}
-          </Button>
-          <Button
+          </AxoButton.Root>
+          <AxoButton.Root
             onClick={() => acceptConversation(conversationId)}
-            variant={ButtonVariant.SecondaryAffirmative}
+            size="md"
+            variant="subtle-secondary"
           >
             {i18n('icu:MessageRequests--continue')}
-          </Button>
-        </div>
+          </AxoButton.Root>
+        </AxoButton.Group>
       </div>
     </>
   );

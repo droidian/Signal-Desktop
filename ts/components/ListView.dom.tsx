@@ -1,11 +1,19 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import classNames from 'classnames';
-import React, { useRef, useCallback, useMemo, useLayoutEffect } from 'react';
+import lodash from 'lodash';
+import {
+  useRef,
+  useCallback,
+  useMemo,
+  useLayoutEffect,
+  type JSX,
+  type CSSProperties,
+} from 'react';
 import type { Index, ListRowRenderer } from 'react-virtualized';
 import { List } from 'react-virtualized';
-import { ScrollBehavior } from '../types/Util.std.js';
+
+const { noop } = lodash;
 
 type Props = {
   width: number;
@@ -17,7 +25,7 @@ type Props = {
   scrollable?: boolean;
   className?: string;
   shouldRecomputeRowHeights?: boolean;
-  scrollBehavior?: ScrollBehavior;
+  resetShouldRecomputeRowHeights?: () => void;
 };
 
 /**
@@ -34,23 +42,24 @@ export function ListView({
   className,
   scrollable = true,
   shouldRecomputeRowHeights = false,
-  scrollBehavior = ScrollBehavior.Default,
+  resetShouldRecomputeRowHeights = noop,
 }: Props): JSX.Element {
   const listRef = useRef<null | List>(null);
 
   useLayoutEffect(() => {
     const list = listRef.current;
-    if (shouldRecomputeRowHeights && list) {
-      list.recomputeRowHeights();
+    if (shouldRecomputeRowHeights) {
+      list?.recomputeRowHeights();
+      resetShouldRecomputeRowHeights();
     }
-  }, [shouldRecomputeRowHeights]);
+  }, [shouldRecomputeRowHeights, resetShouldRecomputeRowHeights]);
 
   const rowHeight = useCallback(
     (index: Index) => calculateRowHeight(index.index),
     [calculateRowHeight]
   );
 
-  const style: React.CSSProperties = useMemo(() => {
+  const style: CSSProperties = useMemo(() => {
     return {
       overflowY: scrollable ? 'auto' : 'hidden',
       direction: 'inherit',
@@ -60,11 +69,7 @@ export function ListView({
 
   return (
     <List
-      className={classNames(
-        'ListView',
-        `ListView--scroll-behavior-${scrollBehavior}`,
-        className
-      )}
+      className={className}
       width={width}
       height={height}
       ref={listRef}

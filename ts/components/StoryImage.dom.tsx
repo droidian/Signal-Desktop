@@ -1,16 +1,16 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { ReactNode } from 'react';
-import React, { useEffect, useRef, useState } from 'react';
+import type { ReactNode, JSX } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { Blurhash } from 'react-blurhash';
 
-import type { AttachmentType } from '../types/Attachment.std.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { Spinner } from './Spinner.dom.js';
-import { TextAttachment } from './TextAttachment.dom.js';
-import { ThemeType } from '../types/Util.std.js';
+import type { AttachmentType } from '../types/Attachment.std.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { Spinner } from './Spinner.dom.tsx';
+import { TextAttachment } from './TextAttachment.dom.tsx';
+import { ThemeType } from '../types/Util.std.ts';
 import {
   defaultBlurHash,
   hasFailed,
@@ -18,12 +18,11 @@ import {
   isDownloaded,
   isDownloading,
   isGIF,
-} from '../util/Attachment.std.js';
-import { getClassNamesFor } from '../util/getClassNamesFor.std.js';
-import { isVideoTypeSupported } from '../util/GoogleChrome.std.js';
-import { createLogger } from '../logging/log.std.js';
-import * as Errors from '../types/errors.std.js';
-import { isAbortError } from '../util/isAbortError.std.js';
+} from '../util/Attachment.std.ts';
+import { isVideoTypePlayable } from '../util/GoogleChrome.std.ts';
+import { createLogger } from '../logging/log.std.ts';
+import * as Errors from '../types/errors.std.ts';
+import { isAbortError } from '../util/isAbortError.std.ts';
 
 const log = createLogger('StoryImage');
 
@@ -37,7 +36,8 @@ export type PropsType = {
   readonly isPaused?: boolean;
   readonly isThumbnail?: boolean;
   readonly label: string;
-  readonly moduleClassName?: string;
+  /** @deprecated */
+  readonly className?: string;
   readonly queueStoryDownload: (storyId: string) => unknown;
   readonly storyId: string;
   readonly onMediaPlaybackStart: () => void;
@@ -53,7 +53,7 @@ export function StoryImage({
   isPaused,
   isThumbnail,
   label,
-  moduleClassName,
+  className,
   queueStoryDownload,
   storyId,
   onMediaPlaybackStart,
@@ -80,6 +80,7 @@ export function StoryImage({
       videoRef.current.pause();
     } else {
       onMediaPlaybackStart();
+      // oxlint-disable-next-line promise/prefer-await-to-then
       void videoRef.current.play().catch(error => {
         if (!isAbortError(error)) {
           log.error('Failed to play video', Errors.toLogFormat(error));
@@ -89,8 +90,13 @@ export function StoryImage({
   }, [isPaused, onMediaPlaybackStart]);
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     setHasImgError(false);
-  }, [attachment?.url, attachment?.thumbnail?.url]);
+  }, [
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+    attachment?.url,
+    attachment?.thumbnail?.url,
+  ]);
 
   if (!attachment) {
     return null;
@@ -100,9 +106,7 @@ export function StoryImage({
   const isPending =
     Boolean(attachment.pending) && !attachment.textAttachment && !hasError;
   const isNotReadyToShow = hasNotResolved(attachment) || isPending || hasError;
-  const isSupportedVideo = isVideoTypeSupported(attachment.contentType);
-
-  const getClassName = getClassNamesFor('StoryImage', moduleClassName);
+  const isPlayableVideo = isVideoTypePlayable(attachment.contentType);
 
   let storyElement: JSX.Element;
   if (attachment.textAttachment) {
@@ -121,13 +125,13 @@ export function StoryImage({
         width={attachment.width}
       />
     );
-  } else if (!isThumbnail && isSupportedVideo) {
-    const shouldLoop = isGIF(attachment ? [attachment] : undefined);
+  } else if (!isThumbnail && isPlayableVideo) {
+    const shouldLoop = isGIF(attachment);
 
     storyElement = (
       <video
         autoPlay={!isPaused}
-        className={getClassName('__image')}
+        className="StoryImage__image"
         controls={false}
         key={attachment.url}
         loop={shouldLoop}
@@ -141,7 +145,7 @@ export function StoryImage({
     storyElement = (
       <img
         alt={label}
-        className={getClassName('__image')}
+        className="StoryImage__image"
         onError={() => setHasImgError(true)}
         src={
           isThumbnail && attachment.thumbnail
@@ -157,7 +161,7 @@ export function StoryImage({
     overlay = (
       <div className="StoryImage__overlay-container">
         <div className="StoryImage__spinner-bubble" title={i18n('icu:loading')}>
-          <Spinner moduleClassName="StoryImage__spinner" svgSize="small" />
+          <Spinner className="StoryImage__spinner" svgSize="small" />
         </div>
       </div>
     );
@@ -183,8 +187,9 @@ export function StoryImage({
   return (
     <div
       className={classNames(
-        getClassName(''),
-        isThumbnail ? getClassName('--thumbnail') : undefined
+        'StoryImage',
+        isThumbnail ? 'StoryImage--thumbnail' : undefined,
+        className
       )}
     >
       {storyElement}

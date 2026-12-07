@@ -7,47 +7,47 @@ import crypto from 'node:crypto';
 import path, { join } from 'node:path';
 import os from 'node:os';
 import { PassThrough } from 'node:stream';
+import electronPath from 'electron';
 import createDebug from 'debug';
 import pTimeout from 'p-timeout';
 import normalizePath from 'normalize-path';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
-import type { Page } from 'playwright';
 import { v4 as uuid } from 'uuid';
-
-import type { Device, PrimaryDevice, Proto } from '@signalapp/mock-server';
+import { expect } from 'playwright/test';
 import {
   Server,
   ServiceIdKind,
   loadCertificates,
 } from '@signalapp/mock-server';
-import { MAX_READ_KEYS as MAX_STORAGE_READ_KEYS } from '../services/storageConstants.std.js';
-import { SECOND, MINUTE, WEEK, MONTH } from '../util/durations/index.std.js';
-import { drop } from '../util/drop.std.js';
-import { regress } from '../util/benchmark/stats.std.js';
-import type { RendererConfigType } from '../types/RendererConfig.std.js';
-import type { MIMEType } from '../types/MIME.std.js';
-import { App } from './playwright.node.js';
-import { CONTACT_COUNT } from './benchmarks/fixtures.node.js';
-import { strictAssert } from '../util/assert.std.js';
+
+import type { Page } from 'playwright';
+import type { Device, PrimaryDevice, Proto } from '@signalapp/mock-server';
+
+import { MAX_READ_KEYS as MAX_STORAGE_READ_KEYS } from '../services/storageConstants.std.ts';
+import { SECOND, MINUTE, WEEK, MONTH } from '../util/durations/index.std.ts';
+import { drop } from '../util/drop.std.ts';
+import { regress } from '../test-helpers/benchmarkStats.std.ts';
+import { App } from './playwright.node.ts';
+import { CONTACT_COUNT } from './benchmarks/fixtures.node.ts';
+import { strictAssert } from '../util/assert.std.ts';
 import {
   encryptAttachmentV2,
   generateAttachmentKeys,
-} from '../AttachmentCrypto.node.js';
-import { isVideoTypeSupported } from '../util/GoogleChrome.std.js';
+} from '../AttachmentCrypto.node.ts';
+import { isVideoTypePlayable } from '../util/GoogleChrome.std.ts';
+import { typeIntoInput, typeVerificationCode } from './helpers.node.ts';
+
+import type { RendererConfigType } from '../types/RendererConfig.std.ts';
+import type { MIMEType } from '../types/MIME.std.ts';
+import type { AciString } from '../types/ServiceId.std.ts';
 
 export { App };
 
 const debug = createDebug('mock:bootstrap');
 
-const ELECTRON = path.join(
-  __dirname,
-  '..',
-  '..',
-  'node_modules',
-  '.bin',
-  'electron'
-);
+// When imported in node, the default export of `electron` is the path to its binary
+const ELECTRON_BINARY_PATH = electronPath as unknown as string;
 const CI_SCRIPT = path.join(__dirname, '..', '..', 'ci.js');
 
 const CLOSE_TIMEOUT = 10 * 1000;
@@ -137,6 +137,7 @@ export type LinkOptionsType = Readonly<{
   extraConfig?: Partial<RendererConfigType>;
   ephemeralBackup?: EphemeralBackupType;
   localBackup?: string;
+  hasE164?: boolean;
 }>;
 
 type BootstrapInternalOptions = BootstrapOptions &
@@ -171,6 +172,14 @@ export type RegressionSample = Readonly<{
   metrics?: Record<string, number>;
 }>;
 
+export type StandaloneLinkData = Readonly<{
+  aci: AciString;
+  profileKey: Buffer<ArrayBuffer>;
+  recordIkm: Buffer<ArrayBuffer> | undefined;
+  startingStorageServiceVersion: bigint;
+  storageKey: Buffer<ArrayBuffer>;
+}>;
+
 function sanitizePathComponent(component: string): string {
   return normalizePath(component.replace(/[^a-z]+/gi, '-'));
 }
@@ -181,6 +190,38 @@ const DEFAULT_REMOTE_CONFIG = [
   ['global.backups.mediaTierFallbackCdnNumber', { enabled: true, value: '3' }],
   ['global.groupsv2.groupSizeHardLimit', { enabled: true, value: '64' }],
   ['global.groupsv2.maxGroupSize', { enabled: true, value: '32' }],
+  ['global.pinnedChatLimit', { enabled: true, value: '4' }],
+  [
+    'desktop.libsignalNet.grpc.AccountsAnonymousLookupUsernameHash',
+    { enabled: true },
+  ],
+  [
+    'desktop.libsignalNet.grpc.AccountsAnonymousLookupUsernameLink.2',
+    { enabled: true },
+  ],
+  [
+    'desktop.libsignalNet.grpc.MessagesAnonymousSendMultiRecipientMessage.2',
+    { enabled: true },
+  ],
+  ['desktop.libsignalNet.grpc.AttachmentsGetUploadForm', { enabled: true }],
+  [
+    'desktop.libsignalNet.grpc.BackupsAnonymousGetUploadForm',
+    { enabled: true },
+  ],
+  [
+    'desktop.libsignalNet.grpc.AccountsAnonymousCheckAccountExistence.2',
+    { enabled: true },
+  ],
+  [
+    'desktop.libsignalNet.grpc.MessagesAnonymousSendSingleRecipientMessage',
+    { enabled: true },
+  ],
+  ['desktop.libsignalNet.grpc.MessagesSendMessage', { enabled: true }],
+  // TODO: move to gRPC
+  [
+    'desktop.libsignalNet.grpc.KeyTransparencyQueryServiceSearchV2',
+    { enabled: true, value: 'ws' },
+  ],
 ] as const;
 
 //
@@ -257,7 +298,13 @@ export class Bootstrap {
     assert(totalContactCount <= MAX_CONTACTS);
   }
 
-  public async init(): Promise<void> {
+  public async init({
+    isStandalone,
+    hasE164 = !Bootstrap.WITHOUT_E164,
+  }: {
+    isStandalone?: boolean;
+    hasE164?: boolean;
+  } = {}): Promise<void> {
     debug('initializing');
 
     if (this.#options.server === undefined) {
@@ -283,7 +330,7 @@ export class Bootstrap {
           });
 
           for (let i = 0; i < this.#options.linkedDevices; i += 1) {
-            // eslint-disable-next-line no-await-in-loop
+            // oxlint-disable-next-line no-await-in-loop
             await this.server.createSecondaryDevice(primary);
           }
 
@@ -301,13 +348,16 @@ export class Bootstrap {
       this.#options.unknownContactCount
     );
 
-    this.#privPhone = await this.server.createPrimaryDevice({
-      profileName: 'Myself',
-      contacts: this.contacts,
-      contactsWithoutProfileKey: this.contactsWithoutProfileKey,
-    });
-    if (this.#options.useLegacyStorageEncryption) {
-      this.#privPhone.storageRecordIkm = undefined;
+    if (!isStandalone) {
+      this.#privPhone = await this.server.createPrimaryDevice({
+        profileName: 'Myself',
+        contacts: this.contacts,
+        contactsWithoutProfileKey: this.contactsWithoutProfileKey,
+        hasE164,
+      });
+      if (this.#options.useLegacyStorageEncryption) {
+        this.#privPhone.storageRecordIkm = undefined;
+      }
     }
 
     this.#storagePath = await fs.mkdtemp(
@@ -320,6 +370,8 @@ export class Bootstrap {
 
     debug('setting storage path=%j', this.#storagePath);
   }
+
+  public static WITHOUT_E164 = !!process.env.MOCK_WITHOUT_E164;
 
   public static benchmark(
     fn: (bootstrap: Bootstrap) => Promise<void>,
@@ -357,6 +409,20 @@ export class Bootstrap {
     return this.#resetAppStorage();
   }
 
+  async #saveFailedStartupLogs(attempt: number): Promise<void> {
+    const outDir = await this.#getArtifactsDir(`app-start-attempt-${attempt}`);
+    if (outDir == null) {
+      return;
+    }
+
+    try {
+      await fs.rename(this.logsDir, path.join(outDir, 'logs'));
+      debug(`Saved logs of failed app start to ${outDir}`);
+    } catch (error) {
+      debug('Failed to save logs of failed app start', error);
+    }
+  }
+
   async #resetAppStorage(): Promise<void> {
     assert(
       this.#storagePath !== undefined,
@@ -386,6 +452,135 @@ export class Bootstrap {
     ]);
   }
 
+  public async prepareForStandaloneRegistration({
+    extraConfig,
+  }: LinkOptionsType = {}): Promise<App> {
+    debug('preparing for standalone registration');
+
+    const app = await this.startApp(extraConfig);
+
+    debug('waiting until app is loaded');
+    await app.waitUntilReadyForUpdates();
+
+    const window = await app.getWindow();
+
+    debug('kicking off standalone registration');
+    await window.evaluate('window.SignalCI.startStandaloneRegistration();');
+
+    return app;
+  }
+
+  public async doStandaloneRegistration({
+    aci: providedAci,
+    app,
+    e164,
+    pin,
+    verificationCode,
+  }: {
+    aci?: AciString;
+    app: App;
+    e164: string;
+    pin: string;
+    verificationCode: string;
+  }): Promise<StandaloneLinkData> {
+    const window = await app.getWindow();
+
+    let aci = providedAci;
+
+    if (aci) {
+      debug('doStandaloneRegistration: aci was provided');
+      this.server.setNextAci(aci);
+    } else {
+      debug('doStandaloneRegistration: aci was provided');
+      this.server.setNextAci(undefined);
+      aci = await this.server.generateAci();
+      this.server.setNextAci(aci);
+    }
+
+    {
+      debug('doStandaloneRegistration: PHONE_NUMBER');
+      const phoneInput = window.getByPlaceholder('Phone number');
+      await typeIntoInput(phoneInput, e164, '');
+      await window.getByRole('button', { name: 'Continue' }).click();
+
+      const dialogText = window.getByText(
+        'Is your phone number above correct?'
+      );
+      await expect(dialogText).toBeVisible();
+
+      await window.getByRole('button', { name: 'Yes' }).click();
+    }
+
+    {
+      debug('doStandaloneRegistration: CAPTCHA');
+
+      await window.getByRole('button', { name: 'Verify in Browser' }).click();
+
+      const { seq, reason } = await app.waitForChallenge();
+      assert.strictEqual(reason, 'standalone registration');
+
+      await app.solveChallenge({ seq, data: { captcha: 'unused' } });
+    }
+
+    {
+      debug('doStandaloneRegistration: VERIFICATION_CODE');
+      await typeVerificationCode(window, verificationCode);
+
+      await window.getByRole('button', { name: 'Continue' }).click();
+    }
+
+    {
+      debug('doStandaloneRegistration: PROFILE_ENTRY');
+
+      const firstNameInput = window.getByPlaceholder('First name (required)');
+      await typeIntoInput(firstNameInput, 'John', '');
+
+      await window.getByRole('button', { name: 'Continue' }).click();
+    }
+
+    {
+      debug('doStandaloneRegistration: CREATE_PIN');
+
+      const phoneInput = window.getByPlaceholder('Create your PIN');
+      await typeIntoInput(phoneInput, pin, '');
+
+      await window.getByRole('button', { name: 'Continue' }).click();
+    }
+
+    {
+      debug('doStandaloneRegistration: CREATE_PIN_CONFIRM');
+
+      const phoneInput = window.getByPlaceholder('Enter your PIN');
+      await typeIntoInput(phoneInput, pin, '');
+
+      await window.getByRole('button', { name: 'Continue' }).click();
+    }
+
+    {
+      debug('doStandaloneRegistration: COMPLETE');
+
+      await expect(window.getByText('Welcome to Signal')).toBeVisible();
+    }
+
+    const { version, storageKey, recordIkm } =
+      await app.waitForUploadManifest();
+    const { profileKey, reason } = await app.waitForSetProfileKey();
+
+    assert.strictEqual(
+      reason,
+      'AccountManager.doCreateAccount',
+      'Expect to get profileKey from account create'
+    );
+
+    return {
+      aci,
+      profileKey,
+      recordIkm: recordIkm ? Buffer.from(recordIkm) : undefined,
+      startingStorageServiceVersion: BigInt(version),
+      storageKey: Buffer.from(storageKey),
+    };
+  }
+
   public async link({
     extraConfig,
     ephemeralBackup,
@@ -411,9 +606,29 @@ export class Bootstrap {
           if (gotProvisionURL) {
             return;
           }
+          debug('clicking Relink button');
           await relinkButton.click();
+          await window.getByRole('button', { name: "Don't transfer" }).click();
         } catch {
           // Ignore, provision will fail if QR code was never generated
+        }
+      })()
+    );
+
+    drop(
+      (async () => {
+        try {
+          const linkYourAccountButton = window.getByTestId(
+            'EntryPoint--link-button'
+          );
+          await linkYourAccountButton.waitFor();
+          if (gotProvisionURL) {
+            return;
+          }
+          debug('clicking Link your Account button');
+          await linkYourAccountButton.click();
+        } catch {
+          // Ignore; this is okay if we're attempting to relink
         }
       })()
     );
@@ -447,11 +662,30 @@ export class Bootstrap {
     await this.phone.addSingleUseKey(this.desktop, desktopKey);
 
     for (const contact of this.allContacts) {
-      for (const serviceIdKind of [ServiceIdKind.ACI, ServiceIdKind.PNI]) {
-        // eslint-disable-next-line no-await-in-loop
-        const contactKey = await this.desktop.popSingleUseKey(serviceIdKind);
-        // eslint-disable-next-line no-await-in-loop
-        await contact.addSingleUseKey(this.desktop, contactKey, serviceIdKind);
+      {
+        // oxlint-disable-next-line no-await-in-loop
+        const contactKey = await this.desktop.popSingleUseKey(
+          ServiceIdKind.ACI
+        );
+        // oxlint-disable-next-line no-await-in-loop
+        await contact.addSingleUseKey(
+          this.desktop,
+          contactKey,
+          ServiceIdKind.ACI
+        );
+      }
+
+      if (this.desktop.pni) {
+        // oxlint-disable-next-line no-await-in-loop
+        const contactKey = await this.desktop.popSingleUseKey(
+          ServiceIdKind.PNI
+        );
+        // oxlint-disable-next-line no-await-in-loop
+        await contact.addSingleUseKey(
+          this.desktop,
+          contactKey,
+          ServiceIdKind.PNI
+        );
       }
     }
 
@@ -480,7 +714,7 @@ export class Bootstrap {
 
     debug('starting the app');
 
-    const { port, family } = this.server.address();
+    const { port } = this.server.address();
 
     let startAttempts = 0;
     const MAX_ATTEMPTS = 4;
@@ -493,26 +727,29 @@ export class Bootstrap {
         );
       }
 
-      // eslint-disable-next-line no-await-in-loop
-      const config = await this.#generateConfig(port, family, extraConfig);
+      // oxlint-disable-next-line no-await-in-loop
+      const config = await this.#generateConfig(port, extraConfig);
 
       const startedApp = new App({
-        main: ELECTRON,
+        main: ELECTRON_BINARY_PATH,
         args: [CI_SCRIPT],
         config,
       });
 
       try {
-        // eslint-disable-next-line no-await-in-loop
+        // oxlint-disable-next-line no-await-in-loop
         await startedApp.start();
       } catch (error) {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.error(
           `Failed to start the app, attempt ${startAttempts}, retrying`,
           error
         );
 
-        // eslint-disable-next-line no-await-in-loop
+        // oxlint-disable-next-line no-await-in-loop
+        await this.#saveFailedStartupLogs(startAttempts);
+
+        // oxlint-disable-next-line no-await-in-loop
         await this.#resetAppStorage();
         continue;
       }
@@ -594,7 +831,7 @@ export class Bootstrap {
       return;
     }
 
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error(`Saving logs to ${outDir}`);
 
     const { logsDir } = this;
@@ -617,7 +854,7 @@ export class Bootstrap {
     ) => Promise<void>,
     test?: Mocha.Runnable
   ): Promise<(app: App) => Promise<void>> {
-    const snapshots = new Array<{ name: string; data: Buffer }>();
+    const snapshots = new Array<{ name: string; data: Buffer<ArrayBuffer> }>();
     const viewportSize = { width: 1000, height: 2000 } as const;
     const window = await app.getWindow();
     await window.setViewportSize(viewportSize);
@@ -625,7 +862,7 @@ export class Bootstrap {
       debug('creating screenshot');
       snapshots.push({
         name,
-        data: await window.screenshot(),
+        data: await window.screenshot({ animations: 'disabled' }),
       });
     });
 
@@ -640,7 +877,9 @@ export class Bootstrap {
         assert(before != null, 'No previous snapshot');
         assert.strictEqual(before.name, name, 'Wrong snapshot order');
         await anotherWindow.setViewportSize(viewportSize);
-        const after = await anotherWindow.screenshot();
+        const after = await anotherWindow.screenshot({
+          animations: 'disabled',
+        });
 
         const beforePng = PNG.sync.read(before.data);
         const afterPng = PNG.sync.read(after);
@@ -692,9 +931,9 @@ export class Bootstrap {
   }
 
   public async encryptAndStoreAttachmentOnCDN(
-    data: Buffer,
+    data: Buffer<ArrayBuffer>,
     contentType: MIMEType
-  ): Promise<Proto.IAttachmentPointer> {
+  ): Promise<Proto.AttachmentPointer.Params> {
     const cdnKey = uuid();
     const keys = generateAttachmentKeys();
     const cdnNumber = 3;
@@ -707,7 +946,7 @@ export class Bootstrap {
         plaintext: {
           data,
         },
-        needIncrementalMac: isVideoTypeSupported(contentType),
+        needIncrementalMac: isVideoTypePlayable(contentType),
         sink: passthrough,
       }),
       this.server.storeAttachmentOnCdn(cdnNumber, cdnKey, passthrough),
@@ -716,12 +955,23 @@ export class Bootstrap {
     return {
       size: data.byteLength,
       contentType,
-      cdnKey,
+      attachmentIdentifier: {
+        cdnKey,
+      },
       cdnNumber,
       key: keys,
       digest,
-      chunkSize,
-      incrementalMac,
+      chunkSize: chunkSize ?? null,
+      incrementalMac: incrementalMac ?? null,
+      clientUuid: null,
+      thumbnail: null,
+      fileName: null,
+      flags: null,
+      width: null,
+      height: null,
+      caption: null,
+      blurHash: null,
+      uploadTimestamp: null,
     };
   }
 
@@ -783,7 +1033,7 @@ export class Bootstrap {
   async #getArtifactsDir(testName?: string): Promise<string | undefined> {
     const { ARTIFACTS_DIR } = process.env;
     if (!ARTIFACTS_DIR) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.error(
         'Not saving artifacts. Please set ARTIFACTS_DIR env variable'
       );
@@ -812,7 +1062,7 @@ export class Bootstrap {
 
     let result: Result;
     try {
-      result = await pTimeout(fn(bootstrap), timeout);
+      result = await pTimeout(fn(bootstrap), { milliseconds: timeout });
       if (process.env.FORCE_ARTIFACT_SAVE) {
         await bootstrap.saveLogs();
       }
@@ -850,13 +1100,13 @@ export class Bootstrap {
           fromValue * (1 - progress) + toValue * progress
         );
 
-        // eslint-disable-next-line no-await-in-loop
+        // oxlint-disable-next-line no-await-in-loop
         const data = await Bootstrap.runBenchmark(bootstrap => {
           return fn({ bootstrap, iteration, value });
         }, timeout);
 
         if (data.metrics) {
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.log(`run=${lineNum} info=%j`, data.metrics);
           lineNum += 1;
         }
@@ -866,7 +1116,7 @@ export class Bootstrap {
           data,
         });
 
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.log(
           'cycle=%d iteration=%d value=%d data=%j',
           cycle,
@@ -877,7 +1127,8 @@ export class Bootstrap {
       }
 
       const result: Record<string, number> = Object.create(null);
-      const keys = Object.keys(samples[0].data).filter(
+      // oxlint-disable-next-line typescript/no-non-null-assertion
+      const keys = Object.keys(samples[0]!.data).filter(
         (key: string): key is `${string}Duration` => key.endsWith('Duration')
       );
       const human = new Array<string>();
@@ -885,7 +1136,8 @@ export class Bootstrap {
       let worstError = 0;
       for (const key of keys) {
         const { yIntercept, slope, confidence, outliers, severeOutliers } =
-          regress(samples.map(s => ({ y: s.value, x: s.data[key] })));
+          // oxlint-disable-next-line typescript/no-non-null-assertion
+          regress(samples.map(s => ({ y: s.value, x: s.data[key]! })));
 
         const delay = -yIntercept / slope;
         const perSecond = slope * SECOND;
@@ -906,18 +1158,18 @@ export class Bootstrap {
         worstError = Math.max(worstError, error / perSecond);
       }
 
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.log(human.join('\n'));
 
       if (cycle !== maxCycles - 1 && worstError > maxError) {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.warn(
           `cycle=${cycle} error=${worstError} max=${maxError} continuing`
         );
         continue;
       }
 
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.log(`run=${lineNum} info=%j`, result);
       break;
     }
@@ -925,16 +1177,12 @@ export class Bootstrap {
 
   async #generateConfig(
     port: number,
-    family: string,
     extraConfig?: Partial<RendererConfigType>
   ): Promise<string> {
-    const host = family === 'IPv6' ? '[::1]' : '127.0.0.1';
-
-    const url = `https://${host}:${port}`;
+    const url = `https://localhost:${port}`;
     return JSON.stringify({
       ...(await loadCertificates()),
 
-      forcePreloadBundle: this.#options.benchmark,
       ciMode: 'full',
 
       buildExpiration: Date.now() + MONTH,
@@ -943,7 +1191,7 @@ export class Bootstrap {
       serverUrl: url,
       storageUrl: `${url}/storageService`,
       resourcesUrl: `${url}/updates2`,
-      sfuUrl: url,
+      sfuUrl: `${url}/callingService`,
       cdn: {
         '0': url,
         '2': url,

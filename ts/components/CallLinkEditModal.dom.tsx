@@ -1,71 +1,23 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { ReactNode } from 'react';
-import React, { useMemo, useState } from 'react';
-import { v4 as generateUuid } from 'uuid';
-import { Modal } from './Modal.dom.js';
-import type { LocalizerType } from '../types/I18N.std.js';
-import type {
+import type { JSX } from 'react';
+import { useMemo } from 'react';
+import type { LocalizerType } from '../types/I18N.std.ts';
+import {
   CallLinkRestrictions,
-  CallLinkType,
-} from '../types/CallLink.std.js';
-import { linkCallRoute } from '../util/signalRoutes.std.js';
-import { Button, ButtonSize, ButtonVariant } from './Button.dom.js';
-import { Avatar, AvatarSize } from './Avatar.dom.js';
-import { getColorForCallLink } from '../util/getColorForCallLink.std.js';
-import { CallLinkRestrictionsSelect } from './CallLinkRestrictionsSelect.dom.js';
-import { InAnotherCallTooltip } from './conversation/InAnotherCallTooltip.dom.js';
-
-const CallLinkEditModalRowIconClasses = {
-  Edit: 'CallLinkEditModal__RowIcon--Edit',
-  Approve: 'CallLinkEditModal__RowIcon--Approve',
-  Copy: 'CallLinkEditModal__RowIcon--Copy',
-  Share: 'CallLinkEditModal__RowIcon--Share',
-} as const;
-
-function RowIcon({
-  icon,
-}: {
-  icon: keyof typeof CallLinkEditModalRowIconClasses;
-}) {
-  return (
-    <i
-      role="presentation"
-      className={`CallLinkEditModal__RowIcon ${CallLinkEditModalRowIconClasses[icon]}`}
-    />
-  );
-}
-
-function RowText({ children }: { children: ReactNode }) {
-  return <div className="CallLinkEditModal__RowLabel">{children}</div>;
-}
-
-function Row({ children }: { children: ReactNode }) {
-  return <div className="CallLinkEditModal__Row">{children}</div>;
-}
-
-function RowButton({
-  onClick,
-  children,
-}: {
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      className="CallLinkEditModal__RowButton"
-      type="button"
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
-}
-
-function Hr() {
-  return <hr className="CallLinkEditModal__Hr" />;
-}
+  type CallLinkType,
+} from '../types/CallLink.std.ts';
+import { linkCallRoute } from '../util/signalRoutes.std.ts';
+import { getColorForCallLink } from '../util/getColorForCallLink.std.ts';
+import { InAnotherCallTooltip } from './conversation/InAnotherCallTooltip.dom.tsx';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { tw } from '../axo/tw.dom.tsx';
+import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoList } from '../axo/items/AxoList.dom.tsx';
+import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
+import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
+import { AxoSwitchItem } from '../axo/items/AxoSwitchItem.dom.tsx';
 
 export type CallLinkEditModalProps = {
   i18n: LocalizerType;
@@ -90,126 +42,136 @@ export function CallLinkEditModal({
   onShareCallLinkViaSignal,
   onStartCallLinkLobby,
 }: CallLinkEditModalProps): JSX.Element {
-  const [restrictionsId] = useState(() => generateUuid());
-
   const callLinkWebUrl = useMemo(() => {
-    return linkCallRoute
-      .toWebUrl({ key: callLink.rootKey, epoch: callLink.epoch })
-      .toString();
-  }, [callLink.rootKey, callLink.epoch]);
-
-  const joinButton = (
-    <Button
-      onClick={onStartCallLinkLobby}
-      size={ButtonSize.Small}
-      variant={ButtonVariant.SecondaryAffirmative}
-      discouraged={hasActiveCall}
-      className="CallLinkEditModal__JoinButton"
-    >
-      {i18n('icu:CallLinkEditModal__JoinButtonLabel')}
-    </Button>
-  );
+    return linkCallRoute.toWebUrl({ key: callLink.rootKey }).toString();
+  }, [callLink.rootKey]);
 
   return (
-    <Modal
-      i18n={i18n}
-      modalName="CallLinkEditModal"
-      moduleClassName="CallLinkEditModal"
-      title={i18n('icu:CallLinkEditModal__Title')}
-      noMouseClose
-      padded={false}
-      modalFooter={
-        <Button type="submit" variant={ButtonVariant.Primary} onClick={onClose}>
-          {i18n('icu:done')}
-        </Button>
-      }
-      onClose={onClose}
-    >
-      <div className="CallLinkEditModal__Header">
-        <Avatar
-          i18n={i18n}
-          badge={undefined}
-          color={getColorForCallLink(callLink.rootKey)}
-          conversationType="callLink"
-          size={AvatarSize.SIXTY_FOUR}
-          sharedGroupNames={[]}
-          title={
-            callLink.name === ''
-              ? i18n('icu:calling__call-link-default-title')
-              : callLink.name
-          }
-        />
-        <div className="CallLinkEditModal__Header__Details">
-          <div className="CallLinkEditModal__Header__Title">
-            {callLink.name === ''
-              ? i18n('icu:calling__call-link-default-title')
-              : callLink.name}
-          </div>
-          <button
-            className="CallLinkEditModal__Header__CallLinkButton"
-            type="button"
-            onClick={onCopyCallLink}
-            aria-label={i18n('icu:CallLinkDetails__CopyLink')}
-          >
-            <div className="CallLinkEditModal__Header__CallLinkButton__Text">
-              {callLinkWebUrl}
-            </div>
-          </button>
-        </div>
-        <div className="CallLinkEditModal__Header__Actions">
-          {hasActiveCall ? (
-            <InAnotherCallTooltip i18n={i18n}>
-              {joinButton}
-            </InAnotherCallTooltip>
-          ) : (
-            joinButton
-          )}
-        </div>
-      </div>
-
-      <Hr />
-
-      <RowButton onClick={onOpenCallLinkAddNameModal}>
-        <Row>
-          <RowIcon icon="Edit" />
-          <RowText>
-            {callLink.name === ''
-              ? i18n('icu:CallLinkEditModal__AddCallNameLabel')
-              : i18n('icu:CallLinkEditModal__EditCallNameLabel')}
-          </RowText>
-        </Row>
-      </RowButton>
-
-      <Row>
-        <RowIcon icon="Approve" />
-        <RowText>
-          <label htmlFor={restrictionsId}>
-            {i18n('icu:CallLinkEditModal__InputLabel--ApproveAllMembers')}
-          </label>
-        </RowText>
-        <CallLinkRestrictionsSelect
-          i18n={i18n}
-          id={restrictionsId}
-          value={callLink.restrictions}
-          onChange={onUpdateCallLinkRestrictions}
-        />
-      </Row>
-
-      <Hr />
-
-      <RowButton onClick={onCopyCallLink}>
-        <Row>
-          <RowIcon icon="Copy" />
-          <RowText>{i18n('icu:CallLinkDetails__CopyLink')}</RowText>
-        </Row>
-      </RowButton>
-
-      <RowButton onClick={onShareCallLinkViaSignal}>
-        <Row>
-          <RowIcon icon="Share" />
-          <RowText>{i18n('icu:CallLinkDetails__ShareLinkViaSignal')}</RowText>
-        </Row>
-      </RowButton>
-    </Modal>
+    <AxoDialog.Root open onOpenChange={onClose}>
+      <AxoDialog.Content
+        size="sm"
+        escape="cancel-is-noop"
+        disableMissingAriaDescriptionWarning
+      >
+        <AxoDialog.Header>
+          <AxoDialog.Title>
+            {i18n('icu:CallLinkEditModal__Title')}
+          </AxoDialog.Title>
+        </AxoDialog.Header>
+        <AxoDialog.Body padding="md">
+          <AxoList.Group>
+            <AxoList.Root>
+              <AxoList.Body>
+                <AxoItem.Group spacing="sm">
+                  <AxoItem.Root>
+                    <AxoItem.Leading centerToFullHeight>
+                      <AxoItem.IconAvatar
+                        symbol="videocamera"
+                        size={48}
+                        color={getColorForCallLink(callLink.rootKey)}
+                      />
+                    </AxoItem.Leading>
+                    <AxoItem.Content>
+                      <AxoItem.Label>
+                        <span className={tw('font-semibold')}>
+                          {callLink.name === ''
+                            ? i18n('icu:calling__call-link-default-title')
+                            : callLink.name}
+                        </span>
+                      </AxoItem.Label>
+                      <AxoItem.Description>
+                        <button
+                          type="button"
+                          onClick={onCopyCallLink}
+                          aria-label={i18n('icu:CallLinkDetails__CopyLink')}
+                          className={tw(
+                            'text-start',
+                            'rounded-xs',
+                            'focus-visible:axo-focus-ring focus-visible:outline-none'
+                          )}
+                        >
+                          <span className={tw('line-clamp-2 break-all')}>
+                            {callLinkWebUrl}
+                          </span>
+                        </button>
+                      </AxoItem.Description>
+                      <AxoItem.Accessory centerToFullHeight>
+                        <InAnotherCallTooltip
+                          inAnotherCall={hasActiveCall}
+                          i18n={i18n}
+                        >
+                          <AxoButton.Root
+                            onClick={onStartCallLinkLobby}
+                            size="md"
+                            variant="subtle-affirmative"
+                            discouraged={hasActiveCall}
+                          >
+                            {i18n('icu:CallLinkEditModal__JoinButtonLabel')}
+                          </AxoButton.Root>
+                        </InAnotherCallTooltip>
+                      </AxoItem.Accessory>
+                    </AxoItem.Content>
+                  </AxoItem.Root>
+                </AxoItem.Group>
+              </AxoList.Body>
+            </AxoList.Root>
+            <AxoList.Root>
+              <AxoList.Body>
+                <AxoItem.Group>
+                  <AxoClickableItem.Root
+                    symbol="pencil"
+                    label={
+                      callLink.name === ''
+                        ? i18n('icu:CallLinkEditModal__AddCallNameLabel')
+                        : i18n('icu:CallLinkEditModal__EditCallNameLabel')
+                    }
+                    onClick={onOpenCallLinkAddNameModal}
+                  />
+                  <AxoSwitchItem.Root
+                    symbol="person-check"
+                    label={i18n(
+                      'icu:CallLinkEditModal__InputLabel--ApproveAllMembers'
+                    )}
+                    checked={
+                      callLink.restrictions !== CallLinkRestrictions.None
+                    }
+                    onCheckedChange={checked => {
+                      onUpdateCallLinkRestrictions(
+                        checked
+                          ? CallLinkRestrictions.AdminApproval
+                          : CallLinkRestrictions.None
+                      );
+                    }}
+                  />
+                </AxoItem.Group>
+              </AxoList.Body>
+            </AxoList.Root>
+            <AxoList.Root>
+              <AxoList.Body>
+                <AxoItem.Group>
+                  <AxoClickableItem.Root
+                    symbol="copy"
+                    label={i18n('icu:CallLinkDetails__CopyLink')}
+                    onClick={onCopyCallLink}
+                  />
+                  <AxoClickableItem.Root
+                    symbol="share"
+                    label={i18n('icu:CallLinkDetails__ShareLinkViaSignal')}
+                    onClick={onShareCallLinkViaSignal}
+                  />
+                </AxoItem.Group>
+              </AxoList.Body>
+            </AxoList.Root>
+          </AxoList.Group>
+        </AxoDialog.Body>
+        <AxoDialog.Footer>
+          <AxoDialog.Actions>
+            <AxoDialog.Action variant="strong-primary" onClick={onClose}>
+              {i18n('icu:done')}
+            </AxoDialog.Action>
+          </AxoDialog.Actions>
+        </AxoDialog.Footer>
+      </AxoDialog.Content>
+    </AxoDialog.Root>
   );
 }

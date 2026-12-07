@@ -1,4 +1,73 @@
 {
+  "icu:AxoAlertDialog.Cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:AxoAlertDialog.Ok": {
+    "messageformat": "OK"
+  },
+  "icu:AxoButton.Pending": {
+    "messageformat": "Đang chờ"
+  },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "Sắc"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "Bão hoà"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "Độ sáng"
+  },
+  "icu:AxoDialog.Back": {
+    "messageformat": "Trở lại"
+  },
+  "icu:AxoDialog.Close": {
+    "messageformat": "Đóng"
+  },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "Đang tải"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "Chạy"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "Tạm ngưng"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "Tải xuống"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "Hủy tải xuống"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "Đang gửi"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "Đã gửi"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "Đã nhận"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "Đã đọc"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "Đã tạm dừng gửi"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "Không thể gửi"
+  },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "Hiển thị mật khẩu"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "Đang tải"
+  },
+  "icu:AxoTextField.Clear": {
+    "messageformat": "Xoá"
+  },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Thêm vào một nhóm"
   },
@@ -44,6 +113,18 @@
   "icu:Preferences__DonateTitle": {
     "messageformat": "Ủng hộ Signal"
   },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "Tính năng <bold>Liên kết thiết bị</bold> cho phép bạn truy cập tài khoản Signal và tin nhắn một cách an toàn trên thiết bị bổ sung bất kỳ của bạn."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "Bạn có thể liên kết máy tính để bàn, máy tính bảng hoặc điện thoại bổ sung."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "Thiết bị chính của bạn sẽ quản lý các thiết bị đã liên kết, bạn có thể liên kết tối đa 5 thiết bị."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "Cài đặt tài khoản và Sao lưu bảo mật Signal chỉ có thể được quản lý trên thiết bị chính của bạn."
+  },
   "icu:sentMediaQualityStandard": {
     "messageformat": "Tiêu chuẩn"
   },
@@ -70,6 +151,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Liên hệ không rõ"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Tài khoản đã xóa"
   },
   "icu:unknownContactShort": {
     "messageformat": "Không rõ"
@@ -206,9 +290,6 @@
   "icu:viewMenuToggleDevTools": {
     "messageformat": "Bật tắt Công cụ Nhà phát triển"
   },
-  "icu:viewMenuOpenCallingDevTools": {
-    "messageformat": "Mở Công cụ Nhà phát triển của Cuộc gọi"
-  },
   "icu:menuSetupAsNewDevice": {
     "messageformat": "Thiết lập như Thiết bị Mới"
   },
@@ -220,6 +301,12 @@
   },
   "icu:messageContextMenuButton": {
     "messageformat": "Các thao tác khác"
+  },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "Thêm vào Yêu thích"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "Xóa khỏi Yêu thích"
   },
   "icu:contextMenuCopyLink": {
     "messageformat": "Sao chép Đường dẫn"
@@ -241,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "Cuộc trò chuyện đã lưu trữ"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "Các thao tác khác"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "Thêm thư mục trò chuyện"
@@ -299,8 +389,8 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "Tất cả cuộc trò chuyện"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "{maxCount,number}+"
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, other {{count,number} tin nhắn chưa đọc}}"
   },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Đánh dấu tất cả đã đọc"
@@ -344,9 +434,6 @@
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "{count,number} chưa đọc"
   },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "Đã đánh dấu chưa đọc"
-  },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "Trò chuyện"
   },
@@ -358,9 +445,6 @@
   },
   "icu:NavTabs__ItemLabel--Settings": {
     "messageformat": "Cài đặt"
-  },
-  "icu:NavTabs__ItemLabel--Profile": {
-    "messageformat": "Hồ sơ"
   },
   "icu:NavSidebar__BackButtonLabel": {
     "messageformat": "Trở lại"
@@ -440,17 +524,8 @@
   "icu:unpinConversation": {
     "messageformat": "Bỏ ghim trò chuyện"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Bạn chỉ có thể ghim tối đa 4 cuộc trò chuyện"
-  },
-  "icu:loadingMessages--other": {
-    "messageformat": "{daysAgo, plural, other {Đang tải tin nhắn từ {daysAgo,number} ngày trước…}}"
-  },
-  "icu:loadingMessages--yesterday": {
-    "messageformat": "Đang tải tin nhắn từ ngày hôm qua…"
-  },
-  "icu:loadingMessages--today": {
-    "messageformat": "Đang tải tin nhắn từ ngày hôm nay…"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, other {Bạn có thể ghim tối đa {maxPinnedConversations,number} cuộc trò chuyện}}"
   },
   "icu:view": {
     "messageformat": "Xem"
@@ -539,6 +614,9 @@
   "icu:debugLogExplanation": {
     "messageformat": "Khi bạn bấm Gửi, nhật ký của bạn sẽ được đăng online trong 30 ngày tại một URL độc nhất, chưa được xuất bản. Bạn có thể Lưu trên thiết bị trước."
   },
+  "icu:debugLogExplanation--close": {
+    "messageformat": "Nhật ký này sẽ được đăng trực tuyến công khai cho những người đóng góp theo dõi. Bạn có thể tải nhật ký xuống trước khi gửi."
+  },
   "icu:debugLogError": {
     "messageformat": "Đã xảy ra sự cố với quá trình tải lên! Vui lòng gửi email tới support@signal.org và đính kèm nhật ký của bạn dưới dạng tệp văn bản."
   },
@@ -572,16 +650,82 @@
   "icu:SafetyNumberViewer__clearVerification": {
     "messageformat": "Xóa xác nhận"
   },
-  "icu:SafetyNumberViewer__hint": {
-    "messageformat": "Để xác minh bảo mật đầu cuối với {name}, hãy so sánh các số ở trên với thiết bị của họ. Người đó cũng có thể quét mã của bạn với thiết bị của họ."
+  "icu:SafetyNumberViewer__hint-v2": {
+    "messageformat": "Để xác minh mã hóa đầu cuối với {name}, hãy so sánh các số ở trên với thiết bị của họ. Người đó cũng có thể quét mã của bạn trên thiết bị của họ."
   },
   "icu:SafetyNumberViewer__learn_more": {
     "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__title": {
+    "messageformat": "Xác minh mã khóa tự động"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--idle": {
+    "messageformat": "Xác minh tự động"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--running": {
+    "messageformat": "Đang xác minh mã hóa..."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--ok": {
+    "messageformat": "Mã hóa đã được xác minh"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--fail": {
+    "messageformat": "Không thể tự động xác minh"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__hint": {
+    "messageformat": "Tính năng tự động xác minh không còn khả dụng cho tất cả cuộc trò chuyện."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__learn_more": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--ok__title": {
+    "messageformat": "Mã hóa đã được tự động xác minh cho cuộc trò chuyện này "
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--ok__body-2": {
+    "messageformat": "Đối với các liên hệ bạn đã kết nối thông qua số điện thoại, Signal có thể tự động xác nhận xem kết nối có an toàn hay không bằng cách sử dụng quy trình được gọi là độ minh bạch của mã khóa. Để tăng cường bảo mật, hãy xác minh thủ công mã hóa đầu cuối bằng cách so sánh các số trên màn hình trước đó hoặc quét mã trên thiết bị của họ."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--fail__title-2": {
+    "messageformat": "Hiện không thể sử dụng tính năng tự động xác minh cho cuộc trò chuyện này"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--fail__body-2": {
+    "messageformat": "Signal không còn khả năng tự động xác minh mã hóa cho cuộc trò chuyện này. Điều này có thể là vì {name} đã đổi số điện thoại của họ hoặc đã thay đổi phần cài đặt sự riêng tư cho số điện thoại. Xác minh thủ công mã hóa đầu cuối bằng cách so sánh các số trên màn hình trước đó hoặc quét mã trên thiết bị của họ."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
+    "messageformat": "Signal chỉ có thể tự động xác minh mã hóa trong các cuộc trò chuyện mà bạn được kết nối với ai đó thông qua số điện thoại. Nếu cuộc trò chuyện được bắt đầu với tên người dùng hoặc một nhóm chung, hãy xác minh mã hóa đầu cuối bằng cách so sánh các số trên màn hình trước đó hoặc quét mã trên thiết bị của họ."
   },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Một mã số an toàn sẽ được tạo với người này sau khi hai bạn nhắn tin."
   },
   "icu:SafetyNumberNotReady__learn-more": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "Xác minh mã khóa tự động hiện không khả dụng cho thiết bị của bạn. Gửi báo cáo để giúp chúng tôi cải thiện?"
+  },
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "Việc gửi kèm nhật ký gỡ lỗi giúp chúng tôi chẩn đoán và khắc phục sự cố, đồng thời không chứa thông tin định danh cá nhân. Bạn có thể chọn chia sẻ hoặc không."
+  },
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "Thêm nhật ký gỡ lỗi"
+  },
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
+    "messageformat": "Xem"
+  },
+  "icu:KeyTransparencyErrorDialog__Submit": {
+    "messageformat": "Gửi"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "Không, cảm ơn"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Title": {
+    "messageformat": "Signal nay có thể tự động xác minh mã hóa"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Description-v2": {
+    "messageformat": "<paragraph>Đối với các liên hệ bạn đã kết nối thông qua số điện thoại, Signal có thể tự động xác nhận xem kết nối có an toàn hay không bằng cách sử dụng quy trình được gọi là độ minh bạch của mã khóa.</paragraph><paragraph>Để tăng độ bảo mật, bạn vẫn có thể xác minh thủ công các kết nối bằng mã QR hoặc bằng cách so sánh mã số an toàn.</paragraph>"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Continue": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:KeyTransparencyOnboardingDialog__LearnMore": {
     "messageformat": "Tìm hiểu thêm"
   },
   "icu:verified": {
@@ -595,18 +739,6 @@
   },
   "icu:media": {
     "messageformat": "Đa phương tiện"
-  },
-  "icu:mediaEmptyState": {
-    "messageformat": "Bạn không có tệp đa phương tiện nào trong cuộc trò chuyện này"
-  },
-  "icu:allMedia": {
-    "messageformat": "Tất cả Tập tin đa phương tiện"
-  },
-  "icu:documents": {
-    "messageformat": "Tài liệu"
-  },
-  "icu:documentsEmptyState": {
-    "messageformat": "Bạn không có tài liệu nào trong cuộc trò chuyện này"
   },
   "icu:today": {
     "messageformat": "Hôm nay"
@@ -647,9 +779,6 @@
   "icu:Toast__ActionLabel--SubmitLog": {
     "messageformat": "Gửi nhật ký"
   },
-  "icu:Toast--FailedToSendWithEndorsements": {
-    "messageformat": "Failed to send message with endorsements"
-  },
   "icu:Toast--SQLError": {
     "messageformat": "Lỗi cơ sở dữ liệu: vui lòng chia sẻ nhật ký gỡ lỗi."
   },
@@ -674,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Đã thêm thư mục {chatFolderName}"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Đã liên kết thành công thiết bị mới \"{name}\""
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" đã hủy liên kết"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Đã cập nhật tên thiết bị"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Đồng bộ tin nhắn hoàn tất"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Bạn không thể chọn ảnh và video cùng các tập tin."
   },
@@ -683,8 +824,14 @@
   "icu:maximumAttachments": {
     "messageformat": "Bạn không thể thêm bất kì tập tin đính kèm nào cho tin nhắn này."
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "Rất tiếc, tập tin đã chọn vượt quá giới hạn kích thước của tin nhắn. {limit,number} {units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "Không thể gửi tập tin này vì dung lượng quá lớn. Bạn có thể gửi tập tin có dung lượng lên đến {limit,number}{units}."
+  },
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "Không thể gửi video này vì dung lượng quá lớn. Bạn có thể gửi video có dung lượng lên đến {limit,number}{units}."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "Không thể gửi video vì video dài hơn {maxDuration}"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Không thể tải tập tin đính kèm đã chọn."
@@ -706,6 +853,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "Kiểm tra kết nối mạng của bạn."
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "Thông tin ngày trên thiết bị của bạn không chính xác. Chỉnh lại đồng hồ và thử lại. Ngày và giờ trên thiết bị của bạn là:"
   },
   "icu:submitDebugLog": {
     "messageformat": "Nhật ký gỡ lỗi"
@@ -742,12 +892,6 @@
   },
   "icu:screenShareWindow": {
     "messageformat": "Chia sẻ màn hình"
-  },
-  "icu:callingDeveloperTools": {
-    "messageformat": "Công cụ Nhà phát triển của Cuộc gọi"
-  },
-  "icu:callingDeveloperToolsDescription": {
-    "messageformat": "Cửa sổ này được sử dụng trong quá trình phát triển để hiển thị thông tin chẩn đoán từ những cuộc gọi đang diễn ra."
   },
   "icu:speech": {
     "messageformat": "Nói"
@@ -821,6 +965,9 @@
   "icu:whatsNew": {
     "messageformat": "Nhìn xem {whatsNew} trong bản cập nhật này"
   },
+  "icu:signalNonProfit": {
+    "messageformat": "Signal là một tổ chức phi lợi nhuận"
+  },
   "icu:viewReleaseNotes": {
     "messageformat": "có gì mới"
   },
@@ -835,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "Gửi Tin nhắn"
-  },
-  "icu:home": {
-    "messageformat": "nhà"
-  },
-  "icu:work": {
-    "messageformat": "công việc"
-  },
-  "icu:mobile": {
-    "messageformat": "di động"
-  },
-  "icu:email": {
-    "messageformat": "email"
-  },
-  "icu:phone": {
-    "messageformat": "số điện thoại"
-  },
-  "icu:address": {
-    "messageformat": "địa chỉ"
   },
   "icu:poBox": {
     "messageformat": "Hộp thư"
@@ -931,6 +1060,9 @@
   },
   "icu:mute": {
     "messageformat": "Tắt tiếng"
+  },
+  "icu:muted": {
+    "messageformat": "Đã tắt tiếng"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Signal không thể cập nhật. <retryUpdateButton>Thử cập nhật lại</retryUpdateButton> hoặc truy cập {url} để cài thủ công. Sau đó, <contactSupportLink>liên hệ bộ phận hỗ trợ</contactSupportLink> về vấn đề này"
@@ -1046,6 +1178,12 @@
   "icu:AboutContactModal__system-contact": {
     "messageformat": "{name} có trong danh bạ của thiết bị"
   },
+  "icu:AboutContactModal__add-member-label": {
+    "messageformat": "Thêm Nhãn thành viên"
+  },
+  "icu:AboutContactModal__your-qr-code": {
+    "messageformat": "Mã QR của bạn"
+  },
   "icu:NotePreviewModal__Title": {
     "messageformat": "Ghi chú"
   },
@@ -1098,10 +1236,10 @@
     "messageformat": "Thông tin"
   },
   "icu:MessageContextMenu__PinMessage": {
-    "messageformat": "Ghim tin nhắn"
+    "messageformat": "Ghim"
   },
   "icu:MessageContextMenu__UnpinMessage": {
-    "messageformat": "Unpin message"
+    "messageformat": "Bỏ ghim"
   },
   "icu:Poll__end-poll": {
     "messageformat": "Kết thúc"
@@ -1193,6 +1331,9 @@
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Tất cả tin nhắn trong cuộc trò chuyện này sẽ được xóa khỏi tất cả thiết bị của bạn."
   },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "Tất cả tin nhắn trong cuộc trò chuyện này sẽ được xóa khỏi tất cả thiết bị của bạn. Bạn vẫn sẽ là thành viên của nhóm này."
+  },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Rời nhóm"
   },
@@ -1220,9 +1361,6 @@
   "icu:PinMessageDialog__Title": {
     "messageformat": "Ghim tin nhắn trong…"
   },
-  "icu:PinMessageDialog__Close": {
-    "messageformat": "Đóng"
-  },
   "icu:PinMessageDialog__Option--TIME_24_HOURS": {
     "messageformat": "24 giờ"
   },
@@ -1241,6 +1379,21 @@
   "icu:PinMessageDialog__Pin": {
     "messageformat": "Ghim"
   },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Title": {
+    "messageformat": "Thay thế ghim cũ nhất?"
+  },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Description": {
+    "messageformat": "Thao tác ghim tin nhắn này sẽ thay thế tin nhắn được ghim cũ nhất."
+  },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Continue": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:PinMessageDisappearingMessagesWarningDialog__Title": {
+    "messageformat": "Ghim tin nhắn tự xóa"
+  },
+  "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
+    "messageformat": "Tin nhắn tự xóa sẽ được bỏ ghim khi đồng hồ hết giờ và tin nhắn bị xóa khỏi cuộc trò chuyện."
+  },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, other {Tin nhắn đã ghim}}"
   },
@@ -1254,7 +1407,7 @@
     "messageformat": "Các thao tác khác"
   },
   "icu:PinnedMessagesBar__ActionsMenu__UnpinMessage": {
-    "messageformat": "Bỏ ghim tin nhắn"
+    "messageformat": "Bỏ ghim"
   },
   "icu:PinnedMessagesBar__ActionsMenu__GoToMessage": {
     "messageformat": "Đến Tin nhắn"
@@ -1262,53 +1415,62 @@
   "icu:PinnedMessagesBar__ActionsMenu__SeeAllMessages": {
     "messageformat": "Xem tất cả tin nhắn"
   },
-  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Address": {
-    "messageformat": "Address"
-  },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--VoiceMessage": {
-    "messageformat": "Voice message"
+    "messageformat": "Tin nhắn thoại"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Gif": {
-    "messageformat": "GIF"
+    "messageformat": "Ảnh GIF"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--File": {
-    "messageformat": "File"
-  },
-  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Contact": {
-    "messageformat": "Contact"
+    "messageformat": "Tệp"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Payment": {
-    "messageformat": "Payment"
+    "messageformat": "Thanh toán"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Poll": {
-    "messageformat": "Poll"
+    "messageformat": "Hỏi ý kiến"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Sticker": {
-    "messageformat": "Sticker"
+    "messageformat": "Nhãn dán"
+  },
+  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--ViewOnceMedia": {
+    "messageformat": "Đa phương tiện xem một lần"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Photo": {
-    "messageformat": "Photo"
+    "messageformat": "Ảnh"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Video": {
     "messageformat": "Video"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--VoiceMessage": {
-    "messageformat": "Voice message"
+    "messageformat": "Tin nhắn thoại"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Gif": {
-    "messageformat": "GIF"
+    "messageformat": "Ảnh GIF"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Payment": {
-    "messageformat": "Payment"
+    "messageformat": "Thanh toán"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Sticker": {
-    "messageformat": "Sticker"
+    "messageformat": "Nhãn dán"
+  },
+  "icu:PinnedMessagesBar__MessagePreview__Text--ViewOnceMedia": {
+    "messageformat": "Đa phương tiện xem một lần"
   },
   "icu:PinnedMessagesPanel__Title": {
-    "messageformat": "Pinned messages"
+    "messageformat": "Tin nhắn đã ghim"
   },
   "icu:PinnedMessagesPanel__UnpinAllMessages": {
-    "messageformat": "Unpin all messages"
+    "messageformat": "Bỏ ghim tất cả tin nhắn"
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Title": {
+    "messageformat": "Bỏ ghim tất cả tin nhắn?"
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Description": {
+    "messageformat": "Tin nhắn sẽ được bỏ ghim đối với thành viên của cuộc trò chuyện này."
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Unpin": {
+    "messageformat": "Bỏ ghim"
   },
   "icu:sessionEnded": {
     "messageformat": "Đặt lại phiên bảo mật"
@@ -1360,6 +1522,9 @@
   },
   "icu:ConversationMerge--learn-more": {
     "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "Lịch sử tin nhắn đã được hợp nhất"
   },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "Sau khi nhắn tin với {obsoleteConversationTitle} bạn biết số này thuộc về {conversationTitle}. Số điện thoại của người đó riêng tư."
@@ -1493,6 +1658,15 @@
   "icu:Install__support-link": {
     "messageformat": "Cần hỗ trợ?"
   },
+  "icu:Install__confirm-data-deletion__title": {
+    "messageformat": "Xóa tất cả dữ liệu ?"
+  },
+  "icu:Install__confirm-data-deletion__body": {
+    "messageformat": "Bạn đang cố gắng liên kết một tài khoản Signal khác với máy tính này. Nếu tiếp tục, tất cả dữ liệu hiện có trong Signal Desktop sẽ bị xóa."
+  },
+  "icu:Install__confirm-data-deletion__continue": {
+    "messageformat": "Tiếp tục"
+  },
   "icu:Preferences--header": {
     "messageformat": "Cài đặt"
   },
@@ -1508,9 +1682,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "Màu da của emoji"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "Thư mục trò chuyện"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "Thêm thư mục trò chuyện"
   },
@@ -1522,12 +1693,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, other {{chatFoldersCount,number} thư mục}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "Thiết Lập"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "Quản lý"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "Chỉnh sửa thư mục"
@@ -1543,9 +1708,6 @@
   },
   "icu:Preferences__ChatsPage__DeleteChatFolderDialog__DeleteButton": {
     "messageformat": "Xóa"
-  },
-  "icu:Preferences__ChatsPage__DeleteChatFolderDialog__CancelButton": {
-    "messageformat": "Hủy"
   },
   "icu:Preferences__ChatFoldersPage__Title": {
     "messageformat": "Thư mục trò chuyện"
@@ -1625,6 +1787,9 @@
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__Search__Placeholder": {
     "messageformat": "Tìm kiếm"
   },
+  "icu:Preferences__EditChatFolderPage__SelectChatsDialog__NoChats": {
+    "messageformat": "Không có cuộc trò chuyện"
+  },
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__ChatTypesSection__Title": {
     "messageformat": "Loại cuộc trò chuyện"
   },
@@ -1670,9 +1835,6 @@
   "icu:Preferences__EditChatFolderPage__DeleteChatFolderDialog__DeleteButton": {
     "messageformat": "Xóa"
   },
-  "icu:Preferences__EditChatFolderPage__DeleteChatFolderDialog__CancelButton": {
-    "messageformat": "Hủy"
-  },
   "icu:Preferences__EditChatFolderPage__SaveChangesFolderDialog__Title": {
     "messageformat": "Lưu thay đổi?"
   },
@@ -1690,6 +1852,30 @@
   },
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "Hủy"
+  },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "Lá thư không chủ"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "Cho phép từ bất cứ ai"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "Bật 'Lá thư không chủ' cho tin nhắn từ người gửi không có trong danh bạ và người bạn chưa chia sẻ hồ sơ. <learnMoreLink>Tìm hiểu thêm</learnMoreLink>."
+  },
+  "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
+    "messageformat": "Hiện biểu tượng trạng thái"
+  },
+  "icu:Preferences__PrivacyPage__ShowStatusIcon__Description": {
+    "messageformat": "Hiện biểu tượng trong chi tiết tin nhắn khi chúng được gửi qua người gửi được niêm phong."
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__Label": {
+    "messageformat": "Xác minh mã khóa tự động"
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
+    "messageformat": "Khi được bật, Signal sẽ cố gắng tự động xác minh mã hóa của các cuộc trò chuyện 1:1."
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
+    "messageformat": "Tìm hiểu thêm"
   },
   "icu:initialSync": {
     "messageformat": "Đồng bộ các liên lạc và nhóm"
@@ -1841,6 +2027,27 @@
   "icu:CallingButton--more-options": {
     "messageformat": "Tùy chọn khác"
   },
+  "icu:CallingParticipantMenu__MuteAudio": {
+    "messageformat": "Tắt tiếng"
+  },
+  "icu:CallingParticipantMenu__UnmuteAudio": {
+    "messageformat": "Bỏ tắt tiếng"
+  },
+  "icu:CallingParticipantMenu__ViewProfile": {
+    "messageformat": "Xem hồ sơ"
+  },
+  "icu:CallingParticipantMenu__GoToChat": {
+    "messageformat": "Đến cuộc trò chuyện"
+  },
+  "icu:CallingParticipantMenu__RemoveFromCall": {
+    "messageformat": "Gỡ khỏi cuộc gọi"
+  },
+  "icu:CallingParticipantListItem__ContextMenuButton": {
+    "messageformat": "Các thao tác khác"
+  },
+  "icu:CallingParticipantListItem__Presenting": {
+    "messageformat": "Đang trình bày"
+  },
   "icu:CallingPendingParticipants__ApproveUser": {
     "messageformat": "Chấp nhận yêu cầu tham gia"
   },
@@ -1879,9 +2086,6 @@
   },
   "icu:CallingRaisedHandsList__Title": {
     "messageformat": "{count, plural, other {{count,number} người giơ tay}}"
-  },
-  "icu:CallingRaisedHandsList__TitleHint": {
-    "messageformat": "(đầu tiên đến cuối cùng)"
   },
   "icu:CallingReactions--me": {
     "messageformat": "Bạn"
@@ -2072,6 +2276,39 @@
   "icu:deleteAllDataProgress": {
     "messageformat": "Đang ngắt kết nối và xóa toàn bộ dữ liệu…"
   },
+  "icu:deleteAccountHeader": {
+    "messageformat": "Xóa tài khoản"
+  },
+  "icu:deleteAccountExplanation": {
+    "messageformat": "Hành động này sẽ xóa thông tin tài khoản, hồ sơ và tất cả tin nhắn của bạn. Chúng tôi cũng sẽ xóa bạn khỏi tất cả nhóm Signal."
+  },
+  "icu:deleteAccountButton": {
+    "messageformat": "Xóa tài khoản"
+  },
+  "icu:deleteAccountDialogHeader": {
+    "messageformat": "Xóa tài khoản?"
+  },
+  "icu:deleteAccountDialogBody": {
+    "messageformat": "Hành động này sẽ xóa thông tin tài khoản, hồ sơ và tất cả tin nhắn của bạn. Chúng tôi cũng sẽ xóa bạn khỏi tất cả nhóm Signal. Ứng dụng sẽ đóng sau khi quá trình này hoàn tất."
+  },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "Xóa tài khoản"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "Hành động này sẽ xóa thông tin tài khoản, hồ sơ và tất cả tin nhắn của bạn. Chúng tôi cũng sẽ xóa bạn khỏi tất cả nhóm Signal."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "Xác nhận số điện thoại của bạn"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "Mã quốc gia"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "Số điện thoại"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "Xóa"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "Bạn có dữ liệu cũ từ một lần cài đặt trước của Signal Desktop. Nếu bạn chọn để tiếp tục, dữ liệu sẽ bị xoá và bạn sẽ bắt đầu lại từ đầu."
   },
@@ -2105,6 +2342,18 @@
   "icu:deleteFailed": {
     "messageformat": "Xóa không thành công"
   },
+  "icu:deleteFailedClickForDetails": {
+    "messageformat": "Xóa không thành công, bấm để xem chi tiết"
+  },
+  "icu:retryDeleteForEveryone--title": {
+    "messageformat": "Thử xóa lại?"
+  },
+  "icu:retryDeleteForEveryone--body": {
+    "messageformat": "Không thể xóa tin nhắn. Kiểm tra kết nối của bạn và thử lại."
+  },
+  "icu:retryDeleteForEveryone--tryAgain": {
+    "messageformat": "Thử lại"
+  },
   "icu:editFailed": {
     "messageformat": "Không thể chỉnh sửa, nhấn để xem chi tiết"
   },
@@ -2114,8 +2363,8 @@
   "icu:partiallySent": {
     "messageformat": "Gửi một phần, nhấn vào để xem chi tiết"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Đã xóa một phần, bấm để thử lại"
+  "icu:partiallyDeleted--clickForDetails": {
+    "messageformat": "Đã xóa một phần, bấm để xem chi tiết"
   },
   "icu:expiredWarning": {
     "messageformat": "Phiên bản này của Signal Desktop đã hết hạn. Vui lòng nâng cấp lên phiên bản mới nhất để tiếp tục nhắn tin."
@@ -2134,9 +2383,6 @@
   },
   "icu:syncNow": {
     "messageformat": "Nhập ngay"
-  },
-  "icu:syncing": {
-    "messageformat": "Đang nhập…"
   },
   "icu:syncFailed": {
     "messageformat": "Nhập không thành công. Hãy chắc chắn rằng máy tính và điện thoại của bạn đã kết nối internet."
@@ -2216,9 +2462,6 @@
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "Phát âm thanh gọi điện"
   },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "Hiện thông báo cuộc gọi"
-  },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "Cho phép cuộc gọi đến"
   },
@@ -2230,9 +2473,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "Xác minh Số An toàn"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "Số An toàn đã được thay đổi"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "Các thay đổi về Mã số an toàn"
@@ -2251,6 +2491,9 @@
   },
   "icu:ConversationDetails--support-center": {
     "messageformat": "Trung tâm Hỗ trợ"
+  },
+  "icu:ConversationDetails__GroupTerminatedBanner": {
+    "messageformat": "Nhóm này đã kết thúc"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Xem Số An toàn"
@@ -2316,7 +2559,16 @@
     "messageformat": "Tải xuống không thành công"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
+  },
+  "icu:ToastManager__CannotAddMemberLabel": {
+    "messageformat": "Chỉ quản trị viên mới có thể thêm nhãn thành viên trong nhóm này."
+  },
+  "icu:Toast--viewOnceEnabled": {
+    "messageformat": "Đã bật xem một lần"
+  },
+  "icu:Toast--viewOnceDisabled": {
+    "messageformat": "Đã tắt xem một lần"
   },
   "icu:ToastManager__CannotEditMessage_24": {
     "messageformat": "Các chỉnh sửa chỉ có thể được thực hiện trong vòng 24 giờ kể từ lúc bạn gửi tin nhắn này."
@@ -2390,6 +2642,12 @@
   "icu:unlinked": {
     "messageformat": "Đã bỏ liên kết"
   },
+  "icu:unregisteredWarning": {
+    "messageformat": "Bấm để đăng ký lại và tiếp tục nhắn tin. Nguyên nhân Signal Desktop bị hủy đăng ký có thể là do bạn đăng ký số điện thoại của mình với Signal trên một thiết bị khác."
+  },
+  "icu:unregistered": {
+    "messageformat": "Không còn được đăng ký"
+  },
   "icu:autoUpdateNewVersionTitle": {
     "messageformat": "Cập nhật có sẵn"
   },
@@ -2422,6 +2680,27 @@
   },
   "icu:youUpdatedTheGroup": {
     "messageformat": "Bạn đã cập nhật nhóm."
+  },
+  "icu:collapsedGroupUpdates": {
+    "messageformat": "{count, plural, other {{count,number} cập nhật về nhóm}}"
+  },
+  "icu:multidayCollapse__container": {
+    "messageformat": "{containerDescription} · {dayCountSummary}"
+  },
+  "icu:multidayCollapse__dayCountSummary": {
+    "messageformat": "{dayCount, plural, other {{dayCount,number} ngày}}"
+  },
+  "icu:collapsedChatUpdates": {
+    "messageformat": "{count, plural, other {{count,number} cập nhật về cuộc trò chuyện}}"
+  },
+  "icu:collapsedTimerChanges": {
+    "messageformat": "{count, plural, other {{count,number} đồng hồ của tin nhắn tự xóa có thay đổi · {endingState}}}"
+  },
+  "icu:collapsedTimerChanges--disabled": {
+    "messageformat": "{count, plural, other {{count,number} đồng hồ của tin nhắn tự xóa có thay đổi · Đã tắt}}"
+  },
+  "icu:collapsedCallEvents": {
+    "messageformat": "{count, plural, other {{count,number} sự kiện gọi}}"
   },
   "icu:updatedGroupAvatar": {
     "messageformat": "Ảnh đại diện của nhóm đã được cập nhật."
@@ -2501,8 +2780,14 @@
   "icu:message--getDescription--gif": {
     "messageformat": "Ảnh GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Tin nhắn này đã bị xóa."
+  "icu:message--deletedByAdmin": {
+    "messageformat": "Quản trị viên {admin} đã xóa tin nhắn này"
+  },
+  "icu:message--deletedForEveryone--incoming": {
+    "messageformat": "{name} đã xóa tin nhắn này"
+  },
+  "icu:message--deletedForEveryone--outgoing": {
+    "messageformat": "Bạn đã xóa tin nhắn này"
   },
   "icu:message--attachmentTooBig--one": {
     "messageformat": "Không thể hiển thị tệp đính kèm vì quá lớn."
@@ -2539,6 +2824,12 @@
   },
   "icu:message--donation--preview--sent": {
     "messageformat": "Bạn đã ủng hộ thay cho {recipient}"
+  },
+  "icu:message--pinned--preview--received": {
+    "messageformat": "{sender} đã ghim một tin nhắn"
+  },
+  "icu:message--pinned--preview--sent": {
+    "messageformat": "Bạn đã ghim một tin nhắn"
   },
   "icu:message--donation": {
     "messageformat": "Khoản Ủng hộ"
@@ -2579,14 +2870,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Không thể cài đặt gói nhãn dán"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Sẵn có"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Không có gói nhãn dán, thêm nhãn dán để gửi cho bạn bè."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Đã cài đặt"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Không có nhãn dán nào được cài đặt"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Thêm Nhãn dán"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Tuyển tập Nghệ sĩ Signal"
@@ -2594,14 +2882,17 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Không có sẵn nhãn dán Nghệ sĩ Signal"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Các Nhãn dán Bạn Đã nhận được"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Đã chia sẻ với bạn"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Nhãn dán từ các tin nhắn đến sẽ xuất hiện ở đây"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Khi bạn nhận được nhãn dán từ ai đó, gói nhãn dán sẽ xuất hiện ở đây."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Cài đặt"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Đã cài đặt"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Gỡ cài đặt"
@@ -2609,11 +2900,113 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Bạn có thể sẽ không cài lại được gói nhãn dán này nếu bạn không còn tin nhắn nguồn."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Xóa gói nhãn dán?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Thao tác này sẽ xóa gói nhãn dán. Bạn không thể thêm lại gói nhãn dán nếu không có đường dẫn hoặc tin nhắn chứa nhãn dán."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Xóa"
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Tất cả"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Nhãn dán của tôi"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Ẩn gói nhãn dán?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Thao tác này sẽ xóa gói nhãn dán. Bạn không thể thêm lại gói nhãn dán nếu không có đường dẫn hoặc tin nhắn chứa nhãn dán."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Ẩn"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Thêm"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Xóa"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Ẩn"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Kéo để sắp xếp lại gói nhãn dán"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Gói nhãn dán Nghệ sĩ Signal"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Gói nhãn dán"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Gói nhãn dán đã cài"
+  },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Gói Nhãn dán"
   },
   "icu:stickers--StickerPreview--Error": {
     "messageformat": "Lỗi khi mở gói nhãn dán. Kiểm tra kết nối internet của bạn và thử lại."
+  },
+  "icu:stickers--StickerPreview--Install": {
+    "messageformat": "Thêm Nhãn dán"
+  },
+  "icu:stickers--StickerPreview--Remove": {
+    "messageformat": "Xóa"
+  },
+  "icu:stickers--StickerPreview--Link": {
+    "messageformat": "Đường dẫn"
+  },
+  "icu:stickers--StickerPreview--LinkCopied": {
+    "messageformat": "Đã sao chép liên kết"
+  },
+  "icu:stickers--StickerPreview--StickerCount": {
+    "messageformat": "{count, plural, other {{count,number} nhãn dán}}"
+  },
+  "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
+    "messageformat": "Nhãn dán không có emoji"
+  },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "Xem chi tiết nhãn dán"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "Chi tiết nhãn dán"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "Thêm vào Yêu thích"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "Xóa khỏi Yêu thích"
+  },
+  "icu:stickers--StickerPackLinkPreviewDescription": {
+    "messageformat": "Gói nhãn dán của {author}"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "Đã thêm nhãn dán vào Yêu thích"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "Đã xóa nhãn dán khỏi Yêu thích"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Bấm chuột phải vào nhãn dán để thêm vào Mục yêu thích"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, other {Bạn chỉ có thể thêm {count,number} nhãn dán vào Yêu thích}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Đã ẩn gói nhãn dán"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Hoàn tác"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Đã bỏ ẩn gói nhãn dán"
+  },
+  "icu:stickers--ViewPack": {
+    "messageformat": "Xem gói"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -2720,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "Gói Nhãn dán"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "Yêu thích"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "Sử dụng gần đây"
   },
@@ -2732,20 +3128,29 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "Sử dụng gần đây"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "Yêu thích"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "Nổi bật"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "Không tìm thấy nhãn dán"
   },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "Thêm vào Yêu thích"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "Xóa khỏi Yêu thích"
+  },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "Xem trước nhãn dán"
   },
-  "icu:FunPanelGifs__SearchLabel--Tenor": {
-    "messageformat": "Tìm GIF qua Tenor"
+  "icu:FunPanelGifs__SearchLabel": {
+    "messageformat": "Tìm GIF"
   },
-  "icu:FunPanelGifs__SearchPlaceholder--Tenor": {
-    "messageformat": "Tìm qua Tenor"
+  "icu:FunPanelGifs__SearchPlaceholder": {
+    "messageformat": "Tìm GIF"
   },
   "icu:FunPanelGifs__SubNavLabel": {
     "messageformat": "Danh mục GIF"
@@ -2792,8 +3197,8 @@
   "icu:FunPanelGifs__LightboxDialog__Label": {
     "messageformat": "Xem trước GIF"
   },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "Xoá Tìm kiếm"
+  "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
+    "messageformat": "Được cung cấp bởi GIPHY"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "Màu da"
@@ -2824,6 +3229,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Thêm một Sticker"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Trả lời"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Gửi"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Hủy"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Nhãn dán"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Hủy"
@@ -2870,8 +3287,8 @@
   "icu:Message--tap-to-view--incoming--expired-toast": {
     "messageformat": "Bạn đã sẵn sàng xem ảnh này"
   },
-  "icu:Message--tap-to-view--outgoing--expired-toast": {
-    "messageformat": "Tin nhắn xem một lần không được lưu trong lịch sử trò chuyện."
+  "icu:Message--tap-to-view--outgoing--expired-toast-2": {
+    "messageformat": "Tệp phương tiện xem một lần được xóa sau khi gửi"
   },
   "icu:Message--tap-to-view--video": {
     "messageformat": "Video xem một lần"
@@ -3080,6 +3497,9 @@
   "icu:Keyboard--toggle-preview": {
     "messageformat": "Bật hoặc tắt khung xem trước mở rộng"
   },
+  "icu:Keyboard--toggle-raise-hand": {
+    "messageformat": "Giơ hoặc hạ tay (chỉ áp dụng cho cuộc gọi nhóm)"
+  },
   "icu:Keyboard--accept-video-call": {
     "messageformat": "Trả lời cuộc gọi với video (chỉ cuộc gọi video)"
   },
@@ -3137,17 +3557,38 @@
   "icu:ReactionsViewer--all": {
     "messageformat": "Tất cả"
   },
-  "icu:SafetyTipsModal__Title": {
+  "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Lời khuyên để giữ an toàn"
   },
-  "icu:SafetyTipsModal__Description": {
-    "messageformat": "Hãy cẩn trọng khi chấp nhận yêu cầu gửi tin nhắn từ những người bạn không biết. Chú ý:"
+  "icu:SafetyTipsModal__TipTitle--SignalChat": {
+    "messageformat": "Đừng trả lời tin nhắn từ Signal"
   },
-  "icu:SafetyTipsModal__TipTitle--Fake": {
-    "messageformat": "Tên và tài khoản giả"
+  "icu:SafetyTipsModal__TipDescription--SignalChat": {
+    "messageformat": "Signal sẽ không bao giờ nhắn tin yêu cầu bạn cung cấp mã đăng ký, mã PIN hoặc mã khóa khôi phục. Đừng bao giờ trả lời tin nhắn giả mạo Signal."
   },
-  "icu:SafetyTipsModal__TipDescription--Fake": {
-    "messageformat": "Signal sẽ không bao giờ liên hệ bạn để lấy mã đăng ký hoặc mã PIN. Hãy cẩn trọng với các yêu cầu mạo danh. Tên hồ sơ được chọn bởi chủ tài khoản và không được xác minh."
+  "icu:SafetyTipsModal__TipTitle--NamesAndPhotos": {
+    "messageformat": "Kiểm tra tên và ảnh"
+  },
+  "icu:SafetyTipsModal__TipDescription--NamesAndPhotos": {
+    "messageformat": "Hãy chú ý đến thông báo \"Tên chưa được xác minh\". Người dùng có thể tự đặt tên hồ sơ của mình trên Signal."
+  },
+  "icu:SafetyTipsModal__TipTitle--Scams": {
+    "messageformat": "Hãy cảnh giác với các chiêu trò lừa đảo"
+  },
+  "icu:SafetyTipsModal__TipDescription--Scams": {
+    "messageformat": "Tránh những tin nhắn mơ hồ nhằm khiến bạn trả lời. Hãy cảnh giác với các lời khuyên về tài chính và các đường dẫn web đáng ngờ."
+  },
+  "icu:SafetyTipsModal__TipTitle--DontRespond": {
+    "messageformat": "Đừng trả lời tin nhắn từ Signal"
+  },
+  "icu:SafetyTipsModal__TipDescription--DontRespond": {
+    "messageformat": "Signal sẽ không bao giờ nhắn tin yêu cầu bạn cung cấp mã đăng ký, mã PIN hoặc mã khóa khôi phục. Đừng trả lời tin nhắn giả danh Signal hoặc bộ phận hỗ trợ của Signal. Kẻ xấu sử dụng tên giả để cố gắng chiếm đoạt tài khoản của bạn."
+  },
+  "icu:SafetyTipsModal__TipTitle--ReviewNames": {
+    "messageformat": "Kiểm tra tên và ảnh"
+  },
+  "icu:SafetyTipsModal__TipDescription--ReviewNames": {
+    "messageformat": "Hãy chú ý đến thông báo \"Tên chưa được xác minh\". Người dùng có thể tự đặt tên hồ sơ và ảnh đại diện của mình trên Signal. Nếu bạn không chắc yêu cầu mới đến từ ai, tốt hơn hết là nên bỏ qua."
   },
   "icu:SafetyTipsModal__TipTitle--Crypto": {
     "messageformat": "Lừa đảo tiền điện tử hoặc tiền"
@@ -3161,11 +3602,11 @@
   "icu:SafetyTipsModal__TipDescription--Vague": {
     "messageformat": "Người gửi spam thường gửi cho bạn một tin nhắn đơn giản như “Xin chào” để khiến bạn tò mò. Nếu bạn trả lời, họ có thể sẽ tiếp tục tương tác với bạn."
   },
-  "icu:SafetyTipsModal__TipTitle--Links": {
-    "messageformat": "Tin nhắn có chứa đường dẫn"
-  },
   "icu:SafetyTipsModal__TipDescription--Links": {
     "messageformat": "Hãy cẩn trọng với tin nhắn từ những người bạn không biết và có chứa đường dẫn đến các trang web. Đừng bao giờ bấm vào các đường dẫn từ những người bạn không tin tưởng."
+  },
+  "icu:SafetyTipsModal__TipTitle--Links-v2": {
+    "messageformat": "Tin nhắn có chứa đường dẫn web"
   },
   "icu:SafetyTipsModal__TipTitle--Business": {
     "messageformat": "Doanh nghiệp và tổ chức giả mạo"
@@ -3173,17 +3614,8 @@
   "icu:SafetyTipsModal__TipDescription--Business": {
     "messageformat": "Hãy cẩn trọng khi có các doanh nghiệp hoặc cơ quan của chính phủ liên hệ với bạn. Tin nhắn có nội dung liên quan đến cơ quan thuế, giao hàng, v.v. có thể là spam."
   },
-  "icu:SafetyTipsModal__DotLabel": {
-    "messageformat": "Đến trang {page,number}"
-  },
-  "icu:SafetyTipsModal__Button--Previous": {
-    "messageformat": "Lời khuyên trước"
-  },
-  "icu:SafetyTipsModal__Button--Next": {
-    "messageformat": "Lời khuyên tiếp theo"
-  },
-  "icu:SafetyTipsModal__Button--Done": {
-    "messageformat": "Xong"
+  "icu:SafetyTipsModal__Button--ViewMore": {
+    "messageformat": "Xem thêm"
   },
   "icu:MessageRequests--message-direct": {
     "messageformat": "Cho phép {name} nhắn tin cho bạn và chia sẻ tên và ảnh của bạn với họ? Họ sẽ không biết bạn đã xem tin nhắn của họ cho tới khi bạn đồng ý."
@@ -3215,6 +3647,9 @@
   "icu:MessageRequests--unblock-group-confirm-body": {
     "messageformat": "Các thành viên trong nhóm có thể thêm lại bạn vào nhóm."
   },
+  "icu:MessageRequests--unblock-signal-confirm-body": {
+    "messageformat": "Bạn sẽ nhận được các cập nhật và tin tức của Signal."
+  },
   "icu:MessageRequests--block-and-report-spam-success-toast": {
     "messageformat": "Đã báo cáo spam và chặn."
   },
@@ -3229,6 +3664,9 @@
   },
   "icu:MessageRequests--block-group-confirm-body": {
     "messageformat": "Bạn sẽ không thể nhận được tin nhắn hoặc cập nhật từ nhóm này và các thành viên sẽ không thể thêm bạn vào lại nhóm này."
+  },
+  "icu:MessageRequests--block-signal-confirm-body": {
+    "messageformat": "Bạn sẽ không còn nhận được các cập nhật và tin tức của Signal nữa."
   },
   "icu:MessageRequests--reportAndMaybeBlock": {
     "messageformat": "Báo cáo…"
@@ -3281,11 +3719,11 @@
   "icu:MessageRequests--accept": {
     "messageformat": "Chấp nhận"
   },
-  "icu:MessageRequests--accept-confirm-title": {
+  "icu:MessageRequests--accept-confirm-title-v2": {
     "messageformat": "Chấp nhận yêu cầu?"
   },
-  "icu:MessageRequests--accept-confirm-body": {
-    "messageformat": "Kiểm tra các yêu cầu một cách kĩ lưỡng. Tên hồ sơ được chọn bởi chủ tài khoản và không được xác minh."
+  "icu:MessageRequests--accept-confirm-body-v2": {
+    "messageformat": "Chỉ chấp nhận yêu cầu kết bạn từ những người bạn tin tưởng. <bold>Signal sẽ không bao giờ</bold> nhắn tin yêu cầu bạn cung cấp mã đăng ký, mã PIN hoặc mã khóa khôi phục."
   },
   "icu:MessageRequests--continue": {
     "messageformat": "Tiếp tục"
@@ -3329,17 +3767,26 @@
   "icu:ConversationHero--group-members-other-and-you": {
     "messageformat": "{remainingCount, plural, other {{member1}, {member2}, {member3} và <clickable>{remainingCount,number} người khác</clickable>}}"
   },
-  "icu:ConversationHero--review-carefully": {
-    "messageformat": "Kiểm tra kỹ"
-  },
   "icu:ConversationHero--group-names": {
     "messageformat": "<clickable>Tên nhóm</clickable> chưa được xác minh"
   },
   "icu:ConversationHero--profile-names": {
     "messageformat": "<clickable>Tên hồ sơ</clickable> chưa được xác minh"
   },
+  "icu:ConversationHero--name-not-verified": {
+    "messageformat": "Tên chưa được xác minh"
+  },
   "icu:ConversationHero--signal-official-chat": {
     "messageformat": "Đây là cuộc trò chuyện chính thức và duy nhất từ Signal"
+  },
+  "icu:ConversationHero--signal-official-chat-title": {
+    "messageformat": "Cuộc trò chuyện chính thức"
+  },
+  "icu:ConversationHero--signal-official-account--description": {
+    "messageformat": "Cuộc trò chuyện chính thức duy nhất từ Signal. Cập nhật tin tức và thông tin về bản cập nhật."
+  },
+  "icu:Timeline--signal-official-chat--chip": {
+    "messageformat": "Cuộc trò chuyện chính thức duy nhất từ Signal."
   },
   "icu:ConversationHero--release-notes": {
     "messageformat": "Cập nhật tin tức và thông tin về bản cập nhật."
@@ -3548,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "Cài đặt"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "Cài đặt cuộc gọi"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, other {{people,number} trong cuộc gọi}}"
   },
@@ -3581,20 +4031,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "Thu nhỏ khung xem trước"
   },
-  "icu:calling__change-view": {
-    "messageformat": "Đổi chế độ hiển thị"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "Hiển thị theo ô"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "Hiển thị thanh bên"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "Hiển thị người phát biểu"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "Chế độ hiển thị đã cập nhật"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "Đổi bố cục"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "Lưới"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "Thanh bên"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "Loa"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "Chia sẻ màn hình của bạn"
@@ -3611,17 +4061,11 @@
   "icu:calling__SelectPresentingSourcesModal--window": {
     "messageformat": "Một cửa sổ"
   },
-  "icu:calling__ParticipantInfoButton": {
-    "messageformat": "Thông tin thêm về liên hệ mới này"
-  },
   "icu:CallingAdhocCallInfo__CopyLink": {
     "messageformat": "Sao chép đường dẫn cuộc gọi"
   },
   "icu:CallingAdhocCallInfo__ShareViaSignal": {
     "messageformat": "Chia sẻ đường dẫn cuộc gọi"
-  },
-  "icu:CallingAdhocCallInfo__RemoveClient": {
-    "messageformat": "Gỡ người này khỏi cuộc gọi"
   },
   "icu:CallingAdhocCallInfo__RemoveClientDialogBody": {
     "messageformat": "Gỡ {name} khỏi cuộc gọi?"
@@ -3644,9 +4088,6 @@
   "icu:CallingAdhocCallInfo__UnknownContactInfoDialogBody": {
     "messageformat": "Trước khi tham gia một cuộc gọi, bạn chỉ có thể thấy tên của những liên hệ có trên điện thoại, những người ở trong cùng một nhóm với bạn, hoặc những người bạn đã trò chuyện trực tiếp. Bạn sẽ thấy tất cả tên và ảnh khi bạn đã tham gia cuộc gọi."
   },
-  "icu:CallingAdhocCallInfo__UnknownContactInfoDialogOk": {
-    "messageformat": "Đã hiểu"
-  },
   "icu:callingDeviceSelection__label--video": {
     "messageformat": "Video"
   },
@@ -3662,29 +4103,62 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "Mặc định"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "Mặc định: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "Mặc định: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "Giao tiếp mặc định: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "Tắt tiếng thông báo"
   },
   "icu:notMuted": {
     "messageformat": "Đã bỏ tắt tiếng"
   },
-  "icu:muteHour": {
-    "messageformat": "Tắt tiếng một giờ"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "Tắt tiếng tám giờ"
-  },
-  "icu:muteDay": {
-    "messageformat": "Tắt tiếng một ngày"
-  },
-  "icu:muteWeek": {
-    "messageformat": "Tắt tiếng một tuần"
-  },
-  "icu:muteAlways": {
-    "messageformat": "Tắt tiếng mãi mãi"
-  },
   "icu:unmute": {
     "messageformat": "Bỏ tắt tiếng"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "Tắt tiếng cuộc trò chuyện này trong…"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "1 giờ"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "8 tiếng"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "1 ngày"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "1 tuần"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "Cho đến…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "Luôn luôn"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "Chọn ngày"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "Chọn thời gian"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "Tắt tiếng cuộc trò chuyện này cho đến…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "Ngày"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "Thời gian"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "Thời gian hiển thị là {timeZone}"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "Đã tắt tiếng mãi mãi"
@@ -3706,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Không, cảm ơn"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "OK"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Không thể chỉnh sửa tin nhắn"
@@ -3785,11 +4256,23 @@
   "icu:GroupV2--join--requested": {
     "messageformat": "Yêu cầu tham gia nhóm của bạn đã được gửi tới admin nhóm. Bạn sẽ được thông báo khi họ chọn hành động."
   },
+  "icu:GroupV2--join--group-terminated": {
+    "messageformat": "Không thể tham gia nhóm này."
+  },
   "icu:GroupV2--join--general-join-failure--title": {
     "messageformat": "Lỗi Đường dẫn"
   },
   "icu:GroupV2--join--general-join-failure": {
     "messageformat": "Không thể vào nhóm. Thử lại sau."
+  },
+  "icu:GroupV2--terminate-group-in-progress": {
+    "messageformat": "Đang kết thúc nhóm…"
+  },
+  "icu:TerminateGroupFailedModal__description": {
+    "messageformat": "Không thể kết thúc nhóm. Kiểm tra kết nối của bạn và thử lại."
+  },
+  "icu:TerminateGroupFailedModal__try-again": {
+    "messageformat": "Thử lại"
   },
   "icu:GroupV2--admin": {
     "messageformat": "Quản trị viên"
@@ -3866,23 +4349,41 @@
   "icu:GroupV2--access-attributes--all--unknown": {
     "messageformat": "Một admin đã thay đổi người có thể chỉnh sửa thông tin nhóm thành \"Tất cả thành viên.\""
   },
-  "icu:GroupV2--access-members--admins--other": {
-    "messageformat": "{adminName} đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Chỉ admin.\""
-  },
   "icu:GroupV2--access-members--admins--you": {
     "messageformat": "Bạn đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Chỉ admin.\""
+  },
+  "icu:GroupV2--access-members--admins--other": {
+    "messageformat": "{adminName} đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Chỉ admin.\""
   },
   "icu:GroupV2--access-members--admins--unknown": {
     "messageformat": "Một admin đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Chỉ admin.\""
   },
-  "icu:GroupV2--access-members--all--other": {
-    "messageformat": "{adminName} đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Tất cả thành viên.\""
-  },
   "icu:GroupV2--access-members--all--you": {
     "messageformat": "Bạn đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Tất cả thành viên.\""
   },
+  "icu:GroupV2--access-members--all--other": {
+    "messageformat": "{adminName} đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Tất cả thành viên.\""
+  },
   "icu:GroupV2--access-members--all--unknown": {
     "messageformat": "Một admin đã thay đổi người có thể chỉnh sửa thành viên nhóm thành \"Tất cả thành viên.\""
+  },
+  "icu:GroupV2--access-member-label--admins--you": {
+    "messageformat": "Bạn đã thay đổi người có thể thêm nhãn thành viên thành \"Chỉ quản trị viên\"."
+  },
+  "icu:GroupV2--access-member-label--admins--other": {
+    "messageformat": "{adminName} đã thay đổi người có thể thêm nhãn thành viên thành \"Chỉ quản trị viên\"."
+  },
+  "icu:GroupV2--access-member-label--admins--unknown": {
+    "messageformat": "Quản trị viên đã thay đổi người có thể thêm nhãn thành viên thành \"Chỉ quản trị viên\"."
+  },
+  "icu:GroupV2--access-member-label--all--you": {
+    "messageformat": "Bạn đã thay đổi người có thể thêm nhãn thành viên thành \"Tất cả thành viên\"."
+  },
+  "icu:GroupV2--access-member-label--all--other": {
+    "messageformat": "{adminName} đã thay đổi người có thể thêm nhãn thành viên thành \"Tất cả thành viên\"."
+  },
+  "icu:GroupV2--access-member-label--all--unknown": {
+    "messageformat": "Quản trị viên đã thay đổi người có thể thêm nhãn thành viên thành \"Tất cả thành viên\"."
   },
   "icu:GroupV2--access-invite-link--disabled--you": {
     "messageformat": "Bạn đã tắt chấp duyệt của người quản lý cho đường dẫn nhóm."
@@ -4214,6 +4715,15 @@
   "icu:GroupV2--summary": {
     "messageformat": "Các thành viên của nhóm này hoặc các cài đặt đã thay đổi."
   },
+  "icu:GroupV2--terminated--you": {
+    "messageformat": "Bạn đã kết thúc nhóm"
+  },
+  "icu:GroupV2--terminated--other": {
+    "messageformat": "{memberName} đã kết thúc nhóm"
+  },
+  "icu:GroupV2--terminated--unknown": {
+    "messageformat": "Nhóm này đã kết thúc"
+  },
   "icu:GroupV1--Migration--disabled--link": {
     "messageformat": "Cập nhật nhóm này để kích hoạt các tính năng mới như @nhắc tên và quản trị. Các thành viên chưa chia sẻ tên hoặc ảnh trong nhóm này sẽ được mời tham gia. <learnMoreLink>Tìm hiểu thêm.</learnMoreLink>"
   },
@@ -4298,29 +4808,23 @@
   "icu:ClearingData__description": {
     "messageformat": "Quá trình này có thể mất ít phút"
   },
+  "icu:DeletingAccount__LeavingGroups__Title": {
+    "messageformat": "Đang rời nhóm…"
+  },
+  "icu:DeletingAccount__LeavingGroups__Detail": {
+    "messageformat": "Tùy thuộc vào số lượng nhóm bạn tham gia, quá trình này có thể mất vài phút"
+  },
+  "icu:DeletingAccount__DeletingData__Title": {
+    "messageformat": "Đang xóa tài khoản và tất cả dữ liệu…"
+  },
+  "icu:DeletingAccount__DeletingData__Detail": {
+    "messageformat": "Xóa dữ liệu người dùng và đặt lại ứng dụng"
+  },
   "icu:BadgeDialog__become-a-sustainer-button": {
     "messageformat": "Ủng hộ Signal"
   },
-  "icu:BadgeSustainerInstructions__header": {
-    "messageformat": "Ủng hộ Signal"
-  },
-  "icu:BadgeSustainerInstructions__subheader": {
-    "messageformat": "Signal được hỗ trợ bởi những người như bạn. Đóng góp và nhận huy hiệu."
-  },
-  "icu:BadgeSustainerInstructions__instructions__1": {
-    "messageformat": "Mở Signal trên điện thoại của bạn"
-  },
-  "icu:BadgeSustainerInstructions__instructions__2": {
-    "messageformat": "Nhấn vào ảnh đại diện của bạn ở góc trên bên trái để mở Cài đặt"
-  },
-  "icu:BadgeSustainerInstructions__instructions__3": {
-    "messageformat": "Nhấn nút \"Ủng hộ Signal\" và đăng ký ủng hộ"
-  },
-  "icu:ProfileMovedModal__title": {
-    "messageformat": "Hồ sơ của bạn đã được dịch chuyển"
-  },
-  "icu:ProfileMovedModal__description": {
-    "messageformat": "Mở thẻ Cài đặt để xem và chỉnh sửa hồ sơ của bạn."
+  "icu:BadgeDialog__name-supports-signal": {
+    "messageformat": "{name} ủng hộ Signal"
   },
   "icu:BackupImportScreen__title": {
     "messageformat": "Đang đồng bộ tin nhắn"
@@ -4412,9 +4916,6 @@
   "icu:BackupMediaDownloadCancelConfirmation__description": {
     "messageformat": "Đồng bộ tập tin đa phương tiện chưa hoàn tất. Nếu chọn hủy, bạn có thể đồng bộ lại bằng cách liên kết lại thiết bị. <learnMoreLink>Tìm hiểu thêm</learnMoreLink>."
   },
-  "icu:BackupMediaDownloadCancelConfirmation__button-continue": {
-    "messageformat": "Tiếp tục đồng bộ"
-  },
   "icu:BackupMediaDownloadCancelConfirmation__button-confirm-cancel": {
     "messageformat": "Hủy đồng bộ"
   },
@@ -4451,9 +4952,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Mở rộng"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Đính kèm tệp"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Ảnh & video"
   },
@@ -4462,6 +4960,69 @@
   },
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "Hỏi ý kiến"
+  },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "Liên hệ"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "Chọn liên hệ"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "Tìm kiếm"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "Chưa có ai"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "Không có kết quả cho “{searchQuery}”"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "Chia sẻ liên hệ"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "Bất kỳ ai được bạn chia sẻ hồ sơ này đều có thể nhắn tin cho {name}."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "Gửi liên hệ"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "Sửa tên"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "Sửa tên"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "Danh xưng"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "Tên"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "Tên đệm"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "Họ"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "Hậu tố"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "Tổ chức"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "Tùy chỉnh ảnh"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "Chọn một ảnh"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "Ảnh liên hệ"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "Ảnh đại diện"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "Ảnh đại diện mặc định"
   },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "Thêm tập tin hoặc hỏi ý kiến"
@@ -4490,17 +5051,26 @@
   "icu:CompositionArea__ConfirmGifSelection__ReplaceButton": {
     "messageformat": "Thay thế"
   },
+  "icu:CompositionArea--group-terminated": {
+    "messageformat": "Bạn không thể gửi tin nhắn vì nhóm đã kết thúc."
+  },
+  "icu:CompositionArea--viewOnceToggle": {
+    "messageformat": "Xem một lần"
+  },
+  "icu:CompositionArea--viewOnceMediaPlaceholder": {
+    "messageformat": "Đa phương tiện xem một lần"
+  },
   "icu:CompositionInput__editing-message": {
     "messageformat": "Chỉnh sửa tin nhắn"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "Bao gồm các cuộc trò chuyện đã tắt tiếng vào số lượng hiển thị"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "Biệt danh"
   },
   "icu:ContactModal--rm-admin": {
     "messageformat": "Xóa với tư cách quản trị viên"
+  },
+  "icu:ContactModal--rm-admin--clear-label": {
+    "messageformat": "Thao tác này cũng sẽ xóa nhãn của thành viên này."
   },
   "icu:ContactModal--make-admin": {
     "messageformat": "Đặt admin"
@@ -4520,6 +5090,30 @@
   "icu:ContactModal--voice": {
     "messageformat": "Thoại"
   },
+  "icu:ContactModal--mute-audio": {
+    "messageformat": "Tắt tiếng"
+  },
+  "icu:ContactModal--confirm-mute-body": {
+    "messageformat": "Bạn có chắc chắn muốn tắt tiếng \"{contact}\"?"
+  },
+  "icu:ContactModal--confirm-mute-primary-button": {
+    "messageformat": "Tắt tiếng"
+  },
+  "icu:ContactModal--remove-from-call": {
+    "messageformat": "Gỡ khỏi cuộc gọi"
+  },
+  "icu:GroupMemberLabelInfoModal--title": {
+    "messageformat": "Nhãn thành viên"
+  },
+  "icu:GroupMemberLabelInfoModal--description": {
+    "messageformat": "Sử dụng nhãn thành viên để mô tả bản thân hoặc vai trò của bạn trong nhóm này. Nhãn thành viên chỉ hiển thị trong nhóm này."
+  },
+  "icu:GroupMemberLabelInfoModal--add-label": {
+    "messageformat": "Đặt nhãn"
+  },
+  "icu:GroupMemberLabelInfoModal--edit-label": {
+    "messageformat": "Chỉnh sửa nhãn"
+  },
   "icu:showChatColorEditor": {
     "messageformat": "Màu cuộc trò chuyện"
   },
@@ -4529,11 +5123,38 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "Cài đặt trò chuyện"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "Bỏ tắt tiếng cuộc trò chuyện này?"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "Đường dẫn nhóm"
+  },
+  "icu:ConversationDetails--member-label": {
+    "messageformat": "Nhãn thành viên"
+  },
+  "icu:ConversationDetails--member-label--placeholder": {
+    "messageformat": "Nhập nhãn thành viên của bạn"
+  },
+  "icu:ConversationDetails--member-label--description": {
+    "messageformat": "Đặt nhãn thành viên để mô tả bản thân hoặc vai trò của bạn trong nhóm này. Nhãn thành viên chỉ hiển thị trong nhóm này."
+  },
+  "icu:ConversationDetails--member-label--preview": {
+    "messageformat": "Xem trước"
+  },
+  "icu:ConversationDetails--member-label--hello": {
+    "messageformat": "Xin chào!"
+  },
+  "icu:ConversationDetails--member-label--list-header": {
+    "messageformat": "Thành viên nhóm có nhãn"
+  },
+  "icu:ConversationDetails--member-label--no-members": {
+    "messageformat": "Không có thành viên nào khác có nhãn"
+  },
+  "icu:ConversationDetails--member-label--error-title": {
+    "messageformat": "Không thể lưu nhãn thành viên"
+  },
+  "icu:ConversationDetails--member-label--error-generic": {
+    "messageformat": "Kiểm tra kết nối của bạn và thử lại."
+  },
+  "icu:ConversationDetails--member-label--error-permissions": {
+    "messageformat": "Chỉ quản trị viên mới có thể đặt nhãn thành viên trong nhóm này."
   },
   "icu:ConversationDetails--disappearing-messages-label": {
     "messageformat": "Tin nhắn tự hủy"
@@ -4565,8 +5186,8 @@
   "icu:ConversationDetails--group-info-label": {
     "messageformat": "Ai có thể sửa thông tin nhóm"
   },
-  "icu:ConversationDetails--group-info-info": {
-    "messageformat": "Chọn ai có thể tuỳ chỉnh tên nhóm, ảnh, miêu tả, và đồng hồ đếm tin nhắn biến mất."
+  "icu:ConversationDetails--group-info-info-v2": {
+    "messageformat": "Chọn ai có thể chỉnh sửa tên nhóm, ảnh, miêu tả, và đồng hồ đếm tin nhắn tự xóa và tin nhắn ghim."
   },
   "icu:ConversationDetails--add-members-label": {
     "messageformat": "Ai có thể thêm thành viên"
@@ -4580,17 +5201,47 @@
   "icu:ConversationDetails--announcement-info": {
     "messageformat": "Chọn người có thể gửi tin nhắn cho nhóm."
   },
+  "icu:ConversationDetails--member-label--label": {
+    "messageformat": "Ai có thể thêm nhãn thành viên"
+  },
+  "icu:ConversationDetails--member-label--info": {
+    "messageformat": "Chọn người có thể thêm nhãn thành viên trong nhóm này."
+  },
+  "icu:ConversationDetails--label-clear-warning--title": {
+    "messageformat": "Nhãn thành viên sẽ được xóa"
+  },
+  "icu:ConversationDetails--label-clear-warning--description": {
+    "messageformat": "Việc thay đổi quyền này thành \"Chỉ quản trị viên\" sẽ xóa nhãn thành viên được đặt bởi những người không phải quản trị viên trong nhóm này."
+  },
+  "icu:ConversationDetails--label-clear-warning--continue": {
+    "messageformat": "Tiếp tục"
+  },
   "icu:ConversationDetails--requests-and-invites": {
     "messageformat": "Yêu cầu & Lời mời"
   },
   "icu:ConversationDetailsActions--leave-group": {
     "messageformat": "Rời nhóm"
   },
+  "icu:ConversationDetailsActions--terminate-group": {
+    "messageformat": "Kết thúc nhóm"
+  },
   "icu:ConversationDetailsActions--block-group": {
     "messageformat": "Chặn nhóm"
   },
   "icu:ConversationDetailsActions--unblock-group": {
     "messageformat": "Bỏ chặn nhóm"
+  },
+  "icu:ConversationDetailsActions--report-spam": {
+    "messageformat": "Báo cáo spam"
+  },
+  "icu:ConversationDetailsActions--archive": {
+    "messageformat": "Lưu trữ cuộc trò chuyện"
+  },
+  "icu:ConversationDetailsActions--unarchive": {
+    "messageformat": "Bỏ lưu trữ cuộc trò chuyện"
+  },
+  "icu:ConversationDetailsActions--delete": {
+    "messageformat": "Xóa cuộc trò chuyện"
   },
   "icu:ConversationDetailsActions--leave-group-must-choose-new-admin": {
     "messageformat": "Trước khi rời nhóm, bạn phải chọn ít nhất một quản trị viên mới cho nhóm này."
@@ -4603,6 +5254,18 @@
   },
   "icu:ConversationDetailsActions--leave-group-modal-confirm": {
     "messageformat": "Rời khỏi"
+  },
+  "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
+    "messageformat": "Kết thúc \"{groupName}\"?"
+  },
+  "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
+    "messageformat": "Các thành viên sẽ không thể gửi tin nhắn hoặc bắt đầu cuộc gọi trong nhóm nữa. Họ sẽ được thông báo rằng bạn đã kết thúc nhóm, và vẫn có thể truy cập vào lịch sử tin nhắn."
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
+    "messageformat": "Kết thúc nhóm"
+  },
+  "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
+    "messageformat": "Thao tác này sẽ kết thúc nhóm vĩnh viễn. Bạn có chắc muốn tiếp tục?"
   },
   "icu:ConversationDetailsActions--unblock-group-modal-title": {
     "messageformat": "Bỏ chặn Nhóm \"{groupName}\"?"
@@ -4622,6 +5285,18 @@
   "icu:ConversationDetailsActions--unblock-group-modal-confirm": {
     "messageformat": "Bỏ chặn"
   },
+  "icu:ConversationDetailsActions--report-spam-modal-content-direct": {
+    "messageformat": "Signal sẽ nhận được thông báo rằng người này có thể đang gửi spam. Signal không thể xem nội dung của bất kỳ cuộc trò chuyện nào."
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-content-group": {
+    "messageformat": "Signal sẽ nhận được thông báo rằng người đã mời bạn vào nhóm này có thể đang gửi spam. Signal không thể xem nội dung của bất kỳ cuộc trò chuyện nào."
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-report-spam": {
+    "messageformat": "Báo cáo spam"
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-report-and-block": {
+    "messageformat": "Báo cáo và chặn"
+  },
   "icu:ConversationDetailsHeader--members": {
     "messageformat": "{number, plural, other {{number,number} thành viên}}"
   },
@@ -4631,11 +5306,20 @@
   "icu:ConversationDetailsMembershipList--title": {
     "messageformat": "{number, plural, other {{number,number} thành viên}}"
   },
+  "icu:ConversationDetailsMembershipList--terminated-title": {
+    "messageformat": "{number, plural, other {{number,number} thành viên cũ}}"
+  },
   "icu:ConversationDetailsMembershipList--add-members": {
     "messageformat": "Thêm thành viên"
   },
+  "icu:ConversationDetailsMembershipList--add-member-label": {
+    "messageformat": "Thêm nhãn thành viên"
+  },
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "Xem tất cả"
+  },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "Tìm kiếm"
   },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, other {{count,number} nhóm chung}}"
@@ -4673,17 +5357,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "Ghi chú"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "Khi đang tắt tiếng"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "Chọn thông báo sẽ hiển thị khi cuộc trò chuyện này đang bị tắt tiếng."
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "Cuộc gọi"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "Đổ chuông hoặc gửi thông báo khi có cuộc gọi bắt đầu trong lúc cuộc trò chuyện này đang bị tắt tiếng."
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "Nhắc tên"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "Nhận thông báo khi bạn được nhắc tới trong các cuộc trò chuyện đã tắt tiếng"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "Thông báo khi bạn được @nhắc đến trong lúc cuộc trò chuyện này đang bị tắt tiếng."
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "Luôn luôn thông báo"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "Câu trả lời"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "Không thông báo nếu đã tắt tiếng"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "Thông báo khi có người trả lời tin nhắn của bạn trong khi cuộc trò chuyện này đang bị tắt tiếng."
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "Không"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "Cuộc gọi"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "Nhắc tên"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "Câu trả lời"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "Cuộc gọi, lượt nhắc tên"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "Cuộc gọi, câu trả lời"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "Lượt nhắc tên, câu trả lời"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "Cuộc gọi, lượt nhắc tên, câu trả lời"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "Chọn thông báo sẽ hiển thị cho các cuộc trò chuyện đã bị tắt tiếng."
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "Đổ chuông hoặc gửi thông báo khi có cuộc gọi bắt đầu trong các cuộc trò chuyện đã tắt tiếng."
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "Thông báo khi bạn được nhắc đến trong các cuộc trò chuyện đã tắt tiếng."
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "Thông báo khi có người trả lời tin nhắn của bạn trong các cuộc trò chuyện đã tắt tiếng."
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "Lời nhắc chưa đọc"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "Thỉnh thoảng thông báo khi có tin nhắn chưa đọc khi đã tắt tiếng cuộc trò chuyện này."
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "Thỉnh thoảng thông báo khi có tin nhắn chưa đọc trong các cuộc trò chuyện đã tắt tiếng."
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, other {Bạn có {messageCount,number} tin nhắn chưa đọc từ {person1}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, other {Bạn có {messageCount,number} tin nhắn chưa đọc từ {person1} và {person2}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, other {Bạn có {messageCount,number} tin nhắn chưa đọc từ {person1}, {person2} và những người khác.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, other {Bạn có {messageCount,number} tin nhắn chưa đọc, bao gồm {mentionSummary}.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, other {Bạn có {messageCount,number} tin nhắn chưa đọc, bao gồm {replySummary}.}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, other {Bạn có {messageCount,number} tin nhắn chưa đọc.}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, other {{mentionCount,number} lượt nhắc tên bạn bởi {person1}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, other {{person1} và {person2} nhắc đến bạn {mentionCount,number} lần}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, other {{person1} và những người khác nhắc đến bạn {mentionCount,number} lần}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, other {{replyCount,number} câu trả lời từ {person1}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, other {{replyCount,number} câu trả lời từ {person1} và {person2}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, other {{replyCount,number} câu trả lời từ {person1} và những người khác}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "Đường dẫn nhóm đã được sao chép."
@@ -4705,6 +5482,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "Sao chép đường dẫn signal.group vào clipboard"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "Tìm thành viên"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "Tìm kiếm"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "Tìm quản trị viên"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "Tìm liên hệ"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "Lọc"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "Tất cả thành viên"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "Người quản trị"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "Danh bạ"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "Không có kết quả"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "Không có kết quả cho “{searchQuery}”"
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "Quản trị viên"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "Kết quả tìm kiếm"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "Thêm thành viên"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "Mời qua đường dẫn nhóm"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "Yêu cầu ({count,number})"
@@ -4778,14 +5597,11 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Chuyển tiếp các tin nhắn đã chọn"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, other {Xóa {count,number} tin nhắn?}}"
+  "icu:DeleteMessagesModal--title-2": {
+    "messageformat": "{count, plural, other {Xóa {count,number} tin nhắn đã chọn?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, other {Bạn muốn xoá các tin nhắn này cho ai?}}"
-  },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, other {Bạn muốn xóa các tin nhắn này trên thiết bị nào?}}"
   },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, other {Những tin nhắn này sẽ được xóa trên tất cả thiết bị của bạn.}}"
@@ -4793,20 +5609,39 @@
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Xóa cho tôi"
   },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Xóa trên thiết bị này"
-  },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Xóa cho mọi người"
   },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Xóa trên tất cả thiết bị"
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--title": {
+    "messageformat": "Xóa cho mọi người?"
+  },
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--description": {
+    "messageformat": "{count, plural, other {Với tư cách là quản trị viên, các thành viên nhóm sẽ thấy rằng bạn đã xóa những tin nhắn này.}}",
+    "ignoreUnused": true
+  },
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
+    "messageformat": "{count, plural, other {Thành viên nhóm sử dụng phiên bản Signal mới nhất sẽ thấy bạn đã xóa các tin nhắn này.}}"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Xóa"
   },
   "icu:DeleteMessagesModal__toast--TooManyMessagesToDeleteForEveryone": {
     "messageformat": "{count, plural, other {Bạn chỉ có thể chọn tối đa {count,number} tin nhắn để xóa cho mọi người}}"
+  },
+  "icu:DiscardDraftDialog__title": {
+    "messageformat": "Bỏ bản nháp?"
+  },
+  "icu:DiscardDraftDialog__description": {
+    "messageformat": "Không thể hoàn tác hành động này."
+  },
+  "icu:DeleteAttachmentModal__Title": {
+    "messageformat": "Xóa mục này?"
+  },
+  "icu:DeleteAttachmentModal__Body": {
+    "messageformat": "Thao tác này sẽ xóa vĩnh viễn mục đã chọn. Các tin nhắn có liên kết với mục này cũng sẽ bị xóa."
+  },
+  "icu:DeleteAttachmentModal__Delete": {
+    "messageformat": "Xóa"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Bạn chỉ có thể chuyển tiếp tối đa 30 tin nhắn"
@@ -4910,7 +5745,10 @@
   "icu:ShareCallLinkViaSignal__DraftMessageText": {
     "messageformat": "Sử dụng đường dẫn này để tham gia cuộc gọi Signal: {url}"
   },
-  "icu:MessageRequestWarning__safety-tips": {
+  "icu:MessageRequestWarning__review-carefully": {
+    "messageformat": "Kiểm tra yêu cầu một cách kĩ lưỡng"
+  },
+  "icu:MessageRequestWarning__safety-tips-v2": {
     "messageformat": "Lời khuyên để giữ an toàn"
   },
   "icu:ContactSpoofing__same-name--link": {
@@ -4969,6 +5807,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "Sau khi xác minh, bạn có thể tiếp tục nhắn tin. Những tin nhắn đang tạm dừng sẽ được tự động gửi."
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "Tiếp tục"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "Tiếp tục mà không cần xác minh?"
@@ -5126,6 +5967,9 @@
   "icu:AudioListItem__subtitle--audio": {
     "messageformat": "Âm thanh"
   },
+  "icu:ContactListItem__subtitle": {
+    "messageformat": "Liên hệ"
+  },
   "icu:LinkPreviewItem__alt": {
     "messageformat": "Mở đường dẫn trong trình duyệt"
   },
@@ -5140,6 +5984,18 @@
   },
   "icu:MediaGallery__tab__links": {
     "messageformat": "Đường dẫn"
+  },
+  "icu:MediaGallery__sort": {
+    "messageformat": "Sắp xếp theo"
+  },
+  "icu:MediaGallery__sort--header": {
+    "messageformat": "Sắp xếp theo"
+  },
+  "icu:MediaGallery__sort__date": {
+    "messageformat": "Ngày"
+  },
+  "icu:MediaGallery__sort__size": {
+    "messageformat": "Dung lượng"
   },
   "icu:MediaGallery__EmptyState__title--media": {
     "messageformat": "Không có đa phương tiện"
@@ -5159,17 +6015,29 @@
   "icu:MediaGallery__EmptyState__description--links-2": {
     "messageformat": "Đường dẫn bạn gửi và nhận sẽ hiển thị ở đây"
   },
-  "icu:MediaGallery__EmptyState__description--documents": {
-    "messageformat": "Đường dẫn bạn gửi và nhận sẽ hiển thị ở đây"
-  },
   "icu:MediaGallery__EmptyState__title--documents": {
     "messageformat": "Không có tập tin"
   },
   "icu:MediaGallery__EmptyState__description--documents-2": {
     "messageformat": "Tập tin bạn gửi và nhận sẽ hiển thị ở đây"
   },
-  "icu:MediaGallery__EmptyState__description--links": {
-    "messageformat": "Tập tin bạn gửi và nhận sẽ hiển thị ở đây"
+  "icu:MediaGallery__ContextMenu__ViewInChat": {
+    "messageformat": "Xem trong cuộc trò chuyện"
+  },
+  "icu:MediaGallery__ContextMenu__Forward": {
+    "messageformat": "Chuyển tiếp"
+  },
+  "icu:MediaGallery__ContextMenu__Save": {
+    "messageformat": "Lưu"
+  },
+  "icu:MediaGallery__ContextMenu__Send": {
+    "messageformat": "Gửi tin nhắn"
+  },
+  "icu:MediaGallery__ContextMenu__Copy": {
+    "messageformat": "Sao chép đường dẫn"
+  },
+  "icu:MediaGallery__ContextMenu__Delete": {
+    "messageformat": "Xóa"
   },
   "icu:MediaQualitySelector--button": {
     "messageformat": "Chọn chất lượng đa phương tiện"
@@ -5384,6 +6252,10 @@
   "icu:AnnouncementsOnlyGroupBanner--admins": {
     "messageformat": "người quản trị"
   },
+  "icu:Avatar__View": {
+    "messageformat": "Xem",
+    "limit": 7
+  },
   "icu:AvatarEditor--choose": {
     "messageformat": "Chọn Anhr đại diện"
   },
@@ -5404,6 +6276,18 @@
   },
   "icu:Preferences__message-audio-description": {
     "messageformat": "Nghe một âm thanh thông báo cho tin nhắn gửi đi hoặc nhận được khi trò chuyện."
+  },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "Thông báo về bày tỏ cảm xúc"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "Thông báo khi có người bày tỏ cảm xúc với tin nhắn của bạn"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "Tài khoản"
+  },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Các thiết bị Được liên kết"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Chung"
@@ -5462,15 +6346,6 @@
   "icu:Preferences__button--set-up": {
     "messageformat": "Thiết Lập"
   },
-  "icu:Preferences__internal__local-backups": {
-    "messageformat": "Bản sao lưu cục bộ"
-  },
-  "icu:Preferences__internal__export-local-backup": {
-    "messageformat": "Xuất…"
-  },
-  "icu:Preferences__internal__export-local-backup--description": {
-    "messageformat": "Xuất bản sao lưu được mã hóa cục bộ vào một thư mục và xác thực nó"
-  },
   "icu:Preferences__internal__validate-backup--description": {
     "messageformat": "Xuất bản sao lưu được mã hóa vào bộ nhớ và chạy bộ xác thực trên đó"
   },
@@ -5483,14 +6358,236 @@
   "icu:Preferences--system": {
     "messageformat": "Hệ thống"
   },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "Liên kết một thiết bị mới"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Xác minh danh tính của bạn để liên kết thiết bị mới."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Liên kết thiết bị"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Cần xác thực để liên kết thiết bị mới."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Các thiết bị đã liên kết"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Dùng Signal trên một thiết bị khác. Tin nhắn của bạn sẽ đồng bộ với các thiết bị đã liên kết. <learnMore>Tìm hiểu thêm</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Liên kết một thiết bị mới"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Các thiết bị đã liên kết"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Thiết bị đã liên kết"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Đã liên kết {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Hoạt động gần đây nhất {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Mở menu"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Đổi tên"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Ngừng kết nối"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Thông tin tin nhắn và cuộc trò chuyện được bảo vệ bằng hình thức mã hóa đầu cuối trên tất cả thiết bị"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal trên thiết bị đã liên kết"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Tất cả nội dung tin nhắn được bảo mật trên các thiết bị đã liên kết"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Tin nhắn Signal được đồng bộ với Signal trên máy tính của bạn sau khi được liên kết."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Trên thiết bị còn lại của bạn, truy cập <linkToSignal>signal.org/download</linkToSignal> để cài đặt Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Sửa tên thiết bị"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Hủy liên kết \"{name}\""
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Nếu bạn hủy liên kết, thiết bị này sẽ không thể gửi hoặc nhận tin nhắn nữa."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Ngừng kết nối"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Quét Mã QR"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Quét mã QR hiển thị trên thiết bị để liên kết"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Không thể Liên kết Thiết bị"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Hãy đảm bảo bạn đang dùng phiên bản Signal mới nhất và quét mã QR từ bên trong Signal, không phải từ ứng dụng khác."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Thử lại"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Hoàn tất liên kết"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Chuyển lịch sử tin nhắn"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Chuyển toàn bộ tin nhắn văn bản và chỉ các tập tin đa phương tiện trong 45 ngày vừa qua của bạn"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Không chuyển"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Không chuyển tin nhắn và tập tin đa phương tiện đến thiết bị đã liên kết của bạn"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Đang đồng bộ tin nhắn…"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} đã hoàn tất"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Không đóng Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Đang liên kết thiết bị"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Thiết bị của bạn đang được liên kết…"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Không thể Liên kết Thiết bị"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Đã xảy ra lỗi! Vui lòng đảm bảo cả hai thiết bị đều đã kết nối internet và thử lại."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Liên hệ hỗ trợ"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Thử lại"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Không đủ dung lượng"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "Thiết bị của bạn không đủ dung lượng lưu trữ trống để chuyển tin nhắn. Giải phóng dung lượng và thử lại, hoặc liên kết thiết bị của bạn và không chuyển tin nhắn."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Đồng bộ tin nhắn không thành công"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Thiết bị của bạn đã được liên kết thành công, nhưng không thể chuyển tin nhắn."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Liên hệ hỗ trợ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Đồng bộ tin nhắn không thành công"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Tin nhắn của bạn không thể được chuyển đến thiết bị đã liên kết. Bạn có thể thử liên kết lại và chuyển lại, hoặc tiếp tục và không chuyển lịch sử tin nhắn."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Tiếp tục và không chuyển"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Thử lại"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Thêm nhật ký gỡ lỗi?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Việc gửi kèm nhật ký gỡ lỗi giúp chúng tôi chẩn đoán và khắc phục sự cố, đồng thời không chứa thông tin định danh cá nhân. Thao tác này không bắt buộc."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Thêm nhật ký gỡ lỗi"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Xem"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Không, cảm ơn"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Liên hệ hỗ trợ"
+  },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "Thông tin Signal Login được sử dụng để khôi phục và phục hồi tài khoản của bạn. Lưu trữ an toàn các mã khóa này trong một công cụ quản lý mật khẩu mà bạn tin tưởng. <learnMoreLink>Tìm hiểu thêm</learnMoreLink>."
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "Tài khoản & khôi phục"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "2 mã khóa"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "Signal Login của bạn"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "Lưu ở nơi an toàn, bạn sẽ cần thông tin đăng nhập để khôi phục tài khoản và dữ liệu của mình. Không bao giờ chia sẻ Signal Login với bất kỳ ai."
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "ID tài khoản"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "Mã khóa khôi phục"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "Lưu"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "Đây là một thiết bị đã liên kết"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "Để quản lý phần cài đặt tài khoản, mở Signal trên thiết bị chính của bạn."
+  },
   "icu:Preferences--zoom": {
     "messageformat": "Mức độ phóng to"
   },
   "icu:Preferences__link-previews--title": {
     "messageformat": "Tạo xem trước liên kết"
   },
-  "icu:Preferences__link-previews--description": {
-    "messageformat": "Để thay đổi cài đặt này, hãy mở ứng dụng Signal trên thiết bị di động của bạn và điều hướng đến Cài đặt > Trò chuyện"
+  "icu:Preferences__link-previews--new-description": {
+    "messageformat": "Thêm xem trước liên kết trang web vào những tin nhắn bạn gửi."
+  },
+  "icu:Preferences__address-book-photos--title": {
+    "messageformat": "Sử dụng hình ảnh trong danh bạ"
+  },
+  "icu:Preferences__address-book-photos--description": {
+    "messageformat": "Hiển thị hình ảnh của liên hệ từ danh bạ nếu có."
   },
   "icu:Preferences__auto-convert-emoji--title": {
     "messageformat": "Chuyển đổi biểu tượng cảm xúc khi bạn nhập thành emoji"
@@ -5507,8 +6604,110 @@
   "icu:Preferences--advanced": {
     "messageformat": "Nâng cao"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "Nội dung thông báo"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "Thay đổi mã PIN của bạn."
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "Thay đổi"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "Tạo mã PIN"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "Tạo"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "Mã PIN Signal"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "Mã PIN giúp thông tin trên Signal được mã hóa để bạn là người duy nhất có thể truy cập. Không thể khôi phục mã PIN của bạn. Hồ sơ, các cài đặt và danh bạ sẽ được khôi phục khi bạn cài đặt lại Signal. <learnMoreLink>Tìm hiểu thêm</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "Cài đặt PIN nâng cao"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "Tắt PIN"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "Tắt"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "Nếu bạn tắt PIN, bạn sẽ mất toàn bộ dữ liệu khi bạn đăng kí lại với Signal trừ khi bạn sao lưu và khôi phục dữ liệu thủ công. Bạn không thể bật Khóa đăng kí khi PIN đang tắt."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "Không thể tắt mã PIN do khóa đăng ký"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "Bạn phải tắt khóa đăng ký trước khi tắt mã PIN."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "OK"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "Không thể tắt mã PIN do có bản sao lưu"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "Bạn phải tắt khóa Sao lưu trước khi tắt mã PIN."
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "Bật PIN"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "Bật"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "Nhắc nhở PIN"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "Khóa Đăng ký"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "Yêu cầu mã PIN Signal của bạn để đăng ký lại số điện thoại của bạn với Signal."
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "Nhập văn bản"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "Thư mục trò chuyện"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "Hiển thị"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "Âm thanh"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "Huy hiệu chưa đọc"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "Khôi phục cài đặt thông báo về mặc định, bao gồm cả các cài đặt tùy chỉnh cho các cuộc trò chuyện của bạn."
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "Đặt lại"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "Đặt lại tất cả cài đặt thông báo về mặc định cho mọi cuộc trò chuyện?"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "Đặt lại"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "Số lượng hiển thị"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "Chọn xem số lượng hiển thị là số tin nhắn chưa đọc hay số cuộc trò chuyện chưa đọc"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "Tin nhắn chưa đọc"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "Cuộc trò chuyện chưa đọc"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "Bao gồm cuộc trò chuyện đã tắt tiếng trong huy hiệu ứng dụng"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "Các huy hiệu trên thư mục trò chuyện sẽ luôn bao gồm cả các cuộc trò chuyện đã tắt tiếng"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "Xuất lịch sử trò chuyện"
@@ -5530,9 +6729,6 @@
   },
   "icu:PlaintextExport--Confirmation--ContinueButton": {
     "messageformat": "Tiếp tục"
-  },
-  "icu:PlaintextExport--Confirmation--WaitingLabel": {
-    "messageformat": "Đang chờ"
   },
   "icu:PlaintextExport--OSPrompt--Mac": {
     "messageformat": "xuất lịch sử trò chuyện"
@@ -5594,6 +6790,24 @@
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
     "messageformat": "Lịch sử trò chuyện của bạn không thể được xuất vì Signal không có quyền ghi tập tin vào ổ lưu trữ. Hãy thử thay đổi quyền của ổ lưu trữ hoặc cập nhật cài đặt hệ thống của bạn và sau đó xuất lại."
   },
+  "icu:LocalBackupExport--ProgressDialog--Header": {
+    "messageformat": "Đang xuất bản sao lưu"
+  },
+  "icu:LocalBackupExport--CompleteDialog--Header": {
+    "messageformat": "Hoàn tất xuất bản sao lưu"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsHeader": {
+    "messageformat": "Để khôi phục bản sao lưu này:"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsTransfer": {
+    "messageformat": "Chuyển thư mục sao lưu vào bộ nhớ trên điện thoại của bạn"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsInstall": {
+    "messageformat": "Cài mới Signal trên điện thoại của bạn"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsRestore": {
+    "messageformat": "Nhấn \"Khôi phục hoặc chuyển\" và chọn \"Sao lưu trên thiết bị\""
+  },
   "icu:NotificationProfile--moon-icon": {
     "messageformat": "Biểu tượng mặt trăng"
   },
@@ -5645,9 +6859,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "Cấu hình thông báo"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "Thiết Lập"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "Cấu hình thông báo"
   },
@@ -5659,9 +6870,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "Thêm hoặc chỉnh sửa cấu hình thông báo"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, other {{profileCount,number} cấu hình}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "Tạo cấu hình"
@@ -5834,6 +7042,36 @@
   "icu:Preferences--blocked": {
     "messageformat": "Đã chặn"
   },
+  "icu:Preferences--blocked-count-both-new": {
+    "messageformat": "{num, plural, =0 { Không có người dùng hoặc nhóm } other {{num,number} người dùng hoặc nhóm}}"
+  },
+  "icu:Preferences--blocked-count-contacts-new": {
+    "messageformat": "{num, plural, =0 { Không có người dùng } other {{num,number} người dùng}}"
+  },
+  "icu:Preferences--blocked-count-groups-new": {
+    "messageformat": "{num, plural, =0 { Không có nhóm } other {{num,number} nhóm}}"
+  },
+  "icu:Preferences--blocked-users--description": {
+    "messageformat": "Người dùng bị chặn sẽ không thể gửi tin nhắn hay gọi cho bạn"
+  },
+  "icu:Preferences--add-blocked": {
+    "messageformat": "Thêm người dùng bị chặn hoặc nhóm"
+  },
+  "icu:Preferences--blocked-users": {
+    "messageformat": "Người dùng Đã Chặn"
+  },
+  "icu:Preferences--blocked-groups": {
+    "messageformat": "Các nhóm Đã Chặn"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "Bị chặn vào {blockedAt}"
+  },
+  "icu:Preferences--BlockChooser--Done": {
+    "messageformat": "Xong"
+  },
+  "icu:Preferences--BlockChooser--Search--Placeholder": {
+    "messageformat": "Tìm kiếm"
+  },
   "icu:Preferences--signal-backups": {
     "messageformat": "Sao lưu bảo mật Signal"
   },
@@ -5889,13 +7127,13 @@
     "messageformat": "Bản sao lưu máy tính"
   },
   "icu:Preferences__local-backups-section__description": {
-    "messageformat": "Các bản sao lưu được mã hóa với mã khóa và được lưu trên thiết bị của bạn."
+    "messageformat": "Bản sao lưu của bạn được mã hóa và được lưu trên thiết bị của bạn."
   },
   "icu:Preferences--local-backups-off-description": {
     "messageformat": "Tạo một bản sao lưu được mã hóa đầu cuối bạn có thể lưu trên điện thoại. "
   },
   "icu:Preferences--local-backups-restore-info": {
-    "messageformat": "Để khôi phục bản sao lưu, hãy cài đặt mới Signal. Mở ứng dụng và nhấn Khôi phục bản sao lưu, sau đó tìm thư mục sao lưu. <learnMoreLink>Tìm hiểu thêm.</learnMoreLink>"
+    "messageformat": "Để khôi phục bản sao lưu, hãy cài đặt mới Signal trên điện thoại của bạn. Mở ứng dụng và nhấn &quot;Khôi phục hoặc chuyển&quot;. <learnMoreLink>Tìm hiểu thêm.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-setup-folder": {
     "messageformat": "Chọn thư mục"
@@ -5909,35 +7147,50 @@
   "icu:Preferences--local-backups-view-backup-key-done": {
     "messageformat": "Xong"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt--mac": {
-    "messageformat": "hiển thị mã khóa sao lưu của bạn"
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt--mac": {
+    "messageformat": "hiển thị mã khóa khôi phục của bạn"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt--windows": {
-    "messageformat": "Xác minh danh tính để xem mã khóa sao lưu của bạn."
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt--windows": {
+    "messageformat": "Xác minh danh tính để xem mã khóa khôi phục của bạn."
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt-description--linux": {
-    "messageformat": "Xem mã khóa sao lưu"
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt-description--linux": {
+    "messageformat": "Xem mã khóa khôi phục"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt-message--linux": {
-    "messageformat": "Cần xác thực để xem mã khóa sao lưu của bạn."
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt-message--linux": {
+    "messageformat": "Cần xác thực để xem mã khóa khôi phục của bạn."
   },
-  "icu:Preferences--local-backups-backup-key-text-box": {
-    "messageformat": "Khung văn bản của mã khóa sao lưu"
+  "icu:Preferences--local-backups-recovery-key-text-box": {
+    "messageformat": "Mã khóa khôi phục"
   },
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Nhập mã khóa"
   },
-  "icu:Preferences--local-backups-record-backup-key": {
-    "messageformat": "Lưu mã khóa sao lưu"
+  "icu:Preferences--local-backups-recovery-key--title": {
+    "messageformat": "Mã khóa khôi phục"
   },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Cần có mã khóa này để khôi phục tài khoản và dữ liệu của bạn. Lưu mã này ở nơi an toàn. Nếu để mất, bạn sẽ không thể khôi phục tài khoản của mình. <learnMoreLink>Tìm hiểu thêm.</learnMoreLink>"
+  "icu:Preferences--local-backups-recovery-key--description": {
+    "messageformat": "Cần có mã khóa này để khôi phục tài khoản và dữ liệu của bạn. Lưu ở nơi an toàn và không bao giờ chia sẻ mã với bất kỳ ai. Signal sẽ không bao giờ nhắn tin yêu cầu bạn cung cấp mã khóa khôi phục. <learnMoreLink>Tìm hiểu thêm.</learnMoreLink>"
   },
-  "icu:Preferences--local-backups-confirm-backup-key": {
-    "messageformat": "Xác nhận mã khóa sao lưu"
+  "icu:Preferences__recovery-key__do-not-share-title": {
+    "messageformat": "Không chia sẻ mã khóa khôi phục"
   },
-  "icu:Preferences--local-backups-confirm-backup-key-description": {
-    "messageformat": "Nhập khóa sao lưu mà bạn vừa ghi lại"
+  "icu:Preferences__recovery-key__do-not-share-confirm": {
+    "messageformat": "Đã hiểu"
+  },
+  "icu:CompositionInput__recovery-key-paste__share-key": {
+    "messageformat": "Chia sẻ mã khóa"
+  },
+  "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
+    "messageformat": "Không chia sẻ mã khóa"
+  },
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Không chia sẻ mã khóa khôi phục của bạn với bất kỳ ai. Thông tin này sẽ giúp người khác chiếm được tài khoản của bạn. <strong>Signal sẽ không bao giờ nhắn tin yêu cầu bạn</strong> cung cấp mã khóa khôi phục. Đừng bao giờ trả lời tin nhắn giả mạo Signal. <learnMoreLink>Tìm hiểu thêm.</learnMoreLink>"
+  },
+  "icu:Preferences--local-backups-confirm-recovery-key": {
+    "messageformat": "Xác nhận mã khóa khôi phục"
+  },
+  "icu:Preferences--local-backups-confirm-recovery-key-description": {
+    "messageformat": "Nhập mã khóa khôi phục bạn đã lưu lại"
   },
   "icu:Preferences__local-backups-confirm-key-modal-title": {
     "messageformat": "Cất giữ an toàn mã khóa"
@@ -5951,17 +7204,35 @@
   "icu:Preferences--local-backups-see-backup-key-again": {
     "messageformat": "Xem lại mã khóa"
   },
+  "icu:Preferences__local-backups-last-backup": {
+    "messageformat": "Bản sao lưu gần nhất"
+  },
+  "icu:Preferences__local-backups-last-backup-never": {
+    "messageformat": "Không bao giờ"
+  },
+  "icu:Preferences__local-backups-backup-now": {
+    "messageformat": "Sao lưu Ngay"
+  },
   "icu:Preferences__local-backups-folder": {
     "messageformat": "Thư mục sao lưu"
   },
-  "icu:Preferences__local-backups-folder__change": {
-    "messageformat": "Thay đổi"
+  "icu:Preferences__local-backups-turn-off": {
+    "messageformat": "Tắt sao lưu"
+  },
+  "icu:Preferences__local-backups-turn-off-action": {
+    "messageformat": "Tắt"
+  },
+  "icu:Preferences__local-backups-turn-off-confirmation": {
+    "messageformat": "Trừ khi bật lại tính năng, bạn sẽ không thể tạo bản sao lưu trên máy tính này."
+  },
+  "icu:Preferences__local-backups-turn-off-delete": {
+    "messageformat": "Xóa bản sao lưu của tôi khỏi máy tính này"
   },
   "icu:Preferences__local-backups-copy-key": {
     "messageformat": "Sao chép vào clipboard"
   },
-  "icu:Preferences__local-backups-copied-key": {
-    "messageformat": "Đã sao chép mã khóa sao lưu"
+  "icu:Preferences__local-backups-copied-recovery-key": {
+    "messageformat": "Đã sao chép Mã khóa khôi phục"
   },
   "icu:Preferences__local-backups--enable--os-prompt--mac": {
     "messageformat": "Bật sao lưu"
@@ -5975,32 +7246,38 @@
   "icu:Preferences__local-backups--enable--os-prompt-message--linux": {
     "messageformat": "Cần xác thực để bật sao lưu."
   },
+  "icu:Preferences__local-backups-auth-error--unauthorized": {
+    "messageformat": "Thao tác này không thể hoàn tất do quá trình xác thực hệ thống không thành công. Vui lòng thử lại hoặc mở ứng dụng Signal trên thiết bị di động của bạn và vào mục Cài đặt sao lưu để xem mã khóa khôi phục."
+  },
+  "icu:Preferences__local-backups-auth-error--unknown-error": {
+    "messageformat": "Đã xảy ra lỗi khi yêu cầu xác thực hệ thống cho thao tác này."
+  },
   "icu:Preferences__view-key": {
     "messageformat": "Xem mã khóa"
   },
-  "icu:Preferences__backup-key": {
-    "messageformat": "Mã khóa sao lưu"
+  "icu:Preferences__recovery-key": {
+    "messageformat": "Mã khóa khôi phục"
   },
-  "icu:Preferences__backup-key-description": {
-    "messageformat": "Mã khóa sao lưu của bạn bao gồm 64 chữ số được sử dụng để khôi phục bản sao lưu của bạn"
+  "icu:Preferences__recovery-key-description": {
+    "messageformat": "Mã khóa khôi phục của bạn là một mã gồm 64 ký tự được sử dụng để khôi phục bản sao lưu của bạn"
   },
   "icu:Preferences__backup-other-ways": {
     "messageformat": "Cách sao lưu khác"
   },
-  "icu:Preferences--blocked-count": {
-    "messageformat": "{num, plural, other {{num,number} liên hệ}}"
+  "icu:Preferences__recovery-key-updated__title": {
+    "messageformat": "Mã khóa khôi phục của bạn đã thay đổi"
   },
-  "icu:Preferences__privacy--description": {
-    "messageformat": "Để thay đổi các cài đặt này, hãy mở ứng dụng Signal trên thiết bị di động của bạn và điều hướng đến Cài đặt> Quyền riêng tư"
+  "icu:Preferences__recovery-key-updated__description": {
+    "messageformat": "Mã khóa khôi phục của bạn đã được cập nhật. Mọi bản sao lưu mới bạn tạo chỉ có thể được khôi phục bằng mã khóa khôi phục mới của bạn."
+  },
+  "icu:Preferences__recovery-key-updated__view-key": {
+    "messageformat": "Xem mã khóa mới"
   },
   "icu:Preferences__pnp__row--title": {
     "messageformat": "Số điện thoại"
   },
   "icu:Preferences__pnp__row--body": {
     "messageformat": "Chọn người có thể thấy số điện thoại của bạn và người có thể liên hệ với bạn trên Signal với số đó."
-  },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "Đổi…"
   },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "Ai Có Thể Thấy Số Điện Thoại Của Tôi"
@@ -6052,6 +7329,9 @@
   },
   "icu:Preferences--typing-indicators": {
     "messageformat": "Thông báo đang nhập"
+  },
+  "icu:Preferences--messaging-help": {
+    "messageformat": "Xem và chia sẻ khi tin nhắn được đọc và đang được nhập. Nếu tắt, bạn sẽ không thấy chỉ báo đã đọc hay đang nhập từ người khác."
   },
   "icu:Preferences--updates": {
     "messageformat": "Cập nhật"
@@ -6131,6 +7411,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Đã tải Bản Cập Nhật"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Bấm để chuyển đến App Store"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Bấm để chuyển đến App Store"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Mở Signal trên điện thoại của bạn"
   },
@@ -6149,11 +7435,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "Yêu cầu Cập nhật"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "Đang kiểm tra bản cập nhật"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "Đang cập nhật Signal"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "Hiện tải được {currentBytes} của tổng {totalBytes} ({percentage,number,percent})..."
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Để hoàn thành đồng bộ tin nhắn, cập nhật Signal Desktop ngay."
+    "messageformat": "Để tiếp tục, hãy cập nhật Signal Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Cập nhật"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "Chuyển đến App Store"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "Yêu cầu Cập nhật"
@@ -6169,6 +7467,459 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop cập nhật không thành công, nhưng hiện có phiên bản mới. Truy cập {downloadUrl} và cài đặt thủ công phiên bản mới, sau đó liên hệ bộ phận hỗ trợ hoặc báo cáo về vấn đề này."
+  },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signal Logo"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "Mang quyền riêng tư theo cùng bạn."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "Hãy là chính mình trong từng tin nhắn."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "Liên kết tài khoản của bạn"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "Tùy chọn khác"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal là một tổ chức phi lợi nhuận"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "Điều khoản và Chính sách bảo mật"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "Tùy chọn khác"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "Tạo tài khoản mới"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "Tạo tài khoản Signal mới bằng số điện thoại của bạn."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal Logo"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Trở lại"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Số điện thoại"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Nhập số điện thoại của bạn để xác minh tài khoản."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Có thể có cước của nhà mạng."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Vui lòng thử lại trong {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "Chọn Mã quốc gia"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Số điện thoại"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Số điện thoại của bạn ở trên đã chính xác chưa?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Sửa số"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Có"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Xác minh bạn là người thật để tiếp tục"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Để hạn chế spam trên Signal, vui lòng thực hiện xác minh. Sau khi xác minh, bạn có thể tiếp tục đăng ký."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Thử xác minh lại"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Xác minh trong trình duyệt"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Xác minh trong {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Cần xác minh thêm"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Vui lòng hoàn thành thêm một mã captcha nữa để tiếp tục đăng ký."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Thử xác minh lại"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Thử lại sau"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Hiện không thể hoàn tất xác minh."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Thử lại trong {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Lỗi xác minh"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Hãy thử xác minh lại để tiếp tục đăng ký."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Thử lại"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Mã Xác nhận"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Điền mã xác minh được gửi đến {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Gửi lại Mã"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Gửi lại Mã trong {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Gọi tôi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Gọi tôi trong {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Sai số điện thoại?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Bạn gặp vấn đề khi đăng ký?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Mã không đúng"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Mã bạn nhập không đúng. Vui lòng kiểm tra lại mã 6 chữ số và thử lại."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Mã không hợp lệ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Mã bạn nhập không hợp lệ. Vui lòng gửi lại mã và thử lại."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Gửi lại Mã"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Sửa số"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "Không thể gửi tin nhắn SMS"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Chúng tôi không thể gửi cho bạn mã xác minh thông qua tin nhắn SMS. Thử nhận mã của bạn qua cuộc gọi thoại."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Cuộc gọi thoại"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Thử lại sau"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Bạn đã thử nhập mã quá nhiều lần. Thử lại trong {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Đã thử quá nhiều lần"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Bạn đã thử nhập mã quá nhiều lần. Vui lòng gửi lại mã và thử lại."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Gửi lại Mã"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Sửa số"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Không thể gọi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Chúng tôi không thể gọi đến số điện thoại bạn đã nhập. Đảm bảo số điện thoại đúng và thử lại."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Không thể gửi mã"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Không thể gửi mã xác minh đến số điện thoại bạn đã nhập. Đảm bảo bạn nhập đúng số, hoặc thử một số khác."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Thử lại sau"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Đã xảy ra lỗi và không thể gửi mã xác minh. Thử lại trong {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "Bạn gặp vấn đề khi đăng ký?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "Đảm bảo là điện thoại của bạn có tín hiệu di động để nhận tin nhắn SMS hoặc cuộc gọi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "Xác nhận bạn nhận được cuộc gọi vào số điện thoại"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "Kiểm tra rằng bạn đã nhập đúng số điện thoại"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "Nếu bạn vẫn không thể đăng ký, hãy làm theo <troubleshootingLink>các bước giải quyết vấn đề sau</troubleshootingLink> hoặc <contactSupportLink>Liên hệ bộ phận Hỗ trợ</contactSupportLink>."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Thiết lập hồ sơ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Các hồ sơ sẽ hiển thị với những người bạn nhắn tin, với các liên hệ, và các nhóm."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Thêm ảnh"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Tên (bắt buộc)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Họ (không bắt buộc)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Ai có thể tìm tôi bằng số điện thoại"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Thay đổi"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Xong"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Hình đại diện của bạn"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Nhập mã PIN của bạn"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Nhập mã PIN bạn đã tạo cho tài khoản. Mã này khác với mã xác minh SMS của bạn. <needHelp>Cần trợ giúp?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Nhập mã PIN của bạn"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "Mã PIN không chính xác"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, other {Sai mã PIN. Còn {triesRemaining,number} lần thử.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, other {Còn {triesRemaining,number} lần thử.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Cần hỗ trợ?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "Mã pin của bạn là một mã có 4+ ký tự bạn đã tạo, có thể là dãy số hoặc có cả số và chữ cái. Nếu bạn không nhớ mã PIN của mình, bạn có thể tạo một mã mới. Bạn có thể đăng ký và sử dụng tài khoản của mình nhưng sẽ không còn các cài đặt đã lưu như thông tin hồ sơ. <learnMore>Tìm hiểu thêm</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "Mã pin của bạn là một mã có 4+ ký tự bạn đã tạo, có thể là dãy số hoặc có cả số và chữ cái. Nếu bạn không nhớ được mã PIN, bạn cần chờ 7 ngày để đăng ký lại tài khoản của mình. <learnMore>Tìm hiểu thêm</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Bỏ qua và Tạo PIN mới"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Liên lạc Hỗ trợ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "Mã PIN không chính xác"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, other {Bạn còn {triesRemaining,number} lần thử. Nếu bạn hết lần thử, bạn có thể tạo mã PIN mới. Bạn có thể đăng ký và sử dụng tài khoản nhưng bạn sẽ mất một số cài đặt đã được lưu như thông tin người dùng. <learnMore>Tìm hiểu thêm</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, other {Bạn còn {triesRemaining,number} lần thử. Nếu hết số lần thử, tài khoản của bạn sẽ bị khóa trong 7 ngày. Sau 7 ngày không hoạt động, bạn có thể đăng ký lại mà không cần mã PIN. Tất cả nội dung sẽ bị xóa. <learnMore>Tìm hiểu thêm</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "Mã PIN không chính xác"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "Bạn đã hết số lần đoán mã PIN, nhưng bạn vẫn có thể truy cập tài khoản Signal của mình bằng cách tạo một mã PIN mới. Để đảm bảo bảo mật và tính riêng tư, tài khoản mới của bạn sẽ được khôi phục nhưng thông tin hồ sơ và cài đặt thì không."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Tạo PIN mới"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Tìm hiểu thêm về mã PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Mở menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Bỏ qua mã PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Bỏ qua điền PIN?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "Nếu bạn không nhớ mã PIN của mình, bạn có thể tạo một mã mới. Bạn có thể đăng ký và sử dụng tài khoản của mình nhưng sẽ không còn các cài đặt đã lưu như thông tin hồ sơ. <learnMore>Tìm hiểu thêm</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Bỏ qua và Tạo PIN mới"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Hủy"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Tạo mã PIN của bạn"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "Mã PIN có thể giúp bạn khôi phục tài khoản và giúp mã hóa thông tin của bạn với Signal. <learnMore>Tìm hiểu thêm</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Tạo mã PIN của bạn"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "Mã PIN phải có tối thiểu 4 ký tự"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Mở menu"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "Tìm Hiểu Thêm về Mã PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Tắt PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Cảnh báo"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "Nếu tắt mã PIN, bạn sẽ mất toàn bộ dữ liệu khi bạn đăng ký lại Signal. Bạn không thể bật Khóa đăng ký khi mã PIN đang tắt."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Tắt PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Về Mã PIN của Signal"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "Mã PIN giúp thông tin trên Signal của bạn được mã hóa để bạn là người duy nhất có thể truy cập. Hồ sơ, các cài đặt và danh bạ sẽ được khôi phục khi bạn cài đặt lại Signal."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Xác nhận mã PIN của bạn"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Nhập lại mã PIN bạn vừa tạo."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Nhập mã PIN của bạn"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Tài khoản bị khoá."
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Tài khoản của bạn đã bị khóa để đảm bảo sự riêng tư và bảo mật. Sau 7 ngày không sử dụng tài khoản, bạn có thể đăng ký lại số điện thoại này mà không cần mã PIN. Tuy nhiên, toàn bộ dữ liệu sẽ bị xóa."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Sử dụng một số khác"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Tìm hiểu về tài khoản bị khóa"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Yêu cầu Cập nhật"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Để tiếp tục đăng ký, vui lòng cập nhật phiên bản mới nhất của Signal."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Cập nhật"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Kiểm tra kết nối của bạn"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Để tiếp tục, kiểm tra kết nối Internet của máy tính của bạn và thử lại."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Không thể hoàn tất đăng ký"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Đã xảy ra lỗi và không thể hoàn tất quá trình đăng ký. Nếu vẫn gặp vấn đề này, vui lòng liên hệ với bộ phận hỗ trợ."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Thử lại"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Liên hệ hỗ trợ"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal không thể đóng",
@@ -6305,6 +8056,12 @@
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "Bật \"Signal\""
   },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "Cho phép Signal truy cập microphone"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "Cho phép Signal truy cập camera"
+  },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Đến mục cài đặt"
   },
@@ -6337,6 +8094,9 @@
   },
   "icu:MyStories__delete": {
     "messageformat": "Xóa story này? Story cũng sẽ được xóa với tất cả những người đã nhận nó."
+  },
+  "icu:MyStories__delete-group-story-for-me": {
+    "messageformat": "Xóa story này? Story sẽ chỉ được xóa ở phía bạn vì nhóm đã kết thúc."
   },
   "icu:payment-event-notification-message-you-label": {
     "messageformat": "Bạn đã gửi một khoản thanh toán cho {receiver}"
@@ -6371,6 +8131,9 @@
   "icu:MessageRequestResponseNotification__Message--Accepted": {
     "messageformat": "Bạn đã chấp nhận yêu cầu gửi tin nhắn"
   },
+  "icu:MessageRequestResponseNotification__Message--Accepted-Contact-Title": {
+    "messageformat": "Bạn đã chấp nhận yêu cầu gửi tin nhắn của {userProfileName}"
+  },
   "icu:MessageRequestResponseNotification__Message--Reported": {
     "messageformat": "Đã báo cáo là spam"
   },
@@ -6386,8 +8149,8 @@
   "icu:MessageRequestResponseNotification__Message--Unblocked--Group": {
     "messageformat": "Bạn đã bỏ chặn nhóm"
   },
-  "icu:MessageRequestResponseNotification__Button--Options": {
-    "messageformat": "Tùy chọn"
+  "icu:MessageRequestResponseNotification__Button--block-or-report": {
+    "messageformat": "Chặn hoặc báo cáo…"
   },
   "icu:MessageRequestResponseNotification__Button--LearnMore": {
     "messageformat": "Tìm hiểu thêm"
@@ -6409,15 +8172,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Các liên hệ của bạn có thể thấy tên và ảnh của bạn, và có thể thấy các bài đăng lên \"Story của tôi\" trừ khi bạn ẩn story với các liên hệ"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Việc xóa được đồng bộ trên các thiết bị của bạn"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Khi bạn xóa tin nhắn hoặc cuộc trò chuyện, chúng sẽ được xóa trên tất cả thiết bị của bạn."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Đã hiểu"
   },
   "icu:Stories__title": {
     "messageformat": "Các Story"
@@ -6560,8 +8314,8 @@
   "icu:StoriesSettings__view-receipts--label": {
     "messageformat": "Thông báo Đã xem"
   },
-  "icu:StoriesSettings__view-receipts--description": {
-    "messageformat": "Để thay đổi cài đặt này, hãy mở ứng dụng Signal trên thiết bị di động của bạn và điều hướng đến Cài đặt -> Trò chuyện"
+  "icu:StoriesSettings__view-receipts--new-description": {
+    "messageformat": "Cho bạn biết khi story được xem. Khi tắt, bạn sẽ không biết khi người khác xem story của bạn."
   },
   "icu:GroupStorySettingsModal__members_title": {
     "messageformat": "Ai có thể xem story này"
@@ -6688,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Tải Tập tin đính kèm"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Các thao tác khác"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Bật thông báo đã xem để biết ai đã xem story của bạn. Hãy mở ứng dụng Signal trên thiết bị di động của bạn và điều hướng đến Cài đặt > Story."
@@ -6848,11 +8605,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "Menu chuột phải"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "Tên người dùng"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "Tên người dùng"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "Tên người dùng luôn được ghép với một dãy số."
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "Chữ số trong tên người dùng"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "Tìm hiểu thêm"
@@ -6951,6 +8714,75 @@
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "Bỏ qua"
   },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "Xác minh mã PIN Signal của bạn"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "Thỉnh thoảng chúng tôi sẽ yêu cầu bạn nhập lại mã PIN để giúp bạn ghi nhớ."
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "Xác minh"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "Để sau"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "Nhập mã PIN Signal của bạn"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "Để giúp bạn nhớ mã PIN của mình, chúng tôi sẽ yêu cầu bạn nhập lại mã định kỳ. Chúng tôi sẽ dần hỏi ít hơn."
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "Nhập mã PIN của bạn"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "Mã PIN không chính xác. Thử lại"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "Quên mã PIN"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "Xác nhận"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "Mã PIN đúng. Chúng tôi sẽ nhắc bạn lại sau."
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "Đổi mã PIN Signal"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "Tạo mã PIN Signal"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "Bạn có thể thay đổi mã PIN của bạn với điều kiện thiết bị được đăng ký. <learnMoreLink>Tìm hiểu thêm</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "Mã PIN giúp thông tin trên Signal được mã hóa để bạn là người duy nhất có thể truy cập. Hồ sơ, các cài đặt và danh bạ sẽ được khôi phục khi bạn cài đặt lại Signal. Bạn không cần điền PIN để mở ứng dụng. <learnMoreLink>Tìm hiểu thêm</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "Xác nhận mã PIN Signal"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "Nhập mã PIN bạn vừa tạo."
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "Nhập mã PIN mới"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "Xác nhận mã PIN"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "Tiếp tục"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "Xác nhận"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "Đã tạo mã PIN mới."
+  },
   "icu:UnsupportedOSWarningDialog__body": {
     "messageformat": "Signal desktop sẽ sớm không còn hỗ trợ phiên bản hiện tại của hệ điều hành {OS} trên máy tính bạn. Để có thể tiếp tục sử dụng Signal, cập nhật phiên bản hệ điều hành trên máy tính bạn trước {expirationDate}. <learnMoreLink>Tìm hiểu thêm</learnMoreLink>"
   },
@@ -6964,16 +8796,13 @@
     "messageformat": "Đã chỉnh sửa"
   },
   "icu:MessageMetadata__pinned": {
-    "messageformat": "Pinned"
+    "messageformat": "Đã ghim"
   },
   "icu:DraftGifMessageSendModal__Title": {
     "messageformat": "Thêm vào một tin nhắn"
   },
   "icu:DraftGifMessageSendModal__SendButtonLabel": {
     "messageformat": "Gửi"
-  },
-  "icu:DraftGifMessageSendModal__CancelButtonLabel": {
-    "messageformat": "Hủy"
   },
   "icu:EditHistoryMessagesModal__title": {
     "messageformat": "Lịch sử chỉnh sửa"
@@ -7143,9 +8972,6 @@
   "icu:CallLinkDetails__DeleteLinkModal__Body": {
     "messageformat": "Đường dẫn này sẽ không còn hoạt động với bất kỳ ai."
   },
-  "icu:CallLinkDetails__DeleteLinkModal__Cancel": {
-    "messageformat": "Hủy"
-  },
   "icu:CallLinkDetails__DeleteLinkModal__Delete": {
     "messageformat": "Xóa"
   },
@@ -7173,12 +8999,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "Từ chối"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "Tắt"
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "Bật"
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "Thêm tên cuộc gọi"
   },
@@ -7200,13 +9020,16 @@
   "icu:ProfileNameWarningModal__description--direct": {
     "messageformat": "Tên hồ sơ trên Signal được chọn bởi chủ tài khoản:"
   },
-  "icu:ProfileNameWarningModal__list--item1--direct": {
-    "messageformat": "Tên hồ sơ chưa được xác minh"
+  "icu:ProfileNameWarningModal__warning--signal-cant-verify": {
+    "messageformat": "Signal không thể xác minh tên và ảnh"
   },
-  "icu:ProfileNameWarningModal__list--item2--direct": {
+  "icu:ProfileNameWarningModal__warning--signal-wont-contact": {
+    "messageformat": "Signal sẽ không bao giờ nhắn tin yêu cầu bạn cung cấp mã đăng ký, mã PIN hoặc mã khóa khôi phục"
+  },
+  "icu:ProfileNameWarningModal__warning--be-cautious": {
     "messageformat": "Hãy cẩn trọng với các tài khoản mạo danh"
   },
-  "icu:ProfileNameWarningModal__list--item3--direct": {
+  "icu:ProfileNameWarningModal__warning--dont-share-info": {
     "messageformat": "Không chia sẻ thông tin cá nhân với người bạn không quen biết"
   },
   "icu:ProfileNameWarningModal__description--group": {
@@ -7224,14 +9047,47 @@
   "icu:SaveMultiDialog__title": {
     "messageformat": "Lưu tập tin đính kèm"
   },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "Tin nhắn"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "Tin nhắn"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "Thêm vào một nhóm"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "Biệt danh"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "Ghi chú"
+  },
+  "icu:email-v2": {
+    "messageformat": "Email"
+  },
+  "icu:home-v2": {
+    "messageformat": "Nhà"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "Di động"
+  },
+  "icu:work-v2": {
+    "messageformat": "Công việc"
+  },
+  "icu:phone-v2": {
+    "messageformat": "Số điện thoại"
+  },
+  "icu:address-v2": {
+    "messageformat": "Địa chỉ"
+  },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Có gì mới"
   },
-  "icu:PreferencesDonations__title": {
-    "messageformat": "Quyền riêng tư được đặt trên Lợi nhuận"
+  "icu:PreferencesDonations__title-v2": {
+    "messageformat": "Tự hào là một tổ chức phi lợi nhuận"
   },
-  "icu:PreferencesDonations__description": {
-    "messageformat": "Nền tảng nhắn tin riêng tư, được tài trợ bởi chính bạn. Không quảng cáo, không trình theo dấu, không theo dõi. Ủng hộ ngay để hỗ trợ Signal. <readMoreLink>Đọc thêm</readMoreLink>"
+  "icu:PreferencesDonations__description-v2": {
+    "messageformat": "Ủng hộ để hỗ trợ cho nền tảng nhắn tin riêng tư. Giúp Signal duy trì trạng thái độc lập, không quảng cáo. <readMoreLink>Đọc thêm</readMoreLink>"
   },
   "icu:PreferencesDonations__donate-button": {
     "messageformat": "Ủng hộ"
@@ -7254,8 +9110,20 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Thông tin của bạn là riêng tư"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal không thu thập hay lưu trữ thông tin cá nhân của bạn khi bạn gửi khoản ủng hộ.</paragraph><paragraph>Chúng tôi sử dụng Stripe làm hệ thống xử lý thanh toán để nhận các khoản ủng hộ. Chúng tôi không truy cập, lưu trữ, hoặc lưu bất kỳ thông tin nào bạn cung cấp cho phía hệ thống.</paragraph><paragraph>Signal không và không thể liên kết thông tin thanh toán với tài khoản Signal của bạn.</paragraph><paragraph>Cảm ơn sự đóng góp của bạn!</paragraph>"
+  "icu:PreferencesDonations__privacy-modal-intro": {
+    "messageformat": "Là một tổ chức phi lợi nhuận độc lập, Signal cam kết cung cấp dịch vụ nhắn tin và cuộc gọi riêng tư. Không quảng cáo, không trình theo dấu, không theo dõi. Ủng hộ ngay hôm nay để hỗ trợ Signal."
+  },
+  "icu:PreferencesDonations__privacy-modal-list-1": {
+    "messageformat": "Nhận huy hiệu (không bắt buộc) trên hồ sơ của bạn khi bạn ủng hộ"
+  },
+  "icu:PreferencesDonations__privacy-modal-list-2": {
+    "messageformat": "Quyền riêng tư của bạn là sứ mệnh của chúng tôi"
+  },
+  "icu:PreferencesDonations__privacy-modal-list-3": {
+    "messageformat": "Signal là một tổ chức phi lợi nhuận."
+  },
+  "icu:PreferencesDonations__privacy-modal-icon-accessibility-label": {
+    "messageformat": "Biểu tượng trái tim theo phong cách của logo Signal"
   },
   "icu:PreferencesDonations__privacy-modal-ok": {
     "messageformat": "OK"
@@ -7347,6 +9215,15 @@
   "icu:DonateFlow__discard-dialog-remove-info": {
     "messageformat": "Xóa thông tin"
   },
+  "icu:DonateFlow__discard-paypal-dialog-body": {
+    "messageformat": "Thao tác rời đi sẽ hủy khoản ủng hộ của bạn."
+  },
+  "icu:DonateFlow__discard-paypal-dialog-discard": {
+    "messageformat": "Rời"
+  },
+  "icu:DonateFlow__discard-paypal-dialog-cancel": {
+    "messageformat": "Ở lại trang"
+  },
   "icu:DonateFlow__continue": {
     "messageformat": "Tiếp tục"
   },
@@ -7365,8 +9242,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "Một lần"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "Cảm ơn bạn đã hỗ trợ Signal. Đóng góp của bạn giúp duy trì sứ mệnh bảo vệ việc tự biểu đạt và cung cấp nền tảng giao tiếp bảo mật cho hàng triệu người trên thế giới, thông qua công nghệ mã nguồn mở hướng tới quyền riêng tư. Nếu bạn là một cư dân của Hoa Kỳ, vui lòng giữ biên lai này cho hồ sơ thuế. Signal Technology Foundation là một tổ chức phi lợi nhuận được miễn trừ nghĩa vụ thuế ở Hoa Kỳ theo mục 501c3 của Internal Revenue Code. ID Thuế Liên bang của chúng tôi là 82-4506840."
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Cảm ơn bạn đã hỗ trợ Signal. Đóng góp của bạn giúp duy trì sứ mệnh bảo vệ việc tự biểu đạt và cung cấp nền tảng giao tiếp bảo mật cho hàng triệu người trên thế giới, thông qua công nghệ mã nguồn mở hướng tới quyền riêng tư. Nếu bạn là một cư dân của Hoa Kỳ, vui lòng giữ biên lai này cho hồ sơ thuế. Signal Technology Foundation là một tổ chức phi lợi nhuận được miễn trừ nghĩa vụ thuế ở Hoa Kỳ theo mục 501c3 của Internal Revenue Code. ID Thuế Liên bang của chúng tôi là 82-4506840. Signal không cung cấp bất kỳ hàng hóa hoặc dịch vụ nào để đổi lấy khoản đóng góp này."
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "Ủng Hộ Ngay"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Bạn đang ngoại tuyến. Vui lòng kết nối internet để hoàn tất khoản ủng hộ."
@@ -7392,6 +9272,15 @@
   "icu:Donations__Toast__ConfirmationNeeded": {
     "messageformat": "Bạn có một khoản ủng hộ đang tiến hành cần được xác nhận."
   },
+  "icu:Donations__Toast__PaypalConfirmationNeeded": {
+    "messageformat": "Bạn có một khoản ủng hộ đang tiến hành cần được xác nhận."
+  },
+  "icu:Donations__Toast__PaypalCanceled": {
+    "messageformat": "Đã hủy khoản ủng hộ qua PayPal"
+  },
+  "icu:Donations__Toast__PaypalError": {
+    "messageformat": "Có lỗi khi xử lý khoản ủng hộ qua PayPal. Bạn chưa bị trừ tiền."
+  },
   "icu:Donations__BadgeApplicationFailed__Title": {
     "messageformat": "Bạn đã ủng hộ thành công, nhưng chúng tôi không thể cập nhật cài đặt huy hiệu của bạn"
   },
@@ -7407,11 +9296,41 @@
   "icu:Donations__DonationInterrupted__RetryButton": {
     "messageformat": "Thử lại"
   },
+  "icu:Donations__PaymentMethod": {
+    "messageformat": "Phương thức Thanh toán"
+  },
   "icu:Donations__PaymentMethodDeclined": {
     "messageformat": "Phương thức thanh toán bị từ chối"
   },
   "icu:Donations__PaymentMethodDeclined__Description": {
     "messageformat": "Hãy thử một phương thức thanh toán khác hoặc liên hệ với ngân hàng của bạn để biết thêm thông tin."
+  },
+  "icu:DonateFlow__PaymentCardIcon__AccessibilityLabel": {
+    "messageformat": "Biểu tượng thẻ thanh toán"
+  },
+  "icu:DonateFlow__CreditOrDebitCard": {
+    "messageformat": "Thẻ tín dụng hoặc ghi nợ"
+  },
+  "icu:DonateFlow__Paypal__AccessibilityLabel": {
+    "messageformat": "PayPal"
+  },
+  "icu:DonateFlow__Paypal__Cancel": {
+    "messageformat": "Hủy"
+  },
+  "icu:DonateFlow__Paypal__CompleteDonation": {
+    "messageformat": "Hoàn tất Ủng hộ"
+  },
+  "icu:Donations__PaypalCanceled": {
+    "messageformat": "Đã hủy khoản ủng hộ qua PayPal"
+  },
+  "icu:Donations__PaypalCanceled__Description": {
+    "messageformat": "Bạn chưa bị trừ tiền. Hãy thử lại hoặc sử dụng phương thức thanh toán khác."
+  },
+  "icu:Donations__PaypalError": {
+    "messageformat": "Có lỗi khi xử lý khoản ủng hộ qua PayPal"
+  },
+  "icu:Donations__PaypalError__Description": {
+    "messageformat": "Bạn chưa bị trừ tiền. Hãy thử lại hoặc sử dụng phương thức thanh toán khác."
   },
   "icu:Donations__Failed3dsValidation": {
     "messageformat": "Xác minh không thành công"
@@ -7473,89 +9392,143 @@
   "icu:Donations__badge-modal--help-text": {
     "messageformat": "Bạn có thể điều chỉnh cài đặt này trên thiết bị di động ở mục Cài đặt → Ủng hộ Signal → Huy hiệu"
   },
-  "icu:CallQualitySurvey__CloseButton__AccessibilityLabel": {
-    "messageformat": "Close"
-  },
-  "icu:CallQualitySurvey__BackButton__AccessibilityLabel": {
-    "messageformat": "Back"
-  },
   "icu:CallQualitySurvey__HowWasYourCall__PageTitle": {
-    "messageformat": "How was your call?"
+    "messageformat": "Cuộc gọi của bạn thế nào?"
   },
   "icu:CallQualitySurvey__HowWasYourCall__PageDescription": {
-    "messageformat": "This helps us improve calls in Signal. No personally identifiable information will be stored."
+    "messageformat": "Điều này giúp chúng tôi cải thiện chất lượng cuộc gọi Signal. Chúng tôi sẽ không lưu thông tin thông tin nhận dạng cá nhân."
   },
   "icu:CallQualitySurvey__HowWasYourCall__Response__HadIssues": {
-    "messageformat": "Had issues"
+    "messageformat": "Gặp vấn đề"
   },
   "icu:CallQualitySurvey__HowWasYourCall__Response__Great": {
-    "messageformat": "Great"
+    "messageformat": "Tuyệt vời"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__PageTitle": {
-    "messageformat": "What issues did you have?"
+    "messageformat": "Bạn đã gặp vấn đề gì?"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__IssuesList__Heading": {
-    "messageformat": "Select all that apply"
+    "messageformat": "Chọn tất cả lựa chọn phù hợp"
   },
   "icu:CallQualitySurvey__Issue--AUDIO": {
-    "messageformat": "Audio issue"
+    "messageformat": "Vấn đề âm thanh"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_STUTTERING": {
-    "messageformat": "Audio stuttering"
+    "messageformat": "Lặp âm thanh"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_LOCAL_ECHO": {
-    "messageformat": "I heard echo"
+    "messageformat": "Tôi nghe tiếng vọng"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_REMOTE_ECHO": {
-    "messageformat": "Others heard echo"
+    "messageformat": "Mọi người nghe tiếng vọng"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_DROP": {
-    "messageformat": "Audio cut out"
+    "messageformat": "Âm thanh bị cắt"
   },
   "icu:CallQualitySurvey__Issue--VIDEO": {
-    "messageformat": "Video issue"
+    "messageformat": "Vấn đề về video"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_NO_CAMERA": {
-    "messageformat": "Camera didn't work"
+    "messageformat": "Camera không hoạt động"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_LOW_QUALITY": {
-    "messageformat": "Poor video quality"
+    "messageformat": "Chất lượng video kém"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_LOW_RESOLUTION": {
-    "messageformat": "Low resolution"
+    "messageformat": "Độ phân giải thấp"
   },
   "icu:CallQualitySurvey__Issue--CALL_DROPPED": {
-    "messageformat": "Call dropped"
+    "messageformat": "Cuộc gọi bị ngắt"
   },
   "icu:CallQualitySurvey__Issue--OTHER": {
-    "messageformat": "Something else"
+    "messageformat": "Khác"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__AccessibilityLabel": {
-    "messageformat": "Issues description"
+    "messageformat": "Mô tả vấn đề"
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__Placeholder": {
+    "messageformat": "Mô tả vấn đề của bạn"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__HelpText": {
-    "messageformat": "Please include any details relevant to the issue. Anything you share here will be kept private and will only be used to help improve calls in Signal."
+    "messageformat": "Vui lòng cung cấp mọi thông tin liên quan đến vấn đề. Mọi thông tin bạn chia sẻ ở đây sẽ được bảo mật và chỉ được sử dụng để tăng chất lượng cuộc gọi Signal."
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__ErrorText": {
+    "messageformat": "Vui lòng mô tả vấn đề của bạn"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__ContinueButton": {
-    "messageformat": "Continue"
+    "messageformat": "Tiếp tục"
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__ContinueButton__DisabledTooltip": {
+    "messageformat": "Chọn để tiếp tục"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__PageTitle": {
-    "messageformat": "Help us improve"
+    "messageformat": "Giúp chúng tôi cải thiện"
   },
-  "icu:CallQualitySurvey__ConfirmSubmission__PageDescription": {
-    "messageformat": "This helps us learn more about calls and what is working or not working. You can view your debug log before submitting."
+  "icu:CallQualitySurvey__ConfirmSubmission__PageDescriptionWithDiagnosticLink": {
+    "messageformat": "Khi gửi, bạn sẽ chia sẻ phản hồi cùng <diagnosticInfoLink>thông tin chẩn đoán về cuộc gọi của bạn</diagnosticInfoLink>. Bạn có thể chia sẻ (không bắt buộc) nhật ký gỡ lỗi để giúp chúng tôi tăng chất lượng cuộc gọi."
   },
   "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__Label": {
-    "messageformat": "Share debug log"
+    "messageformat": "Chia sẻ nhật ký gỡ lỗi"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__ViewButton": {
-    "messageformat": "View"
+    "messageformat": "Xem"
   },
-  "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__HelpText": {
-    "messageformat": "Debug logs contain low level app information and do not reveal any of your message contents."
+  "icu:CallQualitySurvey__ConfirmSubmission__PrivacyNote": {
+    "messageformat": "Thông tin được chia sẻ với chúng tôi chứa thông tin ứng dụng ở mức thấp và không bao gồm nội dung cuộc gọi của bạn."
+  },
+  "icu:CallDiagnosticWindow__title": {
+    "messageformat": "Thông tin chẩn đoán"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__SubmitButton": {
-    "messageformat": "Submit"
+    "messageformat": "Gửi"
+  },
+  "icu:CallQualitySurvey__SubmissionFailed": {
+    "messageformat": "Không thể gửi khảo sát"
+  },
+  "icu:CallQualitySurvey__SubmissionFailed__Retry": {
+    "messageformat": "Thử lại"
+  },
+  "icu:CallQualitySurvey__SubmissionSuccess": {
+    "messageformat": "Cảm ơn góp ý của bạn!"
+  },
+  "icu:Megaphone__ExpandNarrowSidebar": {
+    "messageformat": "Mở rộng thanh bên để tương tác với biểu tượng loa cầm tay"
+  },
+  "icu:Carousel--Role": {
+    "messageformat": "Thanh chuyển"
+  },
+  "icu:Carousel__Slide--Role": {
+    "messageformat": "Mục"
+  },
+  "icu:MaybeTransferModal__title": {
+    "messageformat": "Bạn muốn chuyển lịch sử tin nhắn của điện thoại sang máy tính này?"
+  },
+  "icu:MaybeTransferModal__description": {
+    "messageformat": "Khi bạn liên kết lại máy tính này, bạn có thể chuyển lịch sử tin nhắn từ điện thoại sang thiết bị này."
+  },
+  "icu:MaybeTransferModal__learnMore": {
+    "messageformat": "Tìm hiểu thêm"
+  },
+  "icu:MaybeTransferModal__replaceHistory": {
+    "messageformat": "Thao tác này sẽ <bold>thay thế</bold> lịch sử tin nhắn trên máy tính này."
+  },
+  "icu:MaybeTransferModal__scanQrCode": {
+    "messageformat": "Bạn sẽ cần liên kết lại bằng cách quét mã QR."
+  },
+  "icu:MaybeTransferModal__media": {
+    "messageformat": "Nếu bạn có gói Sao lưu bảo mật Signal trả phí, tất cả tập tin đa phương tiện của bạn sẽ được chuyển. Nếu không, chỉ có tập tin đa phương tiện trong 45 ngày qua được bao gồm."
+  },
+  "icu:MaybeTransferModal__transfer": {
+    "messageformat": "Truyền tải"
+  },
+  "icu:MaybeTransferModal__dontTransfer": {
+    "messageformat": "Không chuyển"
+  },
+  "icu:DeleteDataAndRelinkConfirmationDialog__title": {
+    "messageformat": "Xóa tất cả dữ liệu ?"
+  },
+  "icu:DeleteDataAndRelinkConfirmationDialog__body": {
+    "messageformat": "Tất cả dữ liệu hiện có trong Signal Desktop sẽ bị xóa. Sau đó, bạn có thể quét mã QR và chuyển lịch sử tin nhắn từ điện thoại của mình."
   },
   "icu:WhatsNew__bugfixes": {
     "messageformat": "Phiên bản này có một số tinh chỉnh và sửa lỗi để giữ cho Signal hoạt động mượt mà.",
@@ -7585,16 +9558,16 @@
     "messageformat": "Các tinh chỉnh, sửa lỗi, và cải thiện hiệu năng. Cảm ơn bạn đã sử dụng Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__7.79-1": {
-    "messageformat": "Chúng tôi đã cập nhật thiết kế của thanh cuộn trên toàn bộ ứng dụng để chúng hiển thị nhất quán hơn."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "Hỗ trợ chia sẻ liên hệ."
   },
-  "icu:WhatsNew__7.79-2": {
-    "messageformat": "Cải thiện định dạng sao chép/dán. Cảm ơn, <brianHarder></brianHarder>!"
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "Cải thiện khả năng xử lý và hiệu suất cho các thiết bị âm thanh được kết nối."
   },
-  "icu:WhatsNew__7.80-1": {
-    "messageformat": "Ra mắt tính năng Hỏi ý kiến! Tính năng này giúp bạn biết các ý kiến của người trong nhóm của mình. Bạn sẽ có thể tạo một cuộc Hỏi ý kiến với các lựa chọn khác nhau, thành viên nhóm có thể bỏ phiếu và xem phản hồi của nhau, và bạn có thể quyết định có cho phép có nhiều bình chọn hay không."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__7.81-1": {
-    "messageformat": "Thư viện đa phương tiện giờ đây có hai tab mới dành cho tin nhắn âm thanh và nội dung xem trước đường dẫn."
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "Giờ đây, bạn có thể thêm bất kỳ nhãn dán nào vào danh sách yêu thích để dễ dàng tìm thấy."
   }
 }

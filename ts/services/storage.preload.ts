@@ -3,10 +3,9 @@
 
 import lodash from 'lodash';
 import pMap from 'p-map';
-import Long from 'long';
 
-import { DataReader, DataWriter } from '../sql/Client.preload.js';
-import * as Bytes from '../Bytes.std.js';
+import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import * as Bytes from '../Bytes.std.ts';
 import {
   getRandomBytes,
   deriveStorageItemKey,
@@ -15,51 +14,56 @@ import {
   decryptProfile,
   deriveMasterKeyFromGroupV1,
   deriveStorageServiceKey,
-} from '../Crypto.node.js';
+} from '../Crypto.node.ts';
 import {
   mergeAccountRecord,
   mergeContactRecord,
   mergeGroupV1Record,
   mergeGroupV2Record,
   mergeStoryDistributionListRecord,
-  mergeStickerPackRecord,
+  mergeInstalledStickerPackRecord,
   toAccountRecord,
   toContactRecord,
   toGroupV1Record,
   toGroupV2Record,
   toNotificationProfileRecord,
   toStoryDistributionListRecord,
-  toStickerPackRecord,
+  toInstalledStickerPackRecord,
   toCallLinkRecord,
   mergeCallLinkRecord,
-  toDefunctOrPendingCallLinkRecord,
   toChatFolderRecord,
+  toDefunctCallLinkRecord,
+  toPendingCallLinkRecord,
   mergeChatFolderRecord,
   mergeNotificationProfileRecord,
-} from './storageRecordOps.preload.js';
-import type { MergeResultType } from './storageRecordOps.preload.js';
-import { MAX_READ_KEYS } from './storageConstants.std.js';
-import type { ConversationModel } from '../models/conversations.preload.js';
-import { strictAssert } from '../util/assert.std.js';
-import { drop } from '../util/drop.std.js';
-import { dropNull } from '../util/dropNull.std.js';
-import * as durations from '../util/durations/index.std.js';
-import { BackOff } from '../util/BackOff.std.js';
-import { storageJobQueue } from '../util/JobQueue.std.js';
-import { sleep } from '../util/sleep.std.js';
-import { isMoreRecentThan, isOlderThan } from '../util/timestamp.std.js';
-import { map, filter } from '../util/iterables.std.js';
-import { getMessageQueueTime } from '../util/getMessageQueueTime.dom.js';
-import { ourProfileKeyService } from './ourProfileKey.std.js';
+  mergeFavoriteStickerRecord,
+  toFavoriteStickerPackRecord,
+  toHiddenStickerPackRecord,
+  mergeHiddenStickerPackRecord,
+} from './storageRecordOps.preload.ts';
+import type { MergeResultType } from './storageRecordOps.preload.ts';
+import { MAX_READ_KEYS } from './storageConstants.std.ts';
+import type { ConversationModel } from '../models/conversations.preload.ts';
+import { strictAssert } from '../util/assert.std.ts';
+import { drop } from '../util/drop.std.ts';
+import { dropNull } from '../util/dropNull.std.ts';
+import * as durations from '../util/durations/index.std.ts';
+import { BackOff } from '../util/BackOff.std.ts';
+import { storageJobQueue } from '../util/JobQueue.std.ts';
+import { sleep } from '../util/sleep.std.ts';
+import { isMoreRecentThan, isOlderThan } from '../util/timestamp.std.ts';
+import { map, filter } from '../util/iterables.std.ts';
+import { getMessageQueueTime } from '../util/getMessageQueueTime.dom.ts';
+import { ourProfileKeyService } from './ourProfileKey.std.ts';
 import {
   ConversationTypes,
   isDirectConversation,
   typeofConversation,
-} from '../util/whatTypeOfConversation.dom.js';
-import { SignalService as Proto } from '../protobuf/index.std.js';
-import { createLogger } from '../logging/log.std.js';
-import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.js';
-import * as Errors from '../types/errors.std.js';
+} from '../util/whatTypeOfConversation.dom.ts';
+import { SignalService as Proto } from '../protobuf/index.std.ts';
+import { createLogger } from '../logging/log.std.ts';
+import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
+import * as Errors from '../types/errors.std.ts';
 import type {
   ExtendedStorageID,
   RemoteRecord,
@@ -70,47 +74,60 @@ import {
   getStorageCredentials,
   getStorageManifest,
   getStorageRecords,
-} from '../textsecure/WebAPI.preload.js';
-import { MessageSender } from '../textsecure/SendMessage.preload.js';
+} from '../textsecure/WebAPI.preload.ts';
+import { MessageSender } from '../textsecure/SendMessage.preload.ts';
 import type {
   StoryDistributionWithMembersType,
   StorageServiceFieldsType,
   StickerPackType,
   UninstalledStickerPackType,
-} from '../sql/Interface.std.js';
-import { MY_STORY_ID } from '../types/Stories.std.js';
-import { isNotNil } from '../util/isNotNil.std.js';
-import { isSignalConversation } from '../util/isSignalConversation.dom.js';
+} from '../sql/Interface.std.ts';
+import { MY_STORY_ID } from '../types/Stories.std.ts';
+import { isNotNil } from '../util/isNotNil.std.ts';
+import { isSignalConversation } from '../util/isSignalConversation.dom.ts';
 import {
   redactExtendedStorageID,
   redactStorageID,
-} from '../util/privacy.node.js';
+} from '../util/privacy.node.ts';
 import type {
   CallLinkRecord,
   DefunctCallLinkType,
   PendingCallLinkType,
-} from '../types/CallLink.std.js';
+} from '../types/CallLink.std.ts';
 import {
   callLinkFromRecord,
   getRoomIdFromRootKeyString,
-} from '../util/callLinksRingrtc.node.js';
-import { fromPniUuidBytesOrUntaggedString } from '../util/ServiceId.node.js';
-import { isDone as isRegistrationDone } from '../util/registration.preload.js';
-import { callLinkRefreshJobQueue } from '../jobs/callLinkRefreshJobQueue.preload.js';
-import { isMockEnvironment } from '../environment.std.js';
-import { validateConversation } from '../util/validateConversation.dom.js';
-import type { ChatFolder } from '../types/ChatFolder.std.js';
-import { isCurrentAllChatFolder } from '../types/CurrentChatFolders.std.js';
-import type { NotificationProfileType } from '../types/NotificationProfile.std.js';
-import { itemStorage } from '../textsecure/Storage.preload.js';
+} from '../util/callLinksRingrtc.node.ts';
+import { fromPniUuidBytesOrUntaggedString } from '../util/ServiceId.node.ts';
+import { isDone as isRegistrationDone } from '../util/registration.preload.ts';
+import { callLinkRefreshJobQueue } from '../jobs/callLinkRefreshJobQueue.preload.ts';
+import { isMockEnvironment } from '../environment.std.ts';
+import { validateConversation } from '../util/validateConversation.dom.ts';
+import type { ChatFolder } from '../types/ChatFolder.std.ts';
+import { isCurrentAllChatFolder } from '../types/CurrentChatFolders.std.ts';
+import type { NotificationProfileType } from '../types/NotificationProfile.std.ts';
+import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { toNumber } from '../util/toNumber.std.ts';
+import type {
+  FavoriteStickerType,
+  HiddenStickerPackType,
+} from '../types/Stickers.preload.ts';
+import { redactPackId } from '../util/Stickers.std.ts';
 
 const { debounce, isNumber, chunk } = lodash;
 
 const log = createLogger('storage');
 
-type IManifestRecordIdentifier = Proto.ManifestRecord.IIdentifier;
+type IManifestRecordIdentifier = Proto.ManifestRecord.Identifier.Params;
 
 const { getItemById } = DataReader;
+
+class CannotDecryptError extends Error {
+  constructor(reason: string) {
+    super(reason);
+    this.name = 'CannotDecryptError';
+  }
+}
 
 const {
   eraseStorageServiceState,
@@ -122,6 +139,7 @@ const {
 const uploadBucket: Array<number> = [];
 
 const ITEM_TYPE = Proto.ManifestRecord.Identifier.Type;
+const RECORD_IKM_LENGTH = 32;
 
 // Note: when updating this, update the switch downfile in mergeRecord()
 const validRecordTypes = new Set([
@@ -135,6 +153,8 @@ const validRecordTypes = new Set([
   ITEM_TYPE.CALL_LINK,
   ITEM_TYPE.CHAT_FOLDER,
   ITEM_TYPE.NOTIFICATION_PROFILE,
+  ITEM_TYPE.HIDDEN_STICKER_PACK,
+  ITEM_TYPE.FAVORITE_STICKER_PACK,
 ]);
 
 const backOff = new BackOff([
@@ -153,11 +173,9 @@ const conflictBackOff = new BackOff([
 
 function encryptRecord(
   storageID: string | undefined,
-  recordIkm: Uint8Array | undefined,
-  storageRecord: Proto.IStorageRecord
-): Proto.StorageItem {
-  const storageItem = new Proto.StorageItem();
-
+  recordIkm: Uint8Array<ArrayBuffer> | undefined,
+  storageRecord: Proto.StorageRecord.Params
+): Proto.StorageItem.Params {
   const storageKeyBuffer = storageID
     ? Bytes.fromBase64(storageID)
     : generateStorageID();
@@ -174,34 +192,36 @@ function encryptRecord(
   });
 
   const encryptedRecord = encryptProfile(
-    Proto.StorageRecord.encode(storageRecord).finish(),
+    Proto.StorageRecord.encode(storageRecord),
     storageItemKey
   );
 
-  storageItem.key = storageKeyBuffer;
-  storageItem.value = encryptedRecord;
-
-  return storageItem;
+  return {
+    key: storageKeyBuffer,
+    value: encryptedRecord,
+  };
 }
 
-function generateStorageID(): Uint8Array {
+function generateStorageID(): Uint8Array<ArrayBuffer> {
   return getRandomBytes(16);
 }
 
 type GeneratedManifestType = {
   postUploadUpdateFunctions: Array<() => unknown>;
-  recordIkm: Uint8Array | undefined;
-  recordsByID: Map<string, MergeableItemType | RemoteRecord>;
+  recordIkm: Uint8Array<ArrayBuffer> | undefined;
+  recordsByID: Map<string, GeneratedItemType | RemoteRecord>;
   insertKeys: Set<string>;
   deleteKeys: Set<string>;
+  clearAll?: boolean;
 };
 
 async function generateManifest(
   version: number,
-  previousManifest?: Proto.IManifestRecord,
+  previousManifest?: Proto.ManifestRecord,
   isNewManifest = false
 ): Promise<GeneratedManifestType> {
-  log.info(`upload(${version}): generating manifest new=${isNewManifest}`);
+  const logId = `generateManifest(${version})`;
+  log.info(`${logId}: generating manifest new=${isNewManifest}`);
 
   await window.ConversationController.checkForConflicts();
 
@@ -214,7 +234,7 @@ async function generateManifest(
   const postUploadUpdateFunctions: Array<() => unknown> = [];
   const insertKeys = new Set<string>();
   const deleteKeys = new Set<string>();
-  const recordsByID = new Map<string, MergeableItemType | RemoteRecord>();
+  const recordsByID = new Map<string, GeneratedItemType | RemoteRecord>();
 
   function processStorageRecord({
     conversation,
@@ -229,7 +249,7 @@ async function generateManifest(
     currentStorageVersion?: number | null;
     identifierType: Proto.ManifestRecord.Identifier.Type;
     storageNeedsSync: boolean;
-    storageRecord: Proto.IStorageRecord;
+    storageRecord: Proto.StorageRecord.Params;
   }) {
     const currentRedactedID = currentStorageID
       ? redactStorageID(currentStorageID, currentStorageVersion)
@@ -254,13 +274,12 @@ async function generateManifest(
       const newRedactedID = redactStorageID(storageID, version, conversation);
       if (currentStorageID) {
         log.info(
-          `upload(${version}): ` +
-            `updating from=${currentRedactedID} ` +
+          `${logId}: updating from=${currentRedactedID} ` +
             `to=${newRedactedID}`
         );
         deleteKeys.add(currentStorageID);
       } else {
-        log.info(`upload(${version}): adding key=${newRedactedID}`);
+        log.info(`${logId}: adding key=${newRedactedID}`);
       }
     }
 
@@ -270,26 +289,68 @@ async function generateManifest(
     };
   }
 
-  const conversations = window.ConversationController.getAll();
-  for (let i = 0; i < conversations.length; i += 1) {
-    const conversation = conversations[i];
+  const ourConversation =
+    window.ConversationController.getOurConversationOrThrow();
+  const signalConversation =
+    await window.ConversationController.getOrCreateSignalConversation();
 
+  const accountRecord = {
+    record: {
+      account: toAccountRecord({
+        ourConversation,
+        signalConversation,
+        notificationProfileSyncDisabled,
+      }),
+    },
+  };
+
+  const {
+    isNewItem: isAccountRecordNewItem,
+    storageID: accountRecordStorageID,
+  } = processStorageRecord({
+    conversation: ourConversation,
+    currentStorageID: ourConversation.get('storageID'),
+    currentStorageVersion: ourConversation.get('storageVersion'),
+    identifierType: ITEM_TYPE.ACCOUNT,
+    storageNeedsSync: Boolean(
+      ourConversation.get('needsStorageServiceSync') ||
+      signalConversation.get('needsStorageServiceSync')
+    ),
+    storageRecord: accountRecord,
+  });
+
+  if (isAccountRecordNewItem) {
+    postUploadUpdateFunctions.push(() => {
+      ourConversation.set({
+        needsStorageServiceSync: false,
+        storageVersion: version,
+        storageID: accountRecordStorageID,
+      });
+      signalConversation.set({
+        needsStorageServiceSync: false,
+        storageVersion: version,
+        storageID: accountRecordStorageID,
+      });
+      drop(updateConversation(ourConversation.attributes));
+      drop(updateConversation(signalConversation.attributes));
+    });
+  }
+
+  for (const conversation of window.ConversationController.getAll()) {
     let identifierType;
-    let storageRecord;
+    let storageRecord: Proto.StorageRecord.Params | undefined;
 
-    if (isSignalConversation(conversation.attributes)) {
+    const conversationType = typeofConversation(conversation.attributes);
+
+    // Metadata for the Signal (release notes) and self conversation is included in AccountRecord
+    if (
+      isSignalConversation(conversation.attributes) ||
+      conversationType === ConversationTypes.Me
+    ) {
       continue;
     }
 
-    const conversationType = typeofConversation(conversation.attributes);
-    if (conversationType === ConversationTypes.Me) {
-      storageRecord = new Proto.StorageRecord();
-      // eslint-disable-next-line no-await-in-loop
-      storageRecord.account = await toAccountRecord(conversation, {
-        notificationProfileSyncDisabled,
-      });
-      identifierType = ITEM_TYPE.ACCOUNT;
-    } else if (conversationType === ConversationTypes.Direct) {
+    if (conversationType === ConversationTypes.Direct) {
       // Contacts must have UUID
       if (!conversation.getServiceId()) {
         continue;
@@ -322,33 +383,44 @@ async function generateManifest(
           conversation
         );
 
-        log.warn(
-          `generateManifest(${version}): ` +
-            `dropping contact=${recordID} ` +
-            `due to ${dropReason}`
-        );
+        log.warn(`${logId}: dropping contact=${recordID} due to ${dropReason}`);
         conversation.set({ storageID: undefined });
         deleteKeys.add(droppedID);
         continue;
       }
 
-      storageRecord = new Proto.StorageRecord();
-      // eslint-disable-next-line no-await-in-loop
-      storageRecord.contact = await toContactRecord(conversation);
+      storageRecord = {
+        record: {
+          // oxlint-disable-next-line no-await-in-loop
+          contact: await toContactRecord(conversation),
+        },
+      };
       identifierType = ITEM_TYPE.CONTACT;
     } else if (conversationType === ConversationTypes.GroupV2) {
-      storageRecord = new Proto.StorageRecord();
-      storageRecord.groupV2 = toGroupV2Record(conversation);
+      // Group just added via an incoming message, get updates from the server
+      // first before syncing it to storage service.
+      if (conversation.get('needsGroupUpdate') === true) {
+        log.warn(
+          `${logId}: dropping group=${conversation.idForLogging()} until it is updated`
+        );
+        continue;
+      }
+
+      storageRecord = {
+        record: {
+          groupV2: toGroupV2Record(conversation),
+        },
+      };
       identifierType = ITEM_TYPE.GROUPV2;
     } else if (conversationType === ConversationTypes.GroupV1) {
-      storageRecord = new Proto.StorageRecord();
-      storageRecord.groupV1 = toGroupV1Record(conversation);
+      storageRecord = {
+        record: {
+          groupV1: toGroupV1Record(conversation),
+        },
+      };
       identifierType = ITEM_TYPE.GROUPV1;
     } else {
-      log.warn(
-        `upload(${version}): ` +
-          `unknown conversation=${conversation.idForLogging()}`
-      );
+      log.warn(`${logId}: unknown conversation=${conversation.idForLogging()}`);
     }
 
     if (!storageRecord || !identifierType) {
@@ -384,19 +456,23 @@ async function generateManifest(
     storyDistributionLists,
     installedStickerPacks,
     uninstalledStickerPacks,
+    hiddenStickerPacks,
+    favoriteStickers,
     chatFolders,
   } = await getNonConversationRecords();
 
   log.info(
-    `upload(${version}): ` +
-      `adding storyDistributionLists=${storyDistributionLists.length}`
+    `${logId}: adding storyDistributionLists=${storyDistributionLists.length}`
   );
 
   for (const storyDistributionList of storyDistributionLists) {
-    const storageRecord = new Proto.StorageRecord();
-    storageRecord.storyDistributionList = toStoryDistributionListRecord(
-      storyDistributionList
-    );
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        storyDistributionList: toStoryDistributionListRecord(
+          storyDistributionList
+        ),
+      },
+    };
 
     if (
       storyDistributionList.deletedAtTimestamp != null &&
@@ -414,8 +490,7 @@ async function generateManifest(
       const recordID = redactStorageID(droppedID, droppedVersion);
 
       log.warn(
-        `generateManifest(${version}): ` +
-          `dropping storyDistributionList=${recordID} ` +
+        `${logId}: dropping storyDistributionList=${recordID} ` +
           `due to expired deleted timestamp=${storyDistributionList.deletedAtTimestamp}`
       );
       deleteKeys.add(droppedID);
@@ -444,26 +519,28 @@ async function generateManifest(
     }
   }
 
-  const notificationProfilesToUpload = notificationProfileSyncDisabled
+  const areWePrimaryDevice = window.ConversationController.areWePrimaryDevice();
+  const shouldExclude = notificationProfileSyncDisabled && !areWePrimaryDevice;
+  const notificationProfilesToUpload = shouldExclude
     ? notificationProfiles.filter(item => item.storageID)
     : notificationProfiles;
-  if (notificationProfileSyncDisabled) {
+  if (shouldExclude) {
     const localOnlyCount =
-      notificationProfilesToUpload.length - notificationProfiles.length;
+      notificationProfiles.length - notificationProfilesToUpload.length;
     log.info(
-      `upload(${version}): ` +
-        `sync=OFF; adding notificationProfiles=${notificationProfilesToUpload.length}, excluding ${localOnlyCount} local profiles`
+      `${logId}: sync=OFF; adding notificationProfiles=${notificationProfilesToUpload.length}, excluding ${localOnlyCount} local profiles`
     );
   } else {
     log.info(
-      `upload(${version}): ` +
-        `sync=ON, adding notificationProfiles=${notificationProfilesToUpload.length}`
+      `${logId}: sync=ON, adding notificationProfiles=${notificationProfilesToUpload.length}`
     );
   }
   for (const notificationProfile of notificationProfilesToUpload) {
-    const storageRecord = new Proto.StorageRecord();
-    storageRecord.notificationProfile =
-      toNotificationProfileRecord(notificationProfile);
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        notificationProfile: toNotificationProfileRecord(notificationProfile),
+      },
+    };
 
     if (
       notificationProfile.deletedAtTimestampMs != null &&
@@ -482,8 +559,7 @@ async function generateManifest(
       const recordID = redactStorageID(droppedID, droppedVersion);
 
       log.info(
-        `generateManifest(${version}): ` +
-          `dropping notificationProfile=${recordID} ` +
+        `${logId}: dropping notificationProfile=${recordID} ` +
           `due to expired deleted timestamp=${notificationProfile.deletedAtTimestampMs}`
       );
       deleteKeys.add(droppedID);
@@ -520,10 +596,39 @@ async function generateManifest(
 
   let newlyUninstalledPacks = 0;
   uninstalledStickerPacks.forEach(stickerPack => {
-    const storageRecord = new Proto.StorageRecord();
-    storageRecord.stickerPack = toStickerPackRecord(stickerPack);
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        installedStickerPack: toInstalledStickerPackRecord(stickerPack),
+      },
+    };
 
     uninstalledStickerPackIds.add(stickerPack.id);
+
+    if (
+      stickerPack.uninstalledAt !== 0 &&
+      isOlderThan(stickerPack.uninstalledAt, getMessageQueueTime())
+    ) {
+      const droppedID = stickerPack.storageID;
+      const droppedVersion = stickerPack.storageVersion;
+      if (droppedID) {
+        const recordID = redactStorageID(droppedID, droppedVersion);
+
+        log.info(
+          `${logId}: dropping stickerPack=${recordID} ` +
+            `due to expired deleted timestamp=${stickerPack.uninstalledAt}`
+        );
+        deleteKeys.add(droppedID);
+      } else {
+        log.info(
+          `${logId}: dropping never uploaded stickerPack=${stickerPack.id}` +
+            `due to expired deleted timestamp=${stickerPack.uninstalledAt}`
+        );
+      }
+
+      const { id } = stickerPack;
+      drop(DataWriter.removeUninstalledStickerPack(id));
+      return;
+    }
 
     const { isNewItem, storageID } = processStorageRecord({
       currentStorageID: stickerPack.storageID,
@@ -550,8 +655,7 @@ async function generateManifest(
   installedStickerPacks.forEach(stickerPack => {
     if (uninstalledStickerPackIds.has(stickerPack.id)) {
       log.error(
-        `upload(${version}): ` +
-          `sticker pack ${stickerPack.id} is both installed and uninstalled`
+        `${logId}: sticker pack ${stickerPack.id} is both installed and uninstalled`
       );
       window.reduxActions.stickers.uninstallStickerPack(
         stickerPack.id,
@@ -561,8 +665,11 @@ async function generateManifest(
       return;
     }
 
-    const storageRecord = new Proto.StorageRecord();
-    storageRecord.stickerPack = toStickerPackRecord(stickerPack);
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        installedStickerPack: toInstalledStickerPackRecord(stickerPack),
+      },
+    };
 
     const { isNewItem, storageID } = processStorageRecord({
       currentStorageID: stickerPack.storageID,
@@ -589,24 +696,147 @@ async function generateManifest(
   });
 
   log.info(
-    `upload(${version}): stickerPacks ` +
+    `${logId}: stickerPacks ` +
       `installed=${newlyInstalledPacks}/${installedStickerPacks.length} ` +
       `uninstalled=${newlyUninstalledPacks}/${uninstalledStickerPacks.length}`
   );
 
-  log.info(`upload(${version}): adding callLinks=${callLinkDbRecords.length}`);
+  log.info(`${logId}: adding hiddenStickerPacks=${hiddenStickerPacks.length}`);
+
+  let newHiddenStickerPacks = 0;
+  hiddenStickerPacks.forEach(hiddenPack => {
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        hiddenStickerPack: toHiddenStickerPackRecord(hiddenPack),
+      },
+    };
+
+    const { unhiddenAtTimestampMs, packId } = hiddenPack;
+
+    if (
+      unhiddenAtTimestampMs &&
+      unhiddenAtTimestampMs !== 0 &&
+      isOlderThan(unhiddenAtTimestampMs, getMessageQueueTime())
+    ) {
+      const droppedID = hiddenPack.storageID;
+      const droppedVersion = hiddenPack.storageVersion;
+      if (droppedID) {
+        const recordID = redactStorageID(droppedID, droppedVersion);
+
+        log.info(
+          `${logId}: dropping hiddenStickerPack=${recordID} ` +
+            `due to expired deleted timestamp=${unhiddenAtTimestampMs}`
+        );
+        deleteKeys.add(droppedID);
+      } else {
+        const safePackId = redactPackId(hiddenPack.packId);
+        log.info(
+          `${logId}: dropping never uploaded hiddenStickerPack from pack=${safePackId}` +
+            `due to expired deleted timestamp=${unhiddenAtTimestampMs}`
+        );
+      }
+
+      drop(DataWriter.deleteHiddenStickerPack(packId));
+      return;
+    }
+
+    const { isNewItem, storageID } = processStorageRecord({
+      currentStorageID: hiddenPack.storageID,
+      currentStorageVersion: hiddenPack.storageVersion,
+      identifierType: ITEM_TYPE.HIDDEN_STICKER_PACK,
+      storageNeedsSync: hiddenPack.storageNeedsSync,
+      storageRecord,
+    });
+
+    if (isNewItem) {
+      newHiddenStickerPacks += 1;
+      postUploadUpdateFunctions.push(() =>
+        DataWriter.updateHiddenStickerPack({
+          ...hiddenPack,
+          storageID,
+          storageVersion: version,
+          storageNeedsSync: false,
+        })
+      );
+    }
+  });
+
+  log.info(`${logId}: adding favoriteStickers=${favoriteStickers.length}`);
+
+  let newFavoriteStickers = 0;
+  favoriteStickers.forEach(favoriteSticker => {
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        sticker: toFavoriteStickerPackRecord(favoriteSticker),
+      },
+    };
+
+    const { deletedAtTimestampMs, packId, stickerId } = favoriteSticker;
+
+    if (
+      deletedAtTimestampMs &&
+      deletedAtTimestampMs !== 0 &&
+      isOlderThan(deletedAtTimestampMs, getMessageQueueTime())
+    ) {
+      const droppedID = favoriteSticker.storageID;
+      const droppedVersion = favoriteSticker.storageVersion;
+      if (droppedID) {
+        const recordID = redactStorageID(droppedID, droppedVersion);
+
+        log.info(
+          `${logId}: dropping favoriteSticker=${recordID} ` +
+            `due to expired deleted timestamp=${deletedAtTimestampMs}`
+        );
+        deleteKeys.add(droppedID);
+      } else {
+        const safePackId = redactPackId(favoriteSticker.packId);
+        log.info(
+          `${logId}: dropping never uploaded favoriteSticker from pack=${safePackId}` +
+            `due to expired deleted timestamp=${deletedAtTimestampMs}`
+        );
+      }
+
+      drop(DataWriter.deleteFavoriteSticker({ packId, stickerId }));
+      return;
+    }
+
+    const { isNewItem, storageID } = processStorageRecord({
+      currentStorageID: favoriteSticker.storageID,
+      currentStorageVersion: favoriteSticker.storageVersion,
+      identifierType: ITEM_TYPE.FAVORITE_STICKER_PACK,
+      storageNeedsSync: favoriteSticker.storageNeedsSync,
+      storageRecord,
+    });
+
+    if (isNewItem) {
+      newFavoriteStickers += 1;
+      postUploadUpdateFunctions.push(() =>
+        DataWriter.updateFavoriteSticker({
+          ...favoriteSticker,
+          storageID,
+          storageVersion: version,
+          storageNeedsSync: false,
+        })
+      );
+    }
+  });
+
+  log.info(`${logId}: adding callLinks=${callLinkDbRecords.length}`);
 
   const callLinkRoomIds = new Set<string>();
 
   for (const callLinkDbRecord of callLinkDbRecords) {
     const { roomId } = callLinkDbRecord;
     if (callLinkDbRecord.adminKey == null || callLinkDbRecord.rootKey == null) {
-      log.warn(`upload(${version}): call link ${roomId} has empty rootKey`);
+      log.warn(`${logId}: call link ${roomId} has empty rootKey`);
       continue;
     }
 
-    const storageRecord = new Proto.StorageRecord();
-    storageRecord.callLink = toCallLinkRecord(callLinkDbRecord);
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        callLink: toCallLinkRecord(callLinkDbRecord),
+      },
+    };
     const callLink = callLinkFromRecord(callLinkDbRecord);
 
     callLinkRoomIds.add(callLink.roomId);
@@ -630,8 +860,7 @@ async function generateManifest(
         const freshCallLink = await DataReader.getCallLinkByRoomId(roomId);
         if (freshCallLink == null) {
           log.warn(
-            `upload(${version}): ` +
-              `call link ${roomId} removed locally from DB while we were uploading to storage`
+            `${logId}: call link ${roomId} removed locally from DB while we were uploading to storage`
           );
           return;
         }
@@ -643,14 +872,14 @@ async function generateManifest(
     }
   }
 
-  log.info(
-    `upload(${version}): ` +
-      `adding defunctCallLinks=${defunctCallLinks.length}`
-  );
+  log.info(`${logId}: adding defunctCallLinks=${defunctCallLinks.length}`);
 
   defunctCallLinks.forEach(defunctCallLink => {
-    const storageRecord = new Proto.StorageRecord();
-    storageRecord.callLink = toDefunctOrPendingCallLinkRecord(defunctCallLink);
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        callLink: toDefunctCallLinkRecord(defunctCallLink),
+      },
+    };
 
     callLinkRoomIds.add(defunctCallLink.roomId);
 
@@ -676,14 +905,14 @@ async function generateManifest(
     }
   });
 
-  log.info(
-    `upload(${version}): ` +
-      `adding pendingCallLinks=${pendingCallLinks.length}`
-  );
+  log.info(`${logId}: adding pendingCallLinks=${pendingCallLinks.length}`);
 
   pendingCallLinks.forEach(pendingCallLink => {
-    const storageRecord = new Proto.StorageRecord();
-    storageRecord.callLink = toDefunctOrPendingCallLinkRecord(pendingCallLink);
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        callLink: toPendingCallLinkRecord(pendingCallLink),
+      },
+    };
 
     const roomId = getRoomIdFromRootKeyString(pendingCallLink.rootKey);
     if (callLinkRoomIds.has(roomId)) {
@@ -713,7 +942,7 @@ async function generateManifest(
     }
   });
 
-  log.info(`upload(${version}): adding chatFolders=${chatFolders.length}`);
+  log.info(`${logId}: adding chatFolders=${chatFolders.length}`);
 
   chatFolders.forEach(chatFolder => {
     const { isNewItem, storageID } = processStorageRecord({
@@ -721,9 +950,11 @@ async function generateManifest(
       currentStorageVersion: chatFolder.storageVersion ?? undefined,
       identifierType: ITEM_TYPE.CHAT_FOLDER,
       storageNeedsSync: chatFolder.storageNeedsSync,
-      storageRecord: new Proto.StorageRecord({
-        chatFolder: toChatFolderRecord(chatFolder),
-      }),
+      storageRecord: {
+        record: {
+          chatFolder: toChatFolderRecord(chatFolder),
+        },
+      },
     });
 
     if (isNewItem) {
@@ -747,7 +978,7 @@ async function generateManifest(
   const redactedUnknowns = unknownRecordsArray.map(redactExtendedStorageID);
 
   log.info(
-    `upload(${version}): adding unknown ` +
+    `${logId}: adding unknown ` +
       `records=${JSON.stringify(redactedUnknowns)} ` +
       `count=${redactedUnknowns.length}`
   );
@@ -765,7 +996,7 @@ async function generateManifest(
   const redactedErrors = recordsWithErrors.map(redactExtendedStorageID);
 
   log.info(
-    `upload(${version}): adding error ` +
+    `${logId}: adding error ` +
       `records=${JSON.stringify(redactedErrors)} count=${redactedErrors.length}`
   );
 
@@ -784,8 +1015,7 @@ async function generateManifest(
     redactExtendedStorageID
   );
   log.info(
-    `upload(${version}): ` +
-      `deleting extra keys=${JSON.stringify(redactedPendingDeletes)} ` +
+    `${logId}: deleting extra keys=${JSON.stringify(redactedPendingDeletes)} ` +
       `count=${redactedPendingDeletes.length}`
   );
 
@@ -806,8 +1036,7 @@ async function generateManifest(
     const typeAndID = `${itemType}+${storageID}`;
     if (duplicates.has(storageID) || typeDuplicates.has(typeAndID)) {
       log.warn(
-        `upload(${version}): removing from duplicate item ` +
-          'from the manifest',
+        `${logId}: removing from duplicate item from the manifest`,
         redactStorageID(storageID),
         itemType
       );
@@ -820,7 +1049,7 @@ async function generateManifest(
     const hasDeleteKey = deleteKeys.has(storageID);
     if (hasDeleteKey) {
       log.warn(
-        `upload(${version}): removing key which has been deleted`,
+        `${logId}: removing key which has been deleted`,
         redactStorageID(storageID),
         itemType
       );
@@ -831,7 +1060,7 @@ async function generateManifest(
     if (itemType === ITEM_TYPE.ACCOUNT) {
       if (hasAccountType) {
         log.warn(
-          `upload(${version}): removing duplicate account`,
+          `${logId}: removing duplicate account`,
           redactStorageID(storageID)
         );
         recordsByID.delete(storageID);
@@ -849,7 +1078,7 @@ async function generateManifest(
     // Ensure there are no duplicate StorageIdentifiers in your list of inserts
     if (storageKeyDuplicates.has(storageID)) {
       log.warn(
-        `upload(${version}): removing duplicate identifier from inserts`,
+        `${logId}: removing duplicate identifier from inserts`,
         redactStorageID(storageID)
       );
       insertKeys.delete(storageID);
@@ -862,32 +1091,32 @@ async function generateManifest(
   // If we have a copy of what the current remote manifest is then we run these
   // additional validations comparing our pending manifest to the remote
   // manifest:
-  let recordIkm: Uint8Array | undefined;
+  let recordIkm: Uint8Array<ArrayBuffer> | undefined;
   if (previousManifest) {
-    const pendingInserts: Set<string> = new Set();
-    const pendingDeletes: Set<string> = new Set();
+    const expectedInserts = new Set<string>();
+    const expectedDeletes = new Set<string>();
 
-    const remoteKeys: Set<string> = new Set();
+    const remoteKeys = new Set<string>();
     (previousManifest.identifiers ?? []).forEach(
       (identifier: IManifestRecordIdentifier) => {
-        strictAssert(identifier.raw, 'Identifier without raw field');
+        strictAssert(identifier.raw, `${logId}: Identifier without raw field`);
         const storageID = Bytes.toBase64(identifier.raw);
         remoteKeys.add(storageID);
       }
     );
 
-    const localKeys: Set<string> = new Set();
+    const localKeys = new Set<string>();
     for (const storageID of recordsByID.keys()) {
       localKeys.add(storageID);
 
       if (!remoteKeys.has(storageID)) {
-        pendingInserts.add(storageID);
+        expectedInserts.add(storageID);
       }
     }
 
     remoteKeys.forEach(storageID => {
       if (!localKeys.has(storageID)) {
-        pendingDeletes.add(storageID);
+        expectedDeletes.add(storageID);
       }
     });
 
@@ -902,36 +1131,42 @@ async function generateManifest(
       }))
     );
 
-    if (deleteKeys.size !== pendingDeletes.size) {
+    if (insertKeys.size !== expectedInserts.size) {
+      throw new Error(
+        `${logId}: invalid write insert items length do not match`
+      );
+    }
+
+    // Require every key removed from the remote manifest to be deleted, but allow
+    // additional keys to be present (e.g. storage-service-pending-deletes may reference
+    // keys that have already been deleted from the manifest)
+    for (const storageID of expectedDeletes) {
+      if (!deleteKeys.has(storageID)) {
+        throw new Error(
+          `${logId}: invalid write missing delete key ${redactStorageID(storageID)}`
+        );
+      }
+    }
+
+    if (deleteKeys.size !== expectedDeletes.size) {
       const localDeletes = Array.from(deleteKeys, key => {
         return redactStorageID(key);
       });
-      const remoteDeletes = Array.from(pendingDeletes, id => {
+      const remoteDeletes = Array.from(expectedDeletes, id => {
         return redactStorageID(id);
       });
-      log.error(
-        `upload(${version}): delete key sizes do not match`,
+      log.warn(
+        `${logId}: delete key sizes do not match. Could be due to local-generated pending delete`,
         'local',
         localDeletes.join(','),
         'remote',
         remoteDeletes.join(',')
       );
-      throw new Error('invalid write delete keys length do not match');
-    }
-    if (insertKeys.size !== pendingInserts.size) {
-      throw new Error('invalid write insert items length do not match');
-    }
-    for (const storageID of deleteKeys) {
-      if (!pendingDeletes.has(storageID)) {
-        throw new Error(
-          'invalid write delete key missing from pending deletes'
-        );
-      }
     }
     for (const storageID of insertKeys) {
-      if (!pendingInserts.has(storageID)) {
+      if (!expectedInserts.has(storageID)) {
         throw new Error(
-          'invalid write insert key missing from pending inserts'
+          `${logId}: invalid write insert key missing from expected inserts`
         );
       }
     }
@@ -941,6 +1176,11 @@ async function generateManifest(
     }
   } else {
     recordIkm = itemStorage.get('manifestRecordIkm');
+  }
+
+  if (!recordIkm && isNewManifest) {
+    log.info(`${logId}: generating new recordIkm`);
+    recordIkm = getRandomBytes(RECORD_IKM_LENGTH);
   }
 
   return {
@@ -953,28 +1193,28 @@ async function generateManifest(
 }
 
 type EncryptManifestOptionsType = {
-  recordsByID: Map<string, MergeableItemType | RemoteRecord>;
-  recordIkm: Uint8Array | undefined;
+  recordsByID: Map<string, GeneratedItemType | RemoteRecord>;
+  recordIkm: Uint8Array<ArrayBuffer> | undefined;
   insertKeys: Set<string>;
 };
 
 type EncryptedManifestType = {
-  newItems: Set<Proto.IStorageItem>;
-  storageManifest: Proto.IStorageManifest;
+  newItems: Set<Proto.StorageItem.Params>;
+  storageManifest: Proto.StorageManifest.Params;
 };
 
 async function encryptManifest(
   version: number,
   { recordsByID, recordIkm, insertKeys }: EncryptManifestOptionsType
 ): Promise<EncryptedManifestType> {
-  const manifestRecordKeys: Set<IManifestRecordIdentifier> = new Set();
-  const newItems: Set<Proto.IStorageItem> = new Set();
+  const manifestRecordKeys = new Set<IManifestRecordIdentifier>();
+  const newItems = new Set<Proto.StorageItem.Params>();
 
   for (const [storageID, { itemType, storageRecord }] of recordsByID) {
-    const identifier = new Proto.ManifestRecord.Identifier({
+    const identifier: Proto.ManifestRecord.Identifier.Params = {
       type: itemType,
       raw: Bytes.fromBase64(storageID),
-    });
+    };
 
     manifestRecordKeys.add(identifier);
 
@@ -989,7 +1229,7 @@ async function encryptManifest(
         storageItem = encryptRecord(storageID, recordIkm, storageRecord);
       } catch (err) {
         log.error(
-          `upload(${version}): encrypt record failed:`,
+          `encryptManifest(${version}): encrypt record failed:`,
           Errors.toLogFormat(err)
         );
         throw err;
@@ -999,71 +1239,81 @@ async function encryptManifest(
     }
   }
 
-  const manifestRecord = new Proto.ManifestRecord();
-  manifestRecord.version = Long.fromNumber(version);
-  manifestRecord.sourceDevice = itemStorage.user.getDeviceId() ?? 0;
-  manifestRecord.identifiers = Array.from(manifestRecordKeys);
-  if (recordIkm != null) {
-    manifestRecord.recordIkm = recordIkm;
-  }
+  const manifestRecord: Proto.ManifestRecord.Params = {
+    version: BigInt(version),
+    sourceDevice: itemStorage.user.getDeviceId() ?? 0,
+    identifiers: Array.from(manifestRecordKeys),
+    recordIkm: recordIkm ?? null,
+  };
 
+  const storageManifestKey = getStorageManifestKey(version);
+  const encryptedManifest = encryptProfile(
+    Proto.ManifestRecord.encode(manifestRecord),
+    storageManifestKey
+  );
+
+  return {
+    newItems,
+    storageManifest: {
+      version: manifestRecord.version,
+      value: encryptedManifest,
+    },
+  };
+}
+
+function getStorageManifestKey(version: number) {
   const storageKeyBase64 = itemStorage.get('storageKey');
   if (!storageKeyBase64) {
     throw new Error('No storage key');
   }
   const storageKey = Bytes.fromBase64(storageKeyBase64);
-  const storageManifestKey = deriveStorageManifestKey(
-    storageKey,
-    Long.fromNumber(version)
-  );
-  const encryptedManifest = encryptProfile(
-    Proto.ManifestRecord.encode(manifestRecord).finish(),
-    storageManifestKey
-  );
-
-  const storageManifest = new Proto.StorageManifest();
-  storageManifest.version = manifestRecord.version;
-  storageManifest.value = encryptedManifest;
-
-  return {
-    newItems,
-    storageManifest,
-  };
+  return deriveStorageManifestKey(storageKey, BigInt(version));
 }
 
 async function uploadManifest(
   version: number,
-  { postUploadUpdateFunctions, deleteKeys }: GeneratedManifestType,
+  {
+    postUploadUpdateFunctions,
+    deleteKeys,
+    clearAll = false,
+  }: GeneratedManifestType,
   { newItems, storageManifest }: EncryptedManifestType
 ): Promise<void> {
+  const logId = `uploadManifest(${version})`;
   if (newItems.size === 0 && deleteKeys.size === 0) {
-    log.info(`upload(${version}): nothing to upload`);
-    return;
+    log.warn(`${logId}: nothing to upload`);
   }
+
+  const storageKeyBase64 = itemStorage.get('storageKey');
+  const recordIkm = itemStorage.get('manifestRecordIkm');
 
   const credentials = itemStorage.get('storageCredentials');
   try {
     log.info(
-      `upload(${version}): inserting=${newItems.size} ` +
-        `deleting=${deleteKeys.size}`
+      `${logId}: inserting=${newItems.size} deleting=${deleteKeys.size}`
     );
 
-    const writeOperation = new Proto.WriteOperation();
-    writeOperation.manifest = storageManifest;
-    writeOperation.insertItem = Array.from(newItems);
-    writeOperation.deleteKey = Array.from(deleteKeys).map(storageID =>
-      Bytes.fromBase64(storageID)
-    );
+    const writeOperation = Proto.WriteOperation.encode({
+      manifest: storageManifest,
+      insertItem: Array.from(newItems),
+      deleteKey: Array.from(deleteKeys).map(storageID =>
+        Bytes.fromBase64(storageID)
+      ),
+      clearAll,
+    });
 
-    await modifyStorageRecords(
-      Proto.WriteOperation.encode(writeOperation).finish(),
-      {
-        credentials,
-      }
-    );
+    await modifyStorageRecords(writeOperation, {
+      credentials,
+    });
+
+    window.SignalCI?.handleEvent('uploadManifest', {
+      version,
+      storageKeyBase64,
+      recordIkmBase64: recordIkm ? Bytes.toBase64(recordIkm) : undefined,
+    });
 
     log.info(
-      `upload(${version}): upload complete, updating ` +
+      `${logId}: upload complete, updating ` +
         `items=${postUploadUpdateFunctions.length}`
     );
 
@@ -1072,12 +1322,12 @@ async function uploadManifest(
   } catch (err) {
     if (err.code === 409) {
       if (conflictBackOff.isFull()) {
-        log.error(`upload(${version}): exceeded maximum consecutive conflicts`);
+        log.error(`${logId}: exceeded maximum consecutive conflicts`);
         return;
       }
 
       log.info(
-        `upload(${version}): conflict found with ` +
+        `${logId}: conflict found with ` +
           `version=${version}, running sync job ` +
           `times=${conflictBackOff.getIndex()}`
       );
@@ -1085,50 +1335,66 @@ async function uploadManifest(
       throw err;
     }
 
-    log.error(`upload(${version}): failed!`, Errors.toLogFormat(err));
+    log.error(`${logId}: failed!`, Errors.toLogFormat(err));
     throw err;
   }
 
-  log.info(`upload(${version}): setting new manifestVersion`);
+  log.info(`${logId}: setting new manifestVersion`);
   await itemStorage.put('manifestVersion', version);
   conflictBackOff.reset();
   backOff.reset();
 
-  await singleProtoJobQueue.add(MessageSender.getFetchManifestSyncMessage());
+  if (window.ConversationController.doWeHaveOtherDevices()) {
+    await singleProtoJobQueue.add(MessageSender.getFetchManifestSyncMessage());
+  }
 }
 
 async function stopStorageServiceSync(reason: Error) {
-  log.warn('stopStorageServiceSync', Errors.toLogFormat(reason));
+  const logId = 'stopStorageServiceSync';
 
-  await itemStorage.remove('storageKey');
+  log.warn(logId, Errors.toLogFormat(reason));
 
-  if (backOff.isFull()) {
-    log.warn('stopStorageServiceSync: too many consecutive stops');
+  await sleep(backOff.getAndIncrement());
+
+  if (window.ConversationController.areWePrimaryDevice()) {
+    if (backOff.isFull()) {
+      log.warn(`${logId}: too many consecutive stops`);
+      return;
+    }
+
+    await resetWithNewKey();
+
     return;
   }
 
-  await sleep(backOff.getAndIncrement());
-  log.info('stopStorageServiceSync: requesting new keys');
+  log.warn(`${logId}: removing storageKey`);
+  await itemStorage.remove('storageKey');
+
+  if (backOff.isFull()) {
+    log.warn(`${logId}: too many consecutive stops`);
+    return;
+  }
+
+  log.info(`${logId}: requesting new keys`);
   setTimeout(async () => {
-    if (window.ConversationController.areWePrimaryDevice()) {
-      log.warn(
-        'stopStorageServiceSync: We are primary device; not sending key sync request'
-      );
-      return;
-    }
     await singleProtoJobQueue.add(MessageSender.getRequestKeySyncMessage());
   });
 }
 
 async function createNewManifest() {
-  log.info('createNewManifest: creating new manifest');
-
   const version = itemStorage.get('manifestVersion', 0);
+
+  log.info(`createNewManifest: creating new manifest with version ${version}`);
 
   const generatedManifest = await generateManifest(version, undefined, true);
 
   const encryptedManifest = await encryptManifest(version, generatedManifest);
 
+  if (Bytes.isNotEmpty(generatedManifest.recordIkm)) {
+    await itemStorage.put('manifestRecordIkm', generatedManifest.recordIkm);
+  } else {
+    await itemStorage.remove('manifestRecordIkm');
+  }
   await uploadManifest(
     version,
     {
@@ -1140,8 +1406,175 @@ async function createNewManifest() {
   );
 }
 
+export async function resetWithNewKey(): Promise<void> {
+  const startingVersion = itemStorage.get('manifestVersion', 0);
+
+  const logId = `resetWithNewManifest(startingVersion=${startingVersion})`;
+  log.info(`${logId}: Queueing...`);
+
+  await storageJobQueue(async () => {
+    log.info(`${logId}: Starting...`);
+
+    const temporaryKey = itemStorage.get('temporaryRegistrationMasterKey');
+    if (!temporaryKey) {
+      log.info(`${logId}: Starting without temporary key`);
+    }
+
+    let existingManifest: Proto.ManifestRecord | undefined;
+    let currentVersion = itemStorage.get('manifestVersion', 0);
+
+    const syncResult = await sync({ reason: logId });
+
+    if (!syncResult.success && syncResult.error === 'cannotDecrypt') {
+      currentVersion = syncResult.version;
+    } else if (!syncResult.success && syncResult.error === 'sameManifest') {
+      const fetchResult = await fetchManifest(Math.max(0, currentVersion - 1));
+
+      if (fetchResult.type === 'newerManifest') {
+        existingManifest = fetchResult.manifest;
+        currentVersion = toNumber(existingManifest.version) ?? 0;
+      } else {
+        throw new Error(
+          `${logId}: fetch after sameManifest failed with reason ${fetchResult.type}`
+        );
+      }
+    } else if (!syncResult.success) {
+      throw new Error(`${logId}: Sync failed with reason ${syncResult.error}`);
+    } else {
+      if (!syncResult.manifest) {
+        if (temporaryKey) {
+          log.warn(
+            `${logId}: No existing data in storage service, clearing temporary master key and returning.`
+          );
+          await itemStorage.remove('temporaryRegistrationMasterKey');
+        } else {
+          log.warn(
+            `${logId}: No existing data in storage service, no need to reset. Returning.`
+          );
+        }
+        return;
+      }
+
+      existingManifest = syncResult.manifest;
+      currentVersion = toNumber(existingManifest.version) ?? 0;
+    }
+
+    const newVersion = currentVersion + 1;
+
+    log.info(
+      `${logId}: Storage service is at version ${currentVersion}, got manifest: ${Boolean(existingManifest)}`
+    );
+
+    // if we have a recordIkm, we can just re-upload the existing manifest
+    if (existingManifest && Bytes.isNotEmpty(existingManifest.recordIkm)) {
+      log.info(
+        `${logId}: We have recordIkm, we will re-upload existing manifest ${currentVersion}`
+      );
+
+      try {
+        if (temporaryKey) {
+          log.info(`${logId}: Clearing temporary master key`);
+          await itemStorage.remove('temporaryRegistrationMasterKey');
+        }
+
+        await maybeFixStorageKey(logId);
+
+        existingManifest.version = BigInt(newVersion);
+        const storageManifestKey = getStorageManifestKey(newVersion);
+        const encryptedManifest = encryptProfile(
+          Proto.ManifestRecord.encode(existingManifest),
+          storageManifestKey
+        );
+
+        log.info(
+          `${logId}: Uploading copy of manifest with version ${newVersion}`
+        );
+        await uploadManifest(
+          newVersion,
+          {
+            postUploadUpdateFunctions: [],
+            recordIkm: existingManifest.recordIkm,
+            recordsByID: new Map(),
+            insertKeys: new Set(),
+            deleteKeys: new Set(),
+          },
+          {
+            newItems: new Set(),
+            storageManifest: {
+              version: BigInt(newVersion),
+              value: encryptedManifest,
+            },
+          }
+        );
+
+        await itemStorage.put('manifestVersion', newVersion);
+
+        log.info(`${logId}: Complete!`);
+        return;
+      } catch (error) {
+        log.warn(`${logId}: Ran into error; restoring temporary master key`);
+
+        await itemStorage.put('temporaryRegistrationMasterKey', temporaryKey);
+        throw error;
+      }
+    }
+
+    try {
+      if (temporaryKey) {
+        log.info(`${logId}: Clearing temporary master key`);
+        await itemStorage.remove('temporaryRegistrationMasterKey');
+      }
+
+      await maybeFixStorageKey(logId);
+
+      log.info(
+        `${logId}: Generating fresh manifest with version ${newVersion}`
+      );
+      const generatedManifest = await generateManifest(
+        newVersion,
+        undefined,
+        true
+      );
+      log.info(
+        `${logId}: Generated manifest with ${generatedManifest.insertKeys.size} insertKeys`
+      );
+
+      const encryptedManifest = await encryptManifest(
+        newVersion,
+        generatedManifest
+      );
+
+      log.info(
+        `${logId}: Uploading manifest with version ${newVersion} and clearAll=true`
+      );
+
+      if (Bytes.isNotEmpty(generatedManifest.recordIkm)) {
+        await itemStorage.put('manifestRecordIkm', generatedManifest.recordIkm);
+      } else {
+        await itemStorage.remove('manifestRecordIkm');
+      }
+      await uploadManifest(
+        newVersion,
+        {
+          ...generatedManifest,
+          clearAll: true,
+        },
+        encryptedManifest
+      );
+      await itemStorage.put('manifestVersion', newVersion);
+    } catch (error) {
+      if (temporaryKey) {
+        log.warn(`${logId}: Ran into error; restoring temporary master key`);
+        await itemStorage.put('temporaryRegistrationMasterKey', temporaryKey);
+      }
+
+      throw error;
+    }
+  });
+}
+
 async function decryptManifest(
-  encryptedManifest: Proto.IStorageManifest
+  encryptedManifest: Proto.StorageManifest
 ): Promise<Proto.ManifestRecord> {
   const { version, value } = encryptedManifest;
 
@@ -1161,10 +1594,24 @@ async function decryptManifest(
   return Proto.ManifestRecord.decode(decryptedManifest);
 }
 
-async function fetchManifest(
-  manifestVersion: number
-): Promise<Proto.ManifestRecord | undefined> {
-  const logId = `sync(${manifestVersion})`;
+type FetchResult =
+  | {
+      type: 'newerManifest';
+      manifest: Proto.ManifestRecord;
+    }
+  | {
+      type: 'cannotDecrypt';
+      version: number;
+    }
+  | {
+      type: 'sameManifest';
+    }
+  | {
+      type: 'noManifest';
+    };
+
+async function fetchManifest(manifestVersion: number): Promise<FetchResult> {
+  const logId = `fetchManifest(${manifestVersion})`;
   log.info(`${logId}: fetch start`);
 
   try {
@@ -1178,33 +1625,48 @@ async function fetchManifest(
     const encryptedManifest = Proto.StorageManifest.decode(manifestBinary);
 
     try {
-      return await decryptManifest(encryptedManifest);
+      const decrypted = await decryptManifest(encryptedManifest);
+      return {
+        type: 'newerManifest',
+        manifest: decrypted,
+      };
     } catch (err) {
-      await stopStorageServiceSync(err);
+      return {
+        type: 'cannotDecrypt',
+        version: toNumber(encryptedManifest.version),
+      };
     }
   } catch (err) {
     if (err.code === 204) {
       log.info(`${logId}: no newer manifest, ok`);
-      return undefined;
+      return {
+        type: 'sameManifest',
+      };
     }
 
     if (err.code === 404) {
       log.info(`${logId}: missing`);
       await createNewManifest();
-      return undefined;
+      return {
+        type: 'noManifest',
+      };
     }
 
     log.error(`${logId}: failed!`, err.code);
     throw err;
   }
-
-  return undefined;
 }
+
+type GeneratedItemType = {
+  itemType: number;
+  storageID: string;
+  storageRecord: Proto.StorageRecord.Params;
+};
 
 type MergeableItemType = {
   itemType: number;
   storageID: string;
-  storageRecord: Proto.IStorageRecord;
+  storageRecord: Proto.StorageRecord;
 };
 
 type MergedRecordType = UnknownRecord & {
@@ -1235,72 +1697,110 @@ async function mergeRecord(
     // Note: when updating this switch, update the validRecordTypes set upfile
     if (itemType === ITEM_TYPE.UNKNOWN) {
       log.warn('mergeRecord: Unknown item type', redactedStorageID);
-    } else if (itemType === ITEM_TYPE.CONTACT && storageRecord.contact) {
+    } else if (
+      itemType === ITEM_TYPE.CONTACT &&
+      storageRecord.record?.contact
+    ) {
       mergeResult = await mergeContactRecord(
         storageID,
         storageVersion,
-        storageRecord.contact
+        storageRecord.record.contact
       );
-    } else if (itemType === ITEM_TYPE.GROUPV1 && storageRecord.groupV1) {
+    } else if (
+      itemType === ITEM_TYPE.GROUPV1 &&
+      storageRecord.record?.groupV1
+    ) {
       mergeResult = await mergeGroupV1Record(
         storageID,
         storageVersion,
-        storageRecord.groupV1
+        storageRecord.record.groupV1
       );
-    } else if (itemType === ITEM_TYPE.GROUPV2 && storageRecord.groupV2) {
+    } else if (
+      itemType === ITEM_TYPE.GROUPV2 &&
+      storageRecord.record?.groupV2
+    ) {
       mergeResult = await mergeGroupV2Record(
         storageID,
         storageVersion,
-        storageRecord.groupV2
+        storageRecord.record.groupV2
       );
-    } else if (itemType === ITEM_TYPE.ACCOUNT && storageRecord.account) {
+    } else if (
+      itemType === ITEM_TYPE.ACCOUNT &&
+      storageRecord.record?.account
+    ) {
       mergeResult = await mergeAccountRecord(
         storageID,
         storageVersion,
-        storageRecord.account
+        storageRecord.record.account
       );
     } else if (
       itemType === ITEM_TYPE.STORY_DISTRIBUTION_LIST &&
-      storageRecord.storyDistributionList
+      storageRecord.record?.storyDistributionList
     ) {
       mergeResult = await mergeStoryDistributionListRecord(
         storageID,
         storageVersion,
-        storageRecord.storyDistributionList
+        storageRecord.record.storyDistributionList
       );
     } else if (
       itemType === ITEM_TYPE.STICKER_PACK &&
-      storageRecord.stickerPack
+      storageRecord.record?.installedStickerPack
     ) {
-      mergeResult = await mergeStickerPackRecord(
+      mergeResult = await mergeInstalledStickerPackRecord(
         storageID,
         storageVersion,
-        storageRecord.stickerPack
+        storageRecord.record.installedStickerPack
       );
-    } else if (itemType === ITEM_TYPE.CALL_LINK && storageRecord.callLink) {
+    } else if (
+      itemType === ITEM_TYPE.HIDDEN_STICKER_PACK &&
+      storageRecord.record?.hiddenStickerPack
+    ) {
+      mergeResult = await mergeHiddenStickerPackRecord(
+        storageID,
+        storageVersion,
+        storageRecord.record.hiddenStickerPack
+      );
+    } else if (
+      itemType === ITEM_TYPE.FAVORITE_STICKER_PACK &&
+      storageRecord.record?.sticker
+    ) {
+      mergeResult = await mergeFavoriteStickerRecord(
+        storageID,
+        storageVersion,
+        storageRecord.record.sticker
+      );
+    } else if (
+      itemType === ITEM_TYPE.CALL_LINK &&
+      storageRecord.record?.callLink
+    ) {
       mergeResult = await mergeCallLinkRecord(
         storageID,
         storageVersion,
-        storageRecord.callLink
+        storageRecord.record.callLink
       );
-    } else if (itemType === ITEM_TYPE.CHAT_FOLDER && storageRecord.chatFolder) {
+    } else if (
+      itemType === ITEM_TYPE.CHAT_FOLDER &&
+      storageRecord.record?.chatFolder
+    ) {
       mergeResult = await mergeChatFolderRecord(
         storageID,
         storageVersion,
-        storageRecord.chatFolder
+        storageRecord.record.chatFolder
       );
     } else if (
       itemType === ITEM_TYPE.NOTIFICATION_PROFILE &&
-      storageRecord.notificationProfile
+      storageRecord.record?.notificationProfile
     ) {
       mergeResult = await mergeNotificationProfileRecord(
         storageID,
         storageVersion,
-        storageRecord.notificationProfile
+        storageRecord.record.notificationProfile
       );
     } else {
       isUnsupported = true;
-      log.warn(`merge(${redactedStorageID}): unknown item type=${itemType}`);
+      log.warn(
+        `mergeRecord(${redactedStorageID}): unknown item type=${itemType}`
+      );
     }
     // Note: when updating this switch, update the validRecordTypes set upfile
 
@@ -1322,7 +1822,7 @@ async function mergeRecord(
     }
 
     log.info(
-      `merge(${redactedID}): merged item type=${itemType} ` +
+      `mergeRecord(${redactedID}): merged item type=${itemType} ` +
         `oldID=${oldID} ` +
         `shouldDrop=${Boolean(mergeResult.shouldDrop)} ` +
         `details=${JSON.stringify(mergeResult.details)}`
@@ -1331,7 +1831,7 @@ async function mergeRecord(
     hasError = true;
     const redactedID = redactStorageID(storageID, storageVersion);
     log.error(
-      `merge(${redactedID}): error with ` +
+      `mergeRecord(${redactedID}): error with ` +
         `item type=${itemType} ` +
         `details=${Errors.toLogFormat(err)}`
     );
@@ -1350,13 +1850,15 @@ async function mergeRecord(
 
 type NonConversationRecordsResultType = Readonly<{
   callLinkDbRecords: ReadonlyArray<CallLinkRecord>;
+  chatFolders: ReadonlyArray<ChatFolder>;
   defunctCallLinks: ReadonlyArray<DefunctCallLinkType>;
+  favoriteStickers: ReadonlyArray<FavoriteStickerType>;
+  hiddenStickerPacks: ReadonlyArray<HiddenStickerPackType>;
+  installedStickerPacks: ReadonlyArray<StickerPackType>;
   notificationProfiles: ReadonlyArray<NotificationProfileType>;
   pendingCallLinks: ReadonlyArray<PendingCallLinkType>;
-  installedStickerPacks: ReadonlyArray<StickerPackType>;
-  uninstalledStickerPacks: ReadonlyArray<UninstalledStickerPackType>;
   storyDistributionLists: ReadonlyArray<StoryDistributionWithMembersType>;
-  chatFolders: ReadonlyArray<ChatFolder>;
+  uninstalledStickerPacks: ReadonlyArray<UninstalledStickerPackType>;
 }>;
 
 // TODO: DESKTOP-3929
@@ -1369,38 +1871,47 @@ async function getNonConversationRecords(): Promise<NonConversationRecordsResult
     storyDistributionLists,
     uninstalledStickerPacks,
     installedStickerPacks,
+    hiddenStickerPacks,
+    favoriteStickers,
     chatFolders,
   ] = await Promise.all([
-    DataReader.getAllCallLinkRecordsWithAdminKey(),
-    DataReader.getAllDefunctCallLinksWithAdminKey(),
+    DataReader.getAllCallLinkRecordsForStorageService(),
+    DataReader.getAllDefunctCallLinksForStorageService(),
     DataReader.getAllNotificationProfiles(),
+    // FIXME
+    // oxlint-disable-next-line typescript/await-thenable
     callLinkRefreshJobQueue.getPendingAdminCallLinks(),
     DataReader.getAllStoryDistributionsWithMembers(),
     DataReader.getUninstalledStickerPacks(),
     DataReader.getInstalledStickerPacks(),
+    DataReader.getAllHiddenStickerPacks(),
+    DataReader.getAllFavoriteStickers(),
     DataReader.getAllChatFolders(),
   ]);
 
   return {
     callLinkDbRecords,
+    chatFolders,
     defunctCallLinks,
+    favoriteStickers,
+    hiddenStickerPacks,
+    installedStickerPacks,
     notificationProfiles,
     pendingCallLinks,
     storyDistributionLists,
     uninstalledStickerPacks,
-    installedStickerPacks,
-    chatFolders,
   };
 }
 
 async function processManifest(
-  manifest: Proto.IManifestRecord,
+  manifest: Proto.ManifestRecord,
   version: number
 ): Promise<void> {
+  const logId = `processManifest/${version}`;
   const remoteKeysTypeMap = new Map();
   (manifest.identifiers || []).forEach(
     ({ raw, type }: IManifestRecordIdentifier) => {
-      strictAssert(raw, 'Identifier without raw field');
+      strictAssert(raw, `${logId}: Identifier without raw field`);
       remoteKeysTypeMap.set(Bytes.toBase64(raw), type);
     }
   );
@@ -1427,6 +1938,8 @@ async function processManifest(
       storyDistributionLists,
       installedStickerPacks,
       uninstalledStickerPacks,
+      hiddenStickerPacks,
+      favoriteStickers,
       chatFolders,
     } = await getNonConversationRecords();
 
@@ -1461,6 +1974,12 @@ async function processManifest(
 
     installedStickerPacks.forEach(collectLocalKeysFromFields);
     localRecordCount += installedStickerPacks.length;
+
+    hiddenStickerPacks.forEach(collectLocalKeysFromFields);
+    localRecordCount += hiddenStickerPacks.length;
+
+    favoriteStickers.forEach(collectLocalKeysFromFields);
+    localRecordCount += favoriteStickers.length;
 
     chatFolders.forEach(collectLocalKeysFromFields);
     localRecordCount += chatFolders.length;
@@ -1500,18 +2019,16 @@ async function processManifest(
   );
 
   log.info(
-    `process(${version}): localRecords=${localRecordCount} ` +
+    `${logId}: localRecords=${localRecordCount} ` +
       `localKeys=${localVersions.size} unknownKeys=${stillUnknown.length} ` +
       `remoteKeys=${remoteKeys.size}`
   );
   log.info(
-    `process(${version}): ` +
-      `remoteOnlyCount=${remoteOnlySet.size} ` +
+    `${logId}: remoteOnlyCount=${remoteOnlySet.size} ` +
       `remoteOnlyKeys=${JSON.stringify(redactedRemoteOnly)}`
   );
   log.info(
-    `process(${version}): ` +
-      `localOnlyCount=${localOnlySet.size} ` +
+    `${logId}: localOnlyCount=${localOnlySet.size} ` +
       `localOnlyKeys=${JSON.stringify(redactedLocalOnly)}`
   );
 
@@ -1555,8 +2072,7 @@ async function processManifest(
           conversation.isUnregistered()
         ) {
           log.info(
-            `process(${version}): localKey=${missingKey} is ` +
-              'unregistered and not in remote manifest'
+            `${logId}/conversation: localKey=${missingKey} is unregistered and not in remote manifest`
           );
           conversation.setUnregistered({
             timestamp: Date.now() - getMessageQueueTime(),
@@ -1567,8 +2083,7 @@ async function processManifest(
           });
         } else {
           log.info(
-            `process(${version}): localKey=${missingKey} ` +
-              'was not in remote manifest'
+            `${logId}/conversation: localKey=${missingKey} was not in remote manifest`
           );
         }
         conversation.set({ storageID: undefined, storageVersion: undefined });
@@ -1581,30 +2096,28 @@ async function processManifest(
   {
     const {
       callLinkDbRecords,
+      chatFolders,
       defunctCallLinks,
+      installedStickerPacks,
+      notificationProfiles,
       pendingCallLinks,
       storyDistributionLists,
-      installedStickerPacks,
       uninstalledStickerPacks,
-      chatFolders,
+      hiddenStickerPacks,
+      favoriteStickers,
     } = await getNonConversationRecords();
 
     uninstalledStickerPacks.forEach(stickerPack => {
-      const { storageID, storageVersion } = stickerPack;
+      const { id, storageID, storageVersion } = stickerPack;
       if (!storageID || remoteKeys.has(storageID)) {
         return;
       }
 
       const missingKey = redactStorageID(storageID, storageVersion);
       log.info(
-        `process(${version}): localKey=${missingKey} was not ` +
-          'in remote manifest'
+        `${logId}/uninstalledStickerPack: localKey=${missingKey} was not in remote manifest. Removing.`
       );
-      void DataWriter.addUninstalledStickerPack({
-        ...stickerPack,
-        storageID: undefined,
-        storageVersion: undefined,
-      });
+      drop(DataWriter.removeUninstalledStickerPack(id));
     });
 
     installedStickerPacks.forEach(stickerPack => {
@@ -1615,8 +2128,7 @@ async function processManifest(
 
       const missingKey = redactStorageID(storageID, storageVersion);
       log.info(
-        `process(${version}): localKey=${missingKey} was not ` +
-          'in remote manifest'
+        `${logId}/installedStickerPack: localKey=${missingKey} was not in remote manifest`
       );
       void DataWriter.updateStickerPackInfo({
         id: stickerPack.id,
@@ -1630,16 +2142,90 @@ async function processManifest(
       });
     });
 
-    storyDistributionLists.forEach(storyDistributionList => {
-      const { storageID, storageVersion } = storyDistributionList;
+    hiddenStickerPacks.forEach(hiddenPack => {
+      const { unhiddenAtTimestampMs, packId, storageID, storageVersion } =
+        hiddenPack;
       if (!storageID || remoteKeys.has(storageID)) {
         return;
       }
 
       const missingKey = redactStorageID(storageID, storageVersion);
+      if (unhiddenAtTimestampMs) {
+        log.info(
+          `${logId}/hiddenStickerPack: localKey=${missingKey} was not in remote manifest. Removing.`
+        );
+        drop(DataWriter.deleteHiddenStickerPack(packId));
+        return;
+      }
+
       log.info(
-        `process(${version}): localKey=${missingKey} was not ` +
-          'in remote manifest'
+        `${logId}/hiddenStickerPack: localKey=${missingKey} was not in remote manifest`
+      );
+
+      drop(
+        DataWriter.updateHiddenStickerPack({
+          ...hiddenPack,
+          storageID: null,
+          storageVersion: null,
+        })
+      );
+    });
+
+    favoriteStickers.forEach(favoriteSticker => {
+      const {
+        deletedAtTimestampMs,
+        packId,
+        stickerId,
+        storageID,
+        storageVersion,
+      } = favoriteSticker;
+      if (!storageID || remoteKeys.has(storageID)) {
+        return;
+      }
+
+      const missingKey = redactStorageID(storageID, storageVersion);
+      if (deletedAtTimestampMs) {
+        log.info(
+          `${logId}/favoriteSticker: localKey=${missingKey} was not in remote manifest. Removing.`
+        );
+        drop(DataWriter.deleteFavoriteSticker({ packId, stickerId }));
+        return;
+      }
+
+      log.info(
+        `${logId}/favoriteSticker: localKey=${missingKey} was not in remote manifest`
+      );
+
+      drop(
+        DataWriter.updateFavoriteSticker({
+          ...favoriteSticker,
+          storageID: null,
+          storageVersion: null,
+        })
+      );
+    });
+
+    storyDistributionLists.forEach(storyDistributionList => {
+      const { id, deletedAtTimestamp, storageID, storageVersion } =
+        storyDistributionList;
+      if (!storageID || remoteKeys.has(storageID)) {
+        return;
+      }
+
+      const missingKey = redactStorageID(storageID, storageVersion);
+      if (deletedAtTimestamp) {
+        log.info(
+          `${logId}/storyDistributionList: localKey=${missingKey} was not in remote manifest, but deleted locally. Removing.`
+        );
+        drop(DataWriter.deleteStoryDistribution(id));
+        window.reduxActions.storyDistributionLists.distributionListWasDeleted(
+          id
+        );
+        return;
+      }
+
+      log.info(
+        `${logId}/storyDistributionList: localKey=${missingKey} was not in remote manifest`
       );
       void DataWriter.modifyStoryDistribution({
         ...storyDistributionList,
@@ -1654,7 +2240,7 @@ async function processManifest(
     );
 
     if (!myStories) {
-      log.info(`process(${version}): creating my stories`);
+      log.info(`${logId}: creating my stories`);
       const storyDistribution: StoryDistributionWithMembersType = {
         allowsReplies: true,
         id: MY_STORY_ID,
@@ -1677,18 +2263,22 @@ async function processManifest(
     }
 
     callLinkDbRecords.forEach(callLinkDbRecord => {
-      const { storageID, storageVersion } = callLinkDbRecord;
+      const { deletedAt, roomId, storageID, storageVersion } = callLinkDbRecord;
       if (!storageID || remoteKeys.has(storageID)) {
         return;
       }
 
-      const missingKey = redactStorageID(
-        storageID,
-        storageVersion || undefined
-      );
+      const missingKey = redactStorageID(storageID, storageVersion);
+      if (deletedAt) {
+        log.info(
+          `${logId}/callLinkDbRecord: localKey=${missingKey} was not in remote manifest, but deleted locally. Removing.`
+        );
+        drop(DataWriter.deleteCallLink(roomId));
+        return;
+      }
+
       log.info(
-        `process(${version}): localKey=${missingKey} was not ` +
-          'in remote manifest'
+        `${logId}/callLinkDbRecord: localKey=${missingKey} was not in remote manifest`
       );
       const callLink = callLinkFromRecord(callLinkDbRecord);
       drop(
@@ -1701,23 +2291,16 @@ async function processManifest(
     });
 
     defunctCallLinks.forEach(defunctCallLink => {
-      const { storageID, storageVersion } = defunctCallLink;
+      const { roomId, storageID, storageVersion } = defunctCallLink;
       if (!storageID || remoteKeys.has(storageID)) {
         return;
       }
 
       const missingKey = redactStorageID(storageID, storageVersion);
       log.info(
-        `process(${version}): localKey=${missingKey} was not ` +
-          'in remote manifest'
+        `${logId}/defunctCallLink: localKey=${missingKey} was not in remote manifest. Removing.`
       );
-      drop(
-        DataWriter.updateDefunctCallLink({
-          ...defunctCallLink,
-          storageID: undefined,
-          storageVersion: undefined,
-        })
-      );
+      drop(DataWriter.deleteDefunctCallLink(roomId));
     });
 
     pendingCallLinks.forEach(pendingCallLink => {
@@ -1728,8 +2311,7 @@ async function processManifest(
 
       const missingKey = redactStorageID(storageID, storageVersion);
       log.info(
-        `process(${version}): localKey=${missingKey} was not ` +
-          'in remote manifest'
+        `${logId}/pendingCallLink: localKey=${missingKey} was not in remote manifest`
       );
       callLinkRefreshJobQueue.updatePendingCallLinkStorageFields(
         pendingCallLink.rootKey,
@@ -1742,15 +2324,24 @@ async function processManifest(
     });
 
     chatFolders.forEach(chatFolder => {
-      const { storageID, storageVersion } = chatFolder;
+      const { deletedAtTimestampMs, id, storageID, storageVersion } =
+        chatFolder;
       if (!storageID || remoteKeys.has(storageID)) {
         return;
       }
 
       const missingKey = redactStorageID(storageID, storageVersion);
+      if (deletedAtTimestampMs) {
+        log.info(
+          `${logId}/chatFolder: localKey=${missingKey} was not in remote manifest, but deleted locally. Removing.`
+        );
+        drop(DataWriter.deleteChatFolderById(id));
+        window.reduxActions.chatFolders.refetchChatFolders();
+        return;
+      }
+
       log.info(
-        `process(${version}): localKey=${missingKey} was not ` +
-          'in remote manifest'
+        `${logId}/chatFolder: localKey=${missingKey} was not in remote manifest`
       );
 
       void DataWriter.updateChatFolder({
@@ -1767,22 +2358,67 @@ async function processManifest(
     });
 
     if (!hasCurrentAllChatFolder) {
-      log.info(`process(${version}): creating all chats chat folder`);
+      log.info(`${logId}: creating all chats chat folder`);
       window.reduxActions.chatFolders.createAllChatsChatFolder();
     }
+
+    const isNotificationProfileSyncDisabled = itemStorage.get(
+      'notificationProfileSyncDisabled',
+      false
+    );
+    const areWePrimaryDevice =
+      window.ConversationController.areWePrimaryDevice();
+
+    notificationProfiles.forEach(notificationProfile => {
+      const { deletedAtTimestampMs, id, storageID, storageVersion } =
+        notificationProfile;
+      if (!storageID || remoteKeys.has(storageID)) {
+        return;
+      }
+
+      const missingKey = redactStorageID(storageID, storageVersion);
+
+      if (deletedAtTimestampMs) {
+        log.info(
+          `${logId}/notificationProfile: localKey=${missingKey} was not in remote manifest, but deleted locally. Removing.`
+        );
+        drop(DataWriter.deleteNotificationProfileById(id));
+        window.reduxActions.notificationProfiles.profileWasRemoved(id);
+        return;
+      }
+      if (isNotificationProfileSyncDisabled && !areWePrimaryDevice) {
+        log.info(
+          `${logId}/notificationProfile: localKey=${missingKey} was not in remote manifest, but sync=OFF. Removing.`
+        );
+        drop(DataWriter.deleteNotificationProfileById(id));
+        window.reduxActions.notificationProfiles.profileWasRemoved(id);
+        return;
+      }
+
+      log.info(
+        `${logId}/notificationProfile: localKey=${missingKey} was not in remote manifest`
+      );
+      const update = {
+        ...notificationProfile,
+        storageID: undefined,
+        storageVersion: undefined,
+      };
+      drop(DataWriter.updateNotificationProfile(update));
+      window.reduxActions.notificationProfiles.profileWasUpdated(update);
+    });
   }
 
-  log.info(`process(${version}): done`);
+  log.info(`${logId}: done`);
 }
 
 export type FetchRemoteRecordsResultType = Readonly<{
-  missingKeys: Set<string>;
+  keysWithoutRecords: Set<string>;
   decryptedItems: ReadonlyArray<MergeableItemType>;
 }>;
 
 async function fetchRemoteRecords(
   storageVersion: number,
-  recordIkm: Uint8Array | undefined,
+  recordIkm: Uint8Array<ArrayBuffer> | undefined,
   remoteOnlyRecords: Map<string, RemoteRecord>
 ): Promise<FetchRemoteRecordsResultType> {
   const storageKeyBase64 = itemStorage.get('storageKey');
@@ -1805,43 +2441,40 @@ async function fetchRemoteRecords(
       batches,
       async (
         batch: ReadonlyArray<string>
-      ): Promise<Array<Proto.IStorageItem>> => {
-        const readOperation = new Proto.ReadOperation();
-        readOperation.readKey = batch.map(Bytes.fromBase64);
-
+      ): Promise<Array<Proto.StorageItem>> => {
         const storageItemsBuffer = await getStorageRecords(
-          Proto.ReadOperation.encode(readOperation).finish(),
+          Proto.ReadOperation.encode({
+            readKey: batch.map(Bytes.fromBase64),
+          }),
           {
             credentials,
           }
         );
 
-        return Proto.StorageItems.decode(storageItemsBuffer).items ?? [];
+        return Proto.StorageItems.decode(storageItemsBuffer).items;
       },
       { concurrency: 5 }
     )
   ).flat();
 
-  const missingKeys = new Set<string>(remoteOnlyRecords.keys());
+  const keysWithoutRecords = new Set<string>(remoteOnlyRecords.keys());
 
   const decryptedItems = await pMap(
     storageItems,
     async (
-      storageRecordWrapper: Proto.IStorageItem
+      storageRecordWrapper: Proto.StorageItem
     ): Promise<MergeableItemType> => {
       const { key, value: storageItemCiphertext } = storageRecordWrapper;
 
       if (!key || !storageItemCiphertext) {
-        const error = new Error(
+        throw new CannotDecryptError(
           `storageService.process(${storageVersion}): ` +
             'missing key and/or Ciphertext'
         );
-        await stopStorageServiceSync(error);
-        throw error;
       }
 
       const base64ItemID = Bytes.toBase64(key);
-      missingKeys.delete(base64ItemID);
+      keysWithoutRecords.delete(base64ItemID);
 
       const storageItemKey = deriveStorageItemKey({
         storageServiceKey: storageKey,
@@ -1860,8 +2493,9 @@ async function fetchRemoteRecords(
           `process(${storageVersion}): Error decrypting storage item ${redactStorageID(base64ItemID)}`,
           Errors.toLogFormat(err)
         );
-        await stopStorageServiceSync(err);
-        throw err;
+        throw new CannotDecryptError(
+          `Error decrypting storage item ${redactStorageID(base64ItemID)}`
+        );
       }
 
       const storageRecord = Proto.StorageRecord.decode(storageItemPlaintext);
@@ -1887,31 +2521,35 @@ async function fetchRemoteRecords(
     { concurrency: 5 }
   );
 
-  const redactedMissingKeys = Array.from(missingKeys).map(id =>
+  const redactedKeysWithoutRecords = Array.from(keysWithoutRecords).map(id =>
     redactStorageID(id, storageVersion)
   );
 
   log.info(
-    `fetchRemoteRecords(${storageVersion}): missing remote ` +
-      `keys=${JSON.stringify(redactedMissingKeys)} ` +
-      `count=${missingKeys.size}`
+    `fetchRemoteRecords(${storageVersion}): missing remote records for ` +
+      `keys=${JSON.stringify(redactedKeysWithoutRecords)} ` +
+      `count=${keysWithoutRecords.size}`
   );
 
-  return { decryptedItems, missingKeys };
+  return { decryptedItems, keysWithoutRecords };
 }
 
 async function processRemoteRecords(
   storageVersion: number,
-  { decryptedItems, missingKeys }: FetchRemoteRecordsResultType
+  { decryptedItems, keysWithoutRecords }: FetchRemoteRecordsResultType
 ): Promise<void> {
-  const droppedKeys = new Set<string>();
+  const logId = `processRemoteRecords(${storageVersion})`;
+  const keysToDrop = new Set<string>();
 
   // Drop all GV1 records for which we have GV2 record in the same manifest
   const masterKeys = new Map<string, string>();
   for (const { itemType, storageID, storageRecord } of decryptedItems) {
-    if (itemType === ITEM_TYPE.GROUPV2 && storageRecord.groupV2?.masterKey) {
+    if (
+      itemType === ITEM_TYPE.GROUPV2 &&
+      storageRecord.record?.groupV2?.masterKey
+    ) {
       masterKeys.set(
-        Bytes.toBase64(storageRecord.groupV2.masterKey),
+        Bytes.toBase64(storageRecord.record.groupV2.masterKey),
         storageID
       );
     }
@@ -1933,15 +2571,15 @@ async function processRemoteRecords(
     if (itemType === ITEM_TYPE.ACCOUNT) {
       if (accountItem !== undefined) {
         log.warn(
-          `process(${storageVersion}): duplicate account ` +
+          `${logId}: duplicate account ` +
             `record=${redactStorageID(storageID, storageVersion)} ` +
             `previous=${redactStorageID(accountItem.storageID, storageVersion)}`
         );
-        droppedKeys.add(accountItem.storageID);
+        keysToDrop.add(accountItem.storageID);
       }
 
       accountItem = item;
-      const record = accountItem?.storageRecord.account;
+      const record = accountItem?.storageRecord.record?.account;
 
       if (!record) {
         log.warn(
@@ -1953,23 +2591,23 @@ async function processRemoteRecords(
       return false;
     }
 
-    if (itemType !== ITEM_TYPE.GROUPV1 || !storageRecord.groupV1?.id) {
+    if (itemType !== ITEM_TYPE.GROUPV1 || !storageRecord.record?.groupV1?.id) {
       return true;
     }
 
-    const masterKey = deriveMasterKeyFromGroupV1(storageRecord.groupV1.id);
+    const masterKey = deriveMasterKeyFromGroupV1(
+      storageRecord.record?.groupV1.id
+    );
     const gv2StorageID = masterKeys.get(Bytes.toBase64(masterKey));
     if (!gv2StorageID) {
       return true;
     }
 
     log.warn(
-      `process(${storageVersion}): dropping ` +
-        `GV1 record=${redactStorageID(storageID, storageVersion)} ` +
-        `GV2 record=${redactStorageID(gv2StorageID, storageVersion)} ` +
-        'is in the same manifest'
+      `${logId}: dropping GV1 record=${redactStorageID(storageID, storageVersion)}; ` +
+        `GV2 record=${redactStorageID(gv2StorageID, storageVersion)} is in the same manifest`
     );
-    droppedKeys.add(storageID);
+    keysToDrop.add(storageID);
 
     return false;
   });
@@ -1980,7 +2618,7 @@ async function processRemoteRecords(
   const splitPNIContacts = new Array<MergeableItemType>();
   prunedStorageItems = prunedStorageItems.filter(item => {
     const { itemType, storageRecord } = item;
-    const { contact } = storageRecord;
+    const contact = storageRecord.record?.contact;
     if (itemType !== ITEM_TYPE.CONTACT || !contact) {
       return true;
     }
@@ -2005,20 +2643,15 @@ async function processRemoteRecords(
 
   try {
     log.info(
-      `process(${storageVersion}): ` +
-        `attempting to merge records=${prunedStorageItems.length}`
+      `${logId}: attempting to merge records=${prunedStorageItems.length}`
     );
     if (accountItem !== undefined) {
       log.info(
-        `process(${storageVersion}): account ` +
-          `record=${redactStorageID(accountItem.storageID, storageVersion)}`
+        `${logId}: account record=${redactStorageID(accountItem.storageID, storageVersion)}`
       );
     }
     if (splitPNIContacts.length !== 0) {
-      log.info(
-        `process(${storageVersion}): ` +
-          `split pni contacts=${splitPNIContacts.length}`
-      );
+      log.info(`${logId}: split pni contacts=${splitPNIContacts.length}`);
     }
 
     const mergeWithConcurrency = (
@@ -2061,10 +2694,7 @@ async function processRemoteRecords(
       ...(mergedAccountRecord ? [mergedAccountRecord] : []),
     ];
 
-    log.info(
-      `process(${storageVersion}): ` +
-        `processed records=${mergedRecords.length}`
-    );
+    log.info(`${logId}: processed records=${mergedRecords.length}`);
 
     const updatedConversations = mergedRecords
       .map(record => record.updatedConversations)
@@ -2072,25 +2702,21 @@ async function processRemoteRecords(
       .map(convo => convo.attributes);
     await updateConversations(updatedConversations);
 
-    log.info(
-      `process(${storageVersion}): ` +
-        `updated conversations=${updatedConversations.length}`
-    );
+    log.info(`${logId}: updated conversations=${updatedConversations.length}`);
 
     const needProfileFetch = mergedRecords
       .map(record => record.needProfileFetch)
       .flat();
 
     log.info(
-      `process(${storageVersion}): ` +
-        `kicking off profile fetches=${needProfileFetch.length}`
+      `${logId}: kicking off profile fetches=${needProfileFetch.length}`
     );
 
     // Intentionally not awaiting
     needProfileFetch.map(convo => drop(convo.getProfiles()));
 
     // Collect full map of previously and currently unknown records
-    const unknownRecords: Map<string, UnknownRecord> = new Map();
+    const unknownRecords = new Map<string, UnknownRecord>();
 
     const previousUnknownRecords: ReadonlyArray<UnknownRecord> =
       itemStorage.get(
@@ -2119,17 +2745,16 @@ async function processRemoteRecords(
       }
 
       if (mergedRecord.shouldDrop) {
-        droppedKeys.add(mergedRecord.storageID);
+        keysToDrop.add(mergedRecord.storageID);
       }
     });
 
-    const redactedDroppedKeys = Array.from(droppedKeys.values()).map(key =>
+    const redactedKeysToDrop = Array.from(keysToDrop.values()).map(key =>
       redactStorageID(key, storageVersion)
     );
     log.info(
-      `process(${storageVersion}): ` +
-        `dropped keys=${JSON.stringify(redactedDroppedKeys)} ` +
-        `count=${redactedDroppedKeys.length}`
+      `${logId} will drop keys=${JSON.stringify(redactedKeysToDrop)} ` +
+        `count=${redactedKeysToDrop.length}`
     );
 
     // Filter out all the unknown records we're already supporting
@@ -2139,8 +2764,7 @@ async function processRemoteRecords(
     const redactedNewUnknowns = newUnknownRecords.map(redactExtendedStorageID);
 
     log.info(
-      `process(${storageVersion}): ` +
-        `unknown records=${JSON.stringify(redactedNewUnknowns)} ` +
+      `${logId}: unknown records=${JSON.stringify(redactedNewUnknowns)} ` +
         `count=${redactedNewUnknowns.length}`
     );
     await itemStorage.put('storage-service-unknown-records', newUnknownRecords);
@@ -2149,8 +2773,7 @@ async function processRemoteRecords(
       redactExtendedStorageID
     );
     log.info(
-      `process(${storageVersion}): ` +
-        `error records=${JSON.stringify(redactedErrorRecords)} ` +
+      `${logId}: error records=${JSON.stringify(redactedErrorRecords)} ` +
         `count=${redactedErrorRecords.length}`
     );
     // Refresh the list of records that had errors with every push, that way
@@ -2161,49 +2784,110 @@ async function processRemoteRecords(
       newRecordsWithErrors
     );
 
-    // Store/overwrite keys pending deletion, but use them only when we have to
-    // upload a new manifest to avoid oscillation.
-    const pendingDeletes = [...missingKeys, ...droppedKeys].map(storageID => ({
-      storageID,
-      storageVersion,
-    }));
+    // Store keys pending deletion, but use them only when we have to upload a
+    // new manifest to avoid oscillation
+    const pendingDeletesByID = new Map<string, ExtendedStorageID>();
+
+    const storageIdsToKeep = new Set();
+    for (const record of mergedRecords) {
+      if (!record.shouldDrop) {
+        storageIdsToKeep.add(record.storageID);
+      }
+    }
+
+    // Add all the stored records we intend to delete on next upload (e.g. from a previous
+    // sync, or from addPendingDelete)
+    for (const item of itemStorage.get('storage-service-pending-deletes', [])) {
+      // But don't delete records whose data is now being used in the app
+      // (e.g. if another device chose to keep a different version of a duplicate record, etc.)
+      if (!storageIdsToKeep.has(item.storageID)) {
+        pendingDeletesByID.set(item.storageID, item);
+      }
+    }
+    for (const storageID of [...keysWithoutRecords, ...keysToDrop]) {
+      pendingDeletesByID.set(storageID, { storageID, storageVersion });
+    }
+    const pendingDeletes = Array.from(pendingDeletesByID.values());
     const redactedPendingDeletes = pendingDeletes.map(redactExtendedStorageID);
     log.info(
-      `process(${storageVersion}): ` +
-        `pending deletes=${JSON.stringify(redactedPendingDeletes)} ` +
+      `${logId}: pending deletes=${JSON.stringify(redactedPendingDeletes)} ` +
         `count=${redactedPendingDeletes.length}`
     );
     await itemStorage.put('storage-service-pending-deletes', pendingDeletes);
   } catch (err) {
     log.error(
-      `process(${storageVersion}): failed to process remote records`,
+      `${logId}: failed to process remote records`,
       Errors.toLogFormat(err)
     );
   }
 }
 
-async function sync({
-  reason,
-}: {
-  reason: string;
-}): Promise<Proto.ManifestRecord | undefined> {
-  if (!itemStorage.get('storageKey')) {
-    const masterKeyBase64 = itemStorage.get('masterKey');
-    if (!masterKeyBase64) {
-      log.error(`sync(${reason}): Cannot start; no storage or master key!`);
-      return;
-    }
+async function maybeFixStorageKey(reason: string) {
+  const temporaryKey = itemStorage.get('temporaryRegistrationMasterKey');
+  const masterKeyBase64 = temporaryKey || itemStorage.get('masterKey');
+  const existingStorageKey = itemStorage.get('storageKey');
 
-    const masterKey = Bytes.fromBase64(masterKeyBase64);
-    const storageKeyBase64 = Bytes.toBase64(deriveStorageServiceKey(masterKey));
-    await itemStorage.put('storageKey', storageKeyBase64);
+  const logId = `maybeFixStorageKey(${reason}, temporaryKey=${Boolean(temporaryKey)})`;
 
-    log.warn('sync: fixed storage key');
+  if (!masterKeyBase64) {
+    throw new Error(`${logId}: No masterKey, cannot sync!`);
   }
 
-  log.info(`sync: starting... reason=${reason}`);
+  const masterKey = Bytes.fromBase64(masterKeyBase64);
+  const newStorageKeyBase64 = Bytes.toBase64(
+    deriveStorageServiceKey(masterKey)
+  );
 
-  let manifest: Proto.ManifestRecord | undefined;
+  if (!existingStorageKey || newStorageKeyBase64 !== existingStorageKey) {
+    await itemStorage.put('storageKey', newStorageKeyBase64);
+    log.warn(`${logId}: fixed storage key`);
+  }
+}
+
+type SyncResult =
+  | {
+      success: true;
+      manifest: Proto.ManifestRecord | undefined;
+    }
+  | {
+      success: false;
+      error: 'missingKey' | 'sameManifest' | 'unregistered' | 'versionMismatch';
+    }
+  | {
+      success: false;
+      error: 'cannotDecrypt';
+      version: number;
+    };
+
+async function sync({ reason }: { reason: string }): Promise<SyncResult> {
+  const temporaryKey = itemStorage.get('temporaryRegistrationMasterKey');
+  const logId = `sync(${reason}, temporaryKey=${Boolean(temporaryKey)})`;
+
+  if (!isRegistrationDone()) {
+    log.warn(`${logId}: unlinked; cancelling storage service sync`);
+    return {
+      success: false,
+      error: 'unregistered',
+    };
+  }
+
+  if (
+    !itemStorage.get('storageKey') &&
+    !window.ConversationController.areWePrimaryDevice()
+  ) {
+    // When we get new keys we'll re-run this sync.
+    backOff.reset();
+
+    log.info(`${logId}: no storageKey, requesting new keys`);
+    await singleProtoJobQueue.add(MessageSender.getRequestKeySyncMessage());
+
+    return { success: false, error: 'missingKey' };
+  }
+
+  log.info(`${logId}: starting...`);
+  await maybeFixStorageKey(logId);
+
+  let manifest: Proto.ManifestRecord;
   try {
     // If we've previously interacted with storage service, update 'fetchComplete' record
     const previousFetchComplete = itemStorage.get('storageFetchComplete');
@@ -2214,29 +2898,60 @@ async function sync({
 
     const localManifestVersion = manifestFromStorage || 0;
 
-    log.info(`sync: fetching latest after version=${localManifestVersion}`);
-    manifest = await fetchManifest(localManifestVersion);
+    log.info(`${logId}: fetching latest after version=${localManifestVersion}`);
+    const fetchResult = await fetchManifest(localManifestVersion);
+    log.info(`${logId}: fetch returned state '${fetchResult.type}'`);
 
-    // Guarding against no manifests being returned, everything should be ok
-    if (!manifest) {
-      log.info(`sync: no updates, version=${localManifestVersion}`);
-      return undefined;
+    if (fetchResult.type === 'cannotDecrypt') {
+      return {
+        success: false,
+        error: 'cannotDecrypt',
+        version: fetchResult.version,
+      };
+    }
+    if (fetchResult.type === 'noManifest') {
+      log.info(
+        `${logId}: no updates, version=${localManifestVersion}, marking storageFetchComplete=true`
+      );
+      await itemStorage.put('storageFetchComplete', true);
+      return {
+        success: true,
+        manifest: undefined,
+      };
+    }
+    if (fetchResult.type === 'sameManifest') {
+      return { success: false, error: 'sameManifest' };
     }
 
+    manifest = fetchResult.manifest;
+
     strictAssert(manifest.version != null, 'Manifest without version');
-    const version = manifest.version?.toNumber() ?? 0;
+    const version = toNumber(manifest.version) ?? 0;
+    if (
+      version <= localManifestVersion &&
+      (version !== 0 || localManifestVersion !== 0)
+    ) {
+      log.error(
+        `${logId}: remote manifest version mismatch ` +
+          `${version} <= ${localManifestVersion}`
+      );
+      return {
+        success: false,
+        error: 'versionMismatch',
+      };
+    }
 
     await window.waitForEmptyEventQueue();
 
     log.info(
-      `sync: updating to remoteVersion=${version} ` +
+      `${logId}: updating to remoteVersion=${version} ` +
         `sourceDevice=${manifest.sourceDevice ?? '?'} from ` +
         `version=${localManifestVersion}`
     );
 
     await processManifest(manifest, version);
 
-    log.info(`sync: updated to version=${version}`);
+    log.info(`${logId}: updated to version=${version}`);
 
     await itemStorage.put('manifestVersion', version);
     if (Bytes.isNotEmpty(manifest.recordIkm)) {
@@ -2250,16 +2965,16 @@ async function sync({
 
     if (window.SignalCI) {
       window.SignalCI.handleEvent('storageServiceComplete', {
-        manifestVersion: version,
+        manifestVersion: BigInt(version),
       });
     }
 
-    log.info('sync: complete');
+    log.info(`${logId}: complete`);
+    return { success: true, manifest };
   } catch (err) {
-    log.error('sync: error processing manifest', Errors.toLogFormat(err));
+    log.error(`${logId}: error processing manifest`, Errors.toLogFormat(err));
+    throw err;
   }
-
-  return manifest;
 }
 
 async function upload({
@@ -2269,13 +2984,36 @@ async function upload({
   fromSync?: boolean;
   reason: string;
 }): Promise<void> {
-  const logId = `storageService.upload/${reason}`;
+  const temporaryKey = itemStorage.get('temporaryRegistrationMasterKey');
+  const logId = `storageService.upload(${reason}, temporaryKey=${Boolean(temporaryKey)})`;
+
+  if (!isRegistrationDone()) {
+    log.warn(`${logId}: unlinked; cancelling storage service upload`);
+    return;
+  }
+
+  if (
+    !itemStorage.get('storageKey') &&
+    !window.ConversationController.areWePrimaryDevice()
+  ) {
+    // When we get new keys we'll fix any remaining conflict and get up to date.
+    backOff.reset();
+
+    log.info(`${logId}: no storageKey, requesting new keys`);
+    await singleProtoJobQueue.add(MessageSender.getRequestKeySyncMessage());
+
+    return;
+  }
+
+  log.info(`${logId}: starting...`);
+  await maybeFixStorageKey(logId);
 
   // Rate limit uploads coming from syncing
   if (fromSync) {
     uploadBucket.push(Date.now());
     if (uploadBucket.length >= 3) {
       const [firstMostRecentWrite] = uploadBucket;
+      strictAssert(firstMostRecentWrite, 'Missing firstMostRecentWrite');
 
       if (isMoreRecentThan(5 * durations.MINUTE, firstMostRecentWrite)) {
         throw new Error(`${logId}: too many writes too soon.`);
@@ -2285,39 +3023,27 @@ async function upload({
     }
   }
 
-  if (!itemStorage.get('storageKey')) {
-    // requesting new keys runs the sync job which will detect the conflict
-    // and re-run the upload job once we're merged and up-to-date.
-    backOff.reset();
-
-    if (window.ConversationController.areWePrimaryDevice()) {
-      log.warn(`${logId}: We are primary device; not sending key sync request`);
-      return;
-    }
-
-    if (!isRegistrationDone()) {
-      log.warn(`${logId}: no storageKey, unlinked`);
-      return;
-    }
-
-    log.info(`${logId}: no storageKey, requesting new keys`);
-    await singleProtoJobQueue.add(MessageSender.getRequestKeySyncMessage());
-
-    return;
-  }
-
   let previousManifest: Proto.ManifestRecord | undefined;
   if (!fromSync) {
     // Syncing before we upload so that we repair any unknown records and
     // records with errors as well as ensure that we have the latest up to date
     // manifest.
-    previousManifest = await sync({
+    const result = await sync({
       reason: `upload/${reason}`,
     });
+    if (result.success) {
+      previousManifest = result.manifest;
+    } else if (result.error === 'sameManifest') {
+      // continue on with no previousManifest
+    } else if (result.error === 'cannotDecrypt') {
+      throw new CannotDecryptError(`sync, version ${result.version}`);
+    } else {
+      throw new Error(`${logId}: Sync failed with reason ${result.error}`);
+    }
   }
 
   const localManifestVersion = itemStorage.get('manifestVersion', 0);
-  const version = Number(localManifestVersion) + 1;
+  const version = localManifestVersion + 1;
 
   log.info(`${logId}/${version}: will update to manifest version`);
 
@@ -2328,7 +3054,14 @@ async function upload({
       false
     );
     const encryptedManifest = await encryptManifest(version, generatedManifest);
-    await uploadManifest(version, generatedManifest, encryptedManifest);
+
+    const { insertKeys, deleteKeys } = generatedManifest;
+
+    if (insertKeys.size > 0 || deleteKeys.size > 0) {
+      await uploadManifest(version, generatedManifest, encryptedManifest);
+    } else {
+      log.info(`${logId}/${version}: no changes; skipping upload`);
+    }
 
     // Clear pending delete keys after successful upload
     await itemStorage.put('storage-service-pending-deletes', []);
@@ -2351,19 +3084,49 @@ async function upload({
 let storageServiceEnabled = false;
 let storageServiceNeedsUploadAfterEnabled = false;
 
-export function enableStorageService(): void {
+export function enableStorageService(reason: string): void {
   if (storageServiceEnabled) {
     return;
   }
 
   storageServiceEnabled = true;
-  log.info('enableStorageService');
+  log.info(`enableStorageService/${reason}`);
 
   if (storageServiceNeedsUploadAfterEnabled) {
-    storageServiceUploadJob({
+    runStorageServiceUploadJob({
       reason: 'storageServiceNeedsUploadAfterEnabled',
     });
   }
+}
+
+export async function syncAfterNewKey(reason: string): Promise<void> {
+  const logId = `syncAfterNewKey/${reason}`;
+
+  const existingStorageKey = itemStorage.get('storageKey');
+  await maybeFixStorageKey(logId);
+  const newStorageKey = itemStorage.get('storageKey');
+
+  if (existingStorageKey === newStorageKey) {
+    log.info(
+      `${logId}: storage service key didn't change, fetching manifest anyway`
+    );
+  } else {
+    log.info(
+      `${logId}: updated storage service key, erasing state and fetching`
+    );
+    try {
+      await eraseAllStorageServiceState({
+        keepUnknownFields: true,
+      });
+    } catch (error) {
+      log.info(
+        'syncAfterNewKey: Failed to erase storage service data, starting sync anyway',
+        Errors.toLogFormat(error)
+      );
+    }
+  }
+
+  runStorageServiceSyncJob({ reason });
 }
 
 export function disableStorageService(reason: string): void {
@@ -2446,7 +3209,7 @@ export async function reprocessUnknownFields(): Promise<void> {
               'Inserted records must have storageRecord'
             );
 
-            if (!item.storageRecord.$unknownFields?.length) {
+            if (!item.storageRecord.$unknown?.length) {
               return undefined;
             }
 
@@ -2454,7 +3217,7 @@ export async function reprocessUnknownFields(): Promise<void> {
               ...item,
 
               storageRecord: Proto.StorageRecord.decode(
-                Proto.StorageRecord.encode(item.storageRecord).finish()
+                Proto.StorageRecord.encode(item.storageRecord)
               ),
             };
           }),
@@ -2464,7 +3227,7 @@ export async function reprocessUnknownFields(): Promise<void> {
 
       await processRemoteRecords(version, {
         decryptedItems: newRecords,
-        missingKeys: new Set(),
+        keysWithoutRecords: new Set(),
       });
 
       log.info(`reprocessUnknownFields(${version}): done`);
@@ -2472,13 +3235,13 @@ export async function reprocessUnknownFields(): Promise<void> {
   );
 }
 
-export function storageServiceUploadJobAfterEnabled({
+export function runStorageServiceUploadJobAfterEnabled({
   reason,
 }: {
   reason: string;
 }): void {
   if (storageServiceEnabled) {
-    return storageServiceUploadJob({ reason });
+    return runStorageServiceUploadJob({ reason });
   }
   log.info(
     `storageServiceNeedsUploadAfterEnabled(${reason}): waiting until enabled`
@@ -2486,18 +3249,29 @@ export function storageServiceUploadJobAfterEnabled({
   storageServiceNeedsUploadAfterEnabled = true;
 }
 
-export const storageServiceUploadJob = debounce(
+export const runStorageServiceUploadJob = debounce(
   ({ reason }: { reason: string }) => {
+    const logId = `runStorageServiceUploadJob(${reason})`;
+
     if (!storageServiceEnabled) {
-      log.info(`storageServiceUploadJob(${reason}): called before enabled `);
+      log.info(`${logId}: called before enabled `);
       return;
     }
 
     void storageJobQueue(
       async () => {
-        await upload({ reason: `storageServiceUploadJob/${reason}` });
+        try {
+          await upload({ reason: logId });
+        } catch (error) {
+          if (error instanceof CannotDecryptError) {
+            drop(stopStorageServiceSync(error));
+            return;
+          }
+
+          log.error(`${logId}: Upload failed`, Errors.toLogFormat(error));
+        }
       },
-      `upload v${itemStorage.get('manifestVersion')}`
+      `${logId} v${itemStorage.get('manifestVersion')}`
     );
   },
   isMockEnvironment() ? 0 : 500
@@ -2505,20 +3279,40 @@ export const storageServiceUploadJob = debounce(
 
 export const runStorageServiceSyncJob = debounce(
   ({ reason }: { reason: string }) => {
+    const logId = `runStorageServiceSyncJob(${reason})`;
+
     if (!storageServiceEnabled) {
-      log.info(`runStorageServiceSyncJob(${reason}): called before enabled`);
+      log.info(`${logId}: called before enabled`);
       return;
     }
 
     ourProfileKeyService.blockGetWithPromise(
       storageJobQueue(
         async () => {
-          await sync({ reason });
+          try {
+            const result = await sync({ reason: logId });
+
+            if (!result.success && result.error === 'cannotDecrypt') {
+              throw new CannotDecryptError("Sync returned 'cannotDecrypt'");
+            }
+
+            if (!result.success && result.error === 'sameManifest') {
+              log.info(`${logId}: Sync returned 'sameManifest'`);
+            } else if (!result.success) {
+              log.error(`${logId}: Sync failed, returning '${result.error}'`);
+            }
+          } catch (error) {
+            if (error instanceof CannotDecryptError) {
+              drop(stopStorageServiceSync(error));
+            } else {
+              log.error(`${logId}: Sync failed`, Errors.toLogFormat(error));
+            }
+          }
 
           // Notify listeners about sync completion
           window.Whisper.events.emit('storageService:syncComplete');
         },
-        `sync v${itemStorage.get('manifestVersion')}`
+        `${logId} v${itemStorage.get('manifestVersion')}`
       )
     );
   },

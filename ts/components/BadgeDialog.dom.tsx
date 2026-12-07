@@ -1,56 +1,39 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useEffect, useState } from 'react';
-import classNames from 'classnames';
+import { useEffect, useState, type JSX, type ReactNode } from 'react';
+import { strictAssert } from '../util/assert.std.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import type { BadgeType } from '../badges/types.std.ts';
+import { BadgeDescription } from './BadgeDescription.dom.tsx';
+import { BadgeImage } from './BadgeImage.dom.tsx';
+import { BadgeCarouselIndex } from './BadgeCarouselIndex.dom.tsx';
+import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { tw } from '../axo/tw.dom.tsx';
+import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
 
-import { strictAssert } from '../util/assert.std.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import type { BadgeType } from '../badges/types.std.js';
-import { BadgeCategory } from '../badges/BadgeCategory.std.js';
-import { Modal } from './Modal.dom.js';
-import { Button, ButtonSize } from './Button.dom.js';
-import { BadgeDescription } from './BadgeDescription.dom.js';
-import { BadgeImage } from './BadgeImage.dom.js';
-import { BadgeCarouselIndex } from './BadgeCarouselIndex.dom.js';
-import { BadgeSustainerInstructionsDialog } from './BadgeSustainerInstructionsDialog.dom.js';
-
-export type PropsType = Readonly<{
+export type BadgeDialogProps = Readonly<{
   areWeASubscriber: boolean;
   badges: ReadonlyArray<BadgeType>;
   firstName?: string;
   i18n: LocalizerType;
-  onClose: () => unknown;
+  onClose: () => void;
+  onDonate: () => void;
   title: string;
 }>;
 
-export function BadgeDialog(props: PropsType): null | JSX.Element {
-  const { badges, i18n, onClose } = props;
-
-  const [isShowingInstructions, setIsShowingInstructions] = useState(false);
+export function BadgeDialog(props: BadgeDialogProps): ReactNode {
+  const { badges, onClose } = props;
 
   const hasBadges = badges.length > 0;
   useEffect(() => {
-    if (!hasBadges && !isShowingInstructions) {
+    if (!hasBadges) {
       onClose();
     }
-  }, [hasBadges, isShowingInstructions, onClose]);
+  }, [hasBadges, onClose]);
 
-  if (isShowingInstructions) {
-    return (
-      <BadgeSustainerInstructionsDialog
-        i18n={i18n}
-        onClose={() => setIsShowingInstructions(false)}
-      />
-    );
-  }
-
-  return hasBadges ? (
-    <BadgeDialogWithBadges
-      {...props}
-      onShowInstructions={() => setIsShowingInstructions(true)}
-    />
-  ) : null;
+  return hasBadges ? <BadgeDialogWithBadges {...props} /> : null;
 }
 
 function BadgeDialogWithBadges({
@@ -59,9 +42,9 @@ function BadgeDialogWithBadges({
   firstName,
   i18n,
   onClose,
-  onShowInstructions,
+  onDonate,
   title,
-}: PropsType & { onShowInstructions: () => unknown }): JSX.Element {
+}: BadgeDialogProps): JSX.Element {
   const firstBadge = badges[0];
   strictAssert(
     firstBadge,
@@ -78,7 +61,8 @@ function BadgeDialogWithBadges({
     currentBadgeIndex = 0;
     currentBadge = firstBadge;
   } else {
-    currentBadge = badges[currentBadgeIndex];
+    // oxlint-disable-next-line typescript/no-non-null-assertion
+    currentBadge = badges[currentBadgeIndex]!;
   }
 
   const setCurrentBadgeIndex = (index: number): void => {
@@ -91,58 +75,84 @@ function BadgeDialogWithBadges({
     setCurrentBadgeIndex(currentBadgeIndex + change);
   };
 
+  const hidePrev = currentBadgeIndex === 0;
+  const hideNext = currentBadgeIndex === badges.length - 1;
+
   return (
-    <Modal
-      modalName="BadgeDialog"
-      hasXButton
-      moduleClassName="BadgeDialog"
-      i18n={i18n}
-      onClose={onClose}
-    >
-      <div className="BadgeDialog__contents">
-        <button
-          aria-label={i18n('icu:previous')}
-          className="BadgeDialog__nav BadgeDialog__nav--previous"
-          disabled={currentBadgeIndex === 0}
-          onClick={() => navigate(-1)}
-          type="button"
-        />
-        <div className="BadgeDialog__main">
-          <BadgeImage badge={currentBadge} size={160} />
-          <div className="BadgeDialog__name">{currentBadge.name}</div>
-          <div className="BadgeDialog__description">
-            <BadgeDescription
-              firstName={firstName}
-              template={currentBadge.descriptionTemplate}
-              title={title}
-            />
-          </div>
-          {!areWeASubscriber && (
-            <Button
-              className={classNames(
-                'BadgeDialog__instructions-button',
-                currentBadge.category !== BadgeCategory.Donor &&
-                  'BadgeDialog__instructions-button--hidden'
+    <AxoDialog.Root open onOpenChange={onClose}>
+      <AxoDialog.Content size="md" escape="cancel-is-noop">
+        <AxoDialog.Header floating>
+          <AxoDialog.Close />
+        </AxoDialog.Header>
+        <AxoDialog.Body>
+          <div className={tw('flex items-center gap-2')}>
+            <div>
+              <div className={tw('mb-2.5 flex justify-center')}>
+                <BadgeImage badge={currentBadge} size={96} />
+              </div>
+
+              <div className={tw('text-center')}>
+                <AxoDialog.Title>
+                  {firstName
+                    ? i18n('icu:BadgeDialog__name-supports-signal', {
+                        name: firstName,
+                      })
+                    : currentBadge.name}
+                </AxoDialog.Title>
+                <AxoDialog.Description>
+                  <p className={tw('mb-2.5')}>
+                    <BadgeDescription
+                      firstName={firstName}
+                      template={currentBadge.descriptionTemplate}
+                      title={title}
+                    />
+                  </p>
+                </AxoDialog.Description>
+              </div>
+              {!areWeASubscriber && (
+                <div className={tw('mb-2.5 flex justify-center')}>
+                  <AxoButton.Root
+                    size="lg"
+                    variant="strong-primary"
+                    onClick={onDonate}
+                  >
+                    {i18n('icu:BadgeDialog__become-a-sustainer-button')}
+                  </AxoButton.Root>
+                </div>
               )}
-              onClick={onShowInstructions}
-              size={ButtonSize.Large}
-            >
-              {i18n('icu:BadgeDialog__become-a-sustainer-button')}
-            </Button>
-          )}
+            </div>
+
+            <div className={tw('order-first', hidePrev && 'invisible')}>
+              <AxoIconButton.Root
+                label={i18n('icu:previous')}
+                symbol="chevron-[start]"
+                onClick={() => navigate(-1)}
+                disabled={hidePrev}
+                variant="implied-secondary"
+                size="md"
+                tooltip={false}
+              />
+            </div>
+
+            <div className={tw('order-last', hideNext && 'invisible')}>
+              <AxoIconButton.Root
+                label={i18n('icu:next')}
+                symbol="chevron-[end]"
+                onClick={() => navigate(1)}
+                disabled={hideNext}
+                variant="implied-secondary"
+                size="md"
+                tooltip={false}
+              />
+            </div>
+          </div>
+
           <BadgeCarouselIndex
             currentIndex={currentBadgeIndex}
             totalCount={badges.length}
           />
-        </div>
-        <button
-          aria-label={i18n('icu:next')}
-          className="BadgeDialog__nav BadgeDialog__nav--next"
-          disabled={currentBadgeIndex === badges.length - 1}
-          onClick={() => navigate(1)}
-          type="button"
-        />
-      </div>
-    </Modal>
+        </AxoDialog.Body>
+      </AxoDialog.Content>
+    </AxoDialog.Root>
   );
 }

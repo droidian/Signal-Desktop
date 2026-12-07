@@ -1,33 +1,32 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { ReactChild } from 'react';
-import React from 'react';
-
-import { LeftPaneHelper } from './LeftPaneHelper.dom.js';
-import type { Row } from '../ConversationList.dom.js';
-import { RowType } from '../ConversationList.dom.js';
-import type { ContactListItemConversationType } from '../conversationList/ContactListItem.dom.js';
-import { DisappearingTimerSelect } from '../DisappearingTimerSelect.dom.js';
-import type { LocalizerType } from '../../types/Util.std.js';
-import type { DurationInSeconds } from '../../util/durations/index.std.js';
-import { Alert } from '../Alert.dom.js';
-import { AvatarEditor } from '../AvatarEditor.dom.js';
-import { AvatarPreview } from '../AvatarPreview.dom.js';
-import { Spinner } from '../Spinner.dom.js';
-import { Button } from '../Button.dom.js';
-import { Modal } from '../Modal.dom.js';
-import { GroupTitleInput } from '../GroupTitleInput.dom.js';
+import type { ReactNode } from 'react';
+import { LeftPaneHelper } from './LeftPaneHelper.dom.tsx';
+import type { Row } from '../ConversationList.dom.tsx';
+import { RowType } from '../ConversationList.dom.tsx';
+import type { ContactListItemConversationType } from '../conversationList/ContactListItem.dom.tsx';
+import { DisappearingTimerSelect } from '../DisappearingTimerSelect.dom.tsx';
+import type { LocalizerType } from '../../types/Util.std.ts';
+import type { DurationInSeconds } from '../../util/durations/index.std.ts';
+import { AvatarEditor } from '../AvatarEditor.dom.tsx';
+import { AvatarPreview } from '../AvatarPreview.dom.tsx';
+import { Spinner } from '../Spinner.dom.tsx';
+import { Button } from '../Button.dom.tsx';
+import { GroupTitleInput } from '../GroupTitleInput.dom.tsx';
 import type {
   AvatarDataType,
   DeleteAvatarFromDiskActionType,
   ReplaceAvatarActionType,
   SaveAvatarToDiskActionType,
-} from '../../types/Avatar.std.js';
-import { AvatarColors } from '../../types/Colors.std.js';
+} from '../../types/Avatar.std.ts';
+import { AvatarColors } from '../../types/Avatar.std.ts';
+import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
+import { NavSidebarBackButton } from '../NavSidebar.dom.tsx';
 
 export type LeftPaneSetGroupMetadataPropsType = {
-  groupAvatar: undefined | Uint8Array;
+  groupAvatar: undefined | Uint8Array<ArrayBuffer>;
   groupName: string;
   groupExpireTimer: DurationInSeconds;
   hasError: boolean;
@@ -37,8 +36,9 @@ export type LeftPaneSetGroupMetadataPropsType = {
   userAvatarData: ReadonlyArray<AvatarDataType>;
 };
 
+// oxlint-disable-next-line react/prefer-function-component
 export class LeftPaneSetGroupMetadataHelper extends LeftPaneHelper<LeftPaneSetGroupMetadataPropsType> {
-  readonly #groupAvatar: undefined | Uint8Array;
+  readonly #groupAvatar: undefined | Uint8Array<ArrayBuffer>;
   readonly #groupName: string;
   readonly #groupExpireTimer: DurationInSeconds;
   readonly #hasError: boolean;
@@ -75,19 +75,18 @@ export class LeftPaneSetGroupMetadataHelper extends LeftPaneHelper<LeftPaneSetGr
   }: Readonly<{
     i18n: LocalizerType;
     showChooseGroupMembers: () => void;
-  }>): ReactChild {
+  }>): ReactNode {
     const backButtonLabel = i18n('icu:setGroupMetadata__back-button');
 
     return (
       <div className="module-left-pane__header__contents">
-        <button
-          aria-label={backButtonLabel}
-          className="module-left-pane__header__contents__back-button"
-          disabled={this.#isCreating}
-          onClick={this.getBackAction({ showChooseGroupMembers })}
-          title={backButtonLabel}
-          type="button"
-        />
+        <div className="module-left-pane__header__contents__back-button">
+          <NavSidebarBackButton
+            label={backButtonLabel}
+            disabled={this.#isCreating}
+            onClick={this.getBackAction({ showChooseGroupMembers })}
+          />
+        </div>
         <div className="module-left-pane__header__contents__text">
           {i18n('icu:setGroupMetadata__title')}
         </div>
@@ -121,11 +120,11 @@ export class LeftPaneSetGroupMetadataHelper extends LeftPaneHelper<LeftPaneSetGr
     composeSaveAvatarToDisk: SaveAvatarToDiskActionType;
     createGroup: () => unknown;
     i18n: LocalizerType;
-    setComposeGroupAvatar: (_: undefined | Uint8Array) => unknown;
+    setComposeGroupAvatar: (_: undefined | Uint8Array<ArrayBuffer>) => unknown;
     setComposeGroupExpireTimer: (_: DurationInSeconds) => void;
     setComposeGroupName: (_: string) => unknown;
     toggleComposeEditingAvatar: () => unknown;
-  }>): ReactChild {
+  }>): ReactNode {
     const [avatarColor] = AvatarColors;
     const disabled = this.#isCreating;
 
@@ -144,31 +143,38 @@ export class LeftPaneSetGroupMetadataHelper extends LeftPaneHelper<LeftPaneSetGr
         }}
       >
         {this.#isEditingAvatar && (
-          <Modal
-            modalName="LeftPaneSetGroupMetadataHelper.AvatarEditor"
-            hasXButton
-            i18n={i18n}
-            onClose={toggleComposeEditingAvatar}
-            title={i18n(
-              'icu:LeftPaneSetGroupMetadataHelper__avatar-modal-title'
-            )}
-          >
-            <AvatarEditor
-              avatarColor={avatarColor}
-              avatarValue={this.#groupAvatar}
-              deleteAvatarFromDisk={composeDeleteAvatarFromDisk}
-              i18n={i18n}
-              isGroup
-              onCancel={toggleComposeEditingAvatar}
-              onSave={newAvatar => {
-                setComposeGroupAvatar(newAvatar);
-                toggleComposeEditingAvatar();
-              }}
-              userAvatarData={this.#userAvatarData}
-              replaceAvatar={composeReplaceAvatar}
-              saveAvatarToDisk={composeSaveAvatarToDisk}
-            />
-          </Modal>
+          <AxoDialog.Root open onOpenChange={toggleComposeEditingAvatar}>
+            <AxoDialog.Content
+              size="md"
+              escape="cancel-is-noop"
+              disableMissingAriaDescriptionWarning
+            >
+              <AxoDialog.Header>
+                <AxoDialog.Title>
+                  {i18n(
+                    'icu:LeftPaneSetGroupMetadataHelper__avatar-modal-title'
+                  )}
+                </AxoDialog.Title>
+                <AxoDialog.Close />
+              </AxoDialog.Header>
+              <AvatarEditor
+                avatarColor={avatarColor}
+                avatarValue={this.#groupAvatar}
+                deleteAvatarFromDisk={composeDeleteAvatarFromDisk}
+                i18n={i18n}
+                isInsideDialog
+                isGroup
+                onCancel={toggleComposeEditingAvatar}
+                onSave={newAvatar => {
+                  setComposeGroupAvatar(newAvatar);
+                  toggleComposeEditingAvatar();
+                }}
+                userAvatarData={this.#userAvatarData}
+                replaceAvatar={composeReplaceAvatar}
+                saveAvatarToDisk={composeSaveAvatarToDisk}
+              />
+            </AxoDialog.Content>
+          </AxoDialog.Root>
         )}
         <AvatarPreview
           avatarColor={avatarColor}
@@ -205,13 +211,15 @@ export class LeftPaneSetGroupMetadataHelper extends LeftPaneHelper<LeftPaneSetGr
           />
         </section>
 
-        {this.#hasError && (
-          <Alert
-            body={i18n('icu:setGroupMetadata__error-message')}
-            i18n={i18n}
-            onClose={clearGroupCreationError}
-          />
-        )}
+        <AxoConfirmDialog.Root
+          open={this.#hasError}
+          onOpenChange={clearGroupCreationError}
+          // @ts-expect-error ConfirmationDialog migration: Needs title
+          title={null}
+          description={i18n('icu:setGroupMetadata__error-message')}
+        >
+          <AxoConfirmDialog.Ok />
+        </AxoConfirmDialog.Root>
       </form>
     );
   }
@@ -222,7 +230,7 @@ export class LeftPaneSetGroupMetadataHelper extends LeftPaneHelper<LeftPaneSetGr
   }: Readonly<{
     createGroup: () => unknown;
     i18n: LocalizerType;
-  }>): ReactChild {
+  }>): ReactNode {
     return (
       <Button
         disabled={!this.#canCreateGroup()}

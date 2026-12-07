@@ -5,19 +5,18 @@ import { assert } from 'chai';
 import * as sinon from 'sinon';
 import { v4 as generateUuid } from 'uuid';
 
-import type { AttachmentType } from '../../types/Attachment.std.js';
+import type { AttachmentType } from '../../types/Attachment.std.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
-import type { ConversationModel } from '../../models/conversations.preload.js';
-import type { MessageAttributesType } from '../../model-types.d.ts';
-import { MessageModel } from '../../models/messages.preload.js';
-import type { RawBodyRange } from '../../types/BodyRange.std.js';
-import { DataWriter } from '../../sql/Client.preload.js';
+import type { ConversationModel } from '../../models/conversations.preload.ts';
+import type { MessageAttributesType } from '../../model-types.std.ts';
+import { MessageModel } from '../../models/messages.preload.ts';
+import type { RawBodyRange } from '../../types/BodyRange.std.ts';
+import { DataWriter } from '../../sql/Client.preload.ts';
 import enMessages from '../../../_locales/en/messages.json';
-import { SendStatus } from '../../messages/MessageSendState.std.js';
-import { SignalService as Proto } from '../../protobuf/index.std.js';
-import { generateAci } from '../../types/ServiceId.std.js';
-import { getAuthor } from '../../messages/sources.preload.js';
-import { setupI18n } from '../../util/setupI18n.dom.js';
+import { SendStatus } from '../../messages/MessageSendState.std.ts';
+import { SignalService as Proto } from '../../protobuf/index.std.ts';
+import { getAuthor } from '../../messages/sources.preload.ts';
+import { setupI18n } from '../../util/setupI18n.dom.tsx';
 import {
   APPLICATION_JSON,
   AUDIO_MP3,
@@ -26,12 +25,14 @@ import {
   LONG_MESSAGE,
   TEXT_ATTACHMENT,
   VIDEO_MP4,
-} from '../../types/MIME.std.js';
-import { getNotificationDataForMessage } from '../../util/getNotificationDataForMessage.preload.js';
-import { getNotificationTextForMessage } from '../../util/getNotificationTextForMessage.preload.js';
-import { send } from '../../messages/send.preload.js';
-import { messageSender } from '../../textsecure/SendMessage.preload.js';
-import { itemStorage } from '../../textsecure/Storage.preload.js';
+} from '../../types/MIME.std.ts';
+import { getNotificationDataForMessage } from '../../util/getNotificationDataForMessage.preload.ts';
+import { getNotificationTextForMessage } from '../../util/getNotificationTextForMessage.preload.ts';
+import { send } from '../../messages/send.preload.ts';
+import { messageSender } from '../../textsecure/SendMessage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
+import { Emoji } from '../../axo/emoji.std.ts';
 
 describe('Message', () => {
   const i18n = setupI18n('en', enMessages);
@@ -96,7 +97,10 @@ describe('Message', () => {
     });
 
     it('updates `sendStateByConversationId`', async function (this: Mocha.Context) {
-      this.sandbox.useFakeTimers(1234);
+      this.sandbox.useFakeTimers({
+        now: 1234,
+        toFake: ['Date'],
+      });
 
       const ourConversationId =
         window.ConversationController.getOurConversationIdOrThrow();
@@ -184,7 +188,7 @@ describe('Message', () => {
 
       const errors = message.get('errors') || [];
       assert.lengthOf(errors, 1);
-      assert.strictEqual(errors[0].message, 'foo bar');
+      assert.strictEqual(errors[0]?.message, 'foo bar');
     });
 
     it('saves errors from promise rejections with objects', async () => {
@@ -201,7 +205,7 @@ describe('Message', () => {
 
       const errors = message.get('errors') || [];
       assert.lengthOf(errors, 1);
-      assert.strictEqual(errors[0].message, 'baz qux');
+      assert.strictEqual(errors[0]?.message, 'baz qux');
     });
   });
 
@@ -283,7 +287,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'View-once Photo', emoji: '📷' }
+        { text: 'View-once Photo', emoji: Emoji.CAMERA }
       );
     });
 
@@ -299,7 +303,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'View-once Video', emoji: '🎥' }
+        { text: 'View-once Video', emoji: Emoji.MOVIE_CAMERA }
       );
     });
 
@@ -315,7 +319,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'Media Message', emoji: '📎' }
+        { text: 'Media Message', emoji: Emoji.PAPERCLIP }
       );
     });
 
@@ -498,7 +502,7 @@ describe('Message', () => {
       attachment: AttachmentType;
       expectedResult: {
         text: string;
-        emoji: string;
+        emoji: Emoji.Variant;
         bodyRanges?: Array<RawBodyRange>;
       };
     }> = [
@@ -510,7 +514,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'GIF',
-          emoji: '🎡',
+          emoji: Emoji.FERRIS_WHEEL,
           bodyRanges: [],
         },
       },
@@ -522,7 +526,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Photo',
-          emoji: '📷',
+          emoji: Emoji.CAMERA,
           bodyRanges: [],
         },
       },
@@ -534,7 +538,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Video',
-          emoji: '🎥',
+          emoji: Emoji.MOVIE_CAMERA,
           bodyRanges: [],
         },
       },
@@ -547,7 +551,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Voice Message',
-          emoji: '🎤',
+          emoji: Emoji.MICROPHONE,
           bodyRanges: [],
         },
       },
@@ -560,7 +564,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Audio Message',
-          emoji: '🔈',
+          emoji: Emoji.SPEAKER,
           bodyRanges: [],
         },
       },
@@ -572,7 +576,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'File',
-          emoji: '📎',
+          emoji: Emoji.PAPERCLIP,
           bodyRanges: [],
         },
       },
@@ -584,7 +588,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'File',
-          emoji: '📎',
+          emoji: Emoji.PAPERCLIP,
           bodyRanges: [],
         },
       },

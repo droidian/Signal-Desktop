@@ -2,20 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ClipboardEvent, KeyboardEvent, ReactNode } from 'react';
-import React, {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
-import * as grapheme from '../util/grapheme.std.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { getClassNamesFor } from '../util/getClassNamesFor.std.js';
-import { useRefMerger } from '../hooks/useRefMerger.std.js';
-import { byteLength } from '../Bytes.std.js';
+import * as grapheme from '../util/grapheme.std.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { useRefMerger } from '../hooks/useRefMerger.std.ts';
+import { byteLength } from '../Bytes.std.ts';
+import { truncateString } from '../util/truncateString.std.ts';
 
 export type PropsType = {
   autoFocus?: boolean;
@@ -31,13 +25,15 @@ export type PropsType = {
   id?: string;
   maxByteCount?: number;
   maxLengthCount?: number;
-  moduleClassName?: string;
+  /** @deprecated */
+  className?: string;
   onChange: (value: string) => unknown;
   onBlur?: () => unknown;
   onFocus?: () => unknown;
   onEnter?: (event: KeyboardEvent) => unknown;
   placeholder: string;
   readOnly?: boolean;
+  shouldShowClearButton?: boolean;
   value?: string;
   whenToShowRemainingCount?: number;
   whenToWarnRemainingCount?: number;
@@ -81,13 +77,14 @@ export const Input = forwardRef<
     id,
     maxByteCount = 0,
     maxLengthCount = 0,
-    moduleClassName,
+    className,
     onChange,
     onBlur,
     onFocus,
     onEnter,
     placeholder,
     readOnly,
+    shouldShowClearButton,
     value = '',
     whenToShowRemainingCount = Infinity,
     whenToWarnRemainingCount = Infinity,
@@ -170,7 +167,7 @@ export const Input = forwardRef<
   const handlePaste = useCallback(
     (event: ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const inputEl = innerRef.current;
-      if (!inputEl || !maxLengthCount || !maxByteCount) {
+      if (!inputEl || (!maxLengthCount && !maxByteCount)) {
         return;
       }
 
@@ -181,17 +178,38 @@ export const Input = forwardRef<
 
       const pastedText = event.clipboardData.getData('Text');
 
+      const pastedLength = countLength(pastedText);
       const newLengthCount =
         countLength(textBeforeSelection) +
-        countLength(pastedText) +
+        pastedLength +
         countLength(textAfterSelection);
+      const pastedBytes = countBytes(pastedText);
       const newByteCount =
         countBytes(textBeforeSelection) +
-        countBytes(pastedText) +
+        pastedBytes +
         countBytes(textAfterSelection);
 
-      if (newLengthCount > maxLengthCount || newByteCount > maxByteCount) {
+      const lengthDelta =
+        maxLengthCount > 0 ? newLengthCount - maxLengthCount : 0;
+      const byteDelta = maxByteCount > 0 ? newByteCount - maxByteCount : 0;
+
+      if (lengthDelta > 0 || byteDelta > 0) {
         event.preventDefault();
+
+        const newPastedLength =
+          lengthDelta > 0 ? pastedLength - lengthDelta : pastedLength;
+        const newPastedBytes =
+          byteDelta > 0 ? pastedBytes - byteDelta : pastedBytes;
+
+        const truncatedPaste = truncateString(pastedText, {
+          byteLimit: newPastedBytes,
+          graphemeLimit: newPastedLength,
+        });
+
+        const newValue =
+          textBeforeSelection + truncatedPaste + textAfterSelection;
+        inputEl.value = newValue;
+        onChange(newValue);
       }
 
       maybeSetLarge();
@@ -202,6 +220,7 @@ export const Input = forwardRef<
       maxLengthCount,
       maxByteCount,
       maybeSetLarge,
+      onChange,
       value,
     ]
   );
@@ -211,17 +230,15 @@ export const Input = forwardRef<
   }, [maybeSetLarge]);
 
   const lengthCount = maxLengthCount ? countLength(value) : -1;
-  const getClassName = getClassNamesFor('Input', moduleClassName);
 
   const isTextarea = expandable || forceTextarea;
 
   const inputProps = {
     autoFocus,
     className: classNames(
-      getClassName('__input'),
-      icon && getClassName('__input--with-icon'),
-      isLarge && getClassName('__input--large'),
-      isTextarea && getClassName('__input--textarea')
+      'Input__input',
+      isLarge && 'Input__input--large',
+      isTextarea && 'Input__input--textarea'
     ),
     disabled: Boolean(disabled),
     id,
@@ -234,7 +251,9 @@ export const Input = forwardRef<
     placeholder,
     readOnly,
     ref: refMerger<HTMLInputElement | HTMLTextAreaElement | null>(
+      // oxlint-disable-next-line react/refs
       ref,
+      // oxlint-disable-next-line react/refs
       innerRef
     ),
     type: 'text',
@@ -244,10 +263,10 @@ export const Input = forwardRef<
   };
 
   const clearButtonElement =
-    hasClearButton && value ? (
+    hasClearButton && (shouldShowClearButton || value) ? (
       <button
         tabIndex={-1}
-        className={getClassName('__clear-icon')}
+        className="Input__clear-icon"
         onClick={() => onChange('')}
         type="button"
         aria-label={i18n('icu:cancel')}
@@ -256,9 +275,8 @@ export const Input = forwardRef<
 
   const lengthCountElement = lengthCount >= whenToShowRemainingCount && (
     <div
-      className={classNames(getClassName('__remaining-count'), {
-        [getClassName('__remaining-count--warn')]:
-          lengthCount >= whenToWarnRemainingCount,
+      className={classNames('Input__remaining-count', {
+        'Input__remaining-count--warn': lengthCount >= whenToWarnRemainingCount,
       })}
     >
       {maxLengthCount - lengthCount}
@@ -268,12 +286,12 @@ export const Input = forwardRef<
   return (
     <div
       className={classNames(
-        getClassName('__container'),
-        expandable && getClassName('__container--expandable'),
-        disabled && getClassName('__container--disabled')
+        'Input__container',
+        disabled && 'Input__container--disabled',
+        className
       )}
     >
-      {icon ? <div className={getClassName('__icon')}>{icon}</div> : null}
+      {icon ? <div className="Input__icon">{icon}</div> : null}
       {isTextarea || forceTextarea ? (
         <textarea dir="auto" rows={1} {...inputProps} />
       ) : (
@@ -281,16 +299,16 @@ export const Input = forwardRef<
       )}
       {isLarge ? (
         <>
-          <div className={getClassName('__controls')}>
+          <div className="Input__controls">
             {clearButtonElement}
             {children}
           </div>
-          <div className={getClassName('__remaining-count--large')}>
+          <div className="Input__remaining-count--large">
             {lengthCountElement}
           </div>
         </>
       ) : (
-        <div className={getClassName('__controls')}>
+        <div className="Input__controls">
           {lengthCountElement}
           {clearButtonElement}
           {children}

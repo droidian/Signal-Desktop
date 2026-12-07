@@ -10,16 +10,22 @@ import {
   getBadgesPath,
   getDraftPath,
   getDownloadsPath,
-  getPath,
+  getAttachmentsPath,
   getStickersPath,
   getTempPath,
   getUpdateCachePath,
-} from './attachments.node.js';
-import { createLogger } from '../ts/logging/log.std.js';
+} from './attachments.node.ts';
+import { createLogger } from '../ts/logging/log.std.ts';
+import { isPathInside } from '../ts/util/isPathInside.node.ts';
 
 const log = createLogger('protocol_filter');
 
 type CallbackType = (response: string | ProtocolResponse) => void;
+
+export type FileHandlerType = (
+  request: ProtocolRequest,
+  callback: CallbackType
+) => void;
 
 function _eliminateAllAfterCharacter(
   string: string,
@@ -50,15 +56,19 @@ export function _urlToPath(
   return withoutQuerystring;
 }
 
-function _createFileHandler({
+export function _createFileHandler({
   userDataPath,
+  unresolvedUserDataPath,
   installPath,
+  unresolvedInstallPath,
   isWindows,
 }: {
   userDataPath: string;
+  unresolvedUserDataPath: string;
   installPath: string;
+  unresolvedInstallPath: string;
   isWindows: boolean;
-}) {
+}): FileHandlerType {
   const allowedRoots = [
     userDataPath,
     installPath,
@@ -66,10 +76,19 @@ function _createFileHandler({
     getBadgesPath(userDataPath),
     getDraftPath(userDataPath),
     getDownloadsPath(userDataPath),
-    getPath(userDataPath),
+    getAttachmentsPath(userDataPath),
     getStickersPath(userDataPath),
     getTempPath(userDataPath),
     getUpdateCachePath(userDataPath),
+  ];
+  const allowedRootsCased = allowedRoots.map(root =>
+    isWindows ? root.toLowerCase() : root
+  );
+  const lexicalRootsCased = [
+    ...allowedRootsCased,
+    ...[unresolvedUserDataPath, unresolvedInstallPath].map(root =>
+      isWindows ? root.toLowerCase() : root
+    ),
   ];
   return (request: ProtocolRequest, callback: CallbackType): void => {
     let targetPath;
@@ -87,6 +106,13 @@ function _createFileHandler({
 
       // normalize() is primarily useful here for switching / to \ on windows
       const target = normalize(targetPath);
+      const targetCased = isWindows ? target.toLowerCase() : target;
+      if (!lexicalRootsCased.some(root => isPathInside(targetCased, root))) {
+        log.info(`Warning: denying request to unresolved path '${target}'`);
+        callback({ error: -10 });
+        return;
+      }
+
       // here we attempt to follow symlinks to the ultimate final path, reflective of what
       //   we do in main.js on userDataPath and installPath
       const realPath = existsSync(target) ? realpathSync(target) : target;
@@ -102,15 +128,15 @@ function _createFileHandler({
         return;
       }
 
-      for (const root of allowedRoots) {
-        if (properCasing.startsWith(isWindows ? root.toLowerCase() : root)) {
+      for (const root of allowedRootsCased) {
+        if (isPathInside(properCasing, root)) {
           callback({ path: realPath });
           return;
         }
       }
 
       log.info(
-        `Warning: denying request to path '${realPath}' (allowedRoots: '${allowedRoots}')`
+        `Warning: denying request to path '${realPath}' (allowedRoots: '${allowedRoots.join(', ')}')`
       );
       callback({ error: -10 });
     } catch (err) {
@@ -128,17 +154,27 @@ function _createFileHandler({
 export function installFileHandler({
   session,
   userDataPath,
+  unresolvedUserDataPath,
   installPath,
+  unresolvedInstallPath,
   isWindows,
 }: {
   session: Session;
   userDataPath: string;
+  unresolvedUserDataPath: string;
   installPath: string;
+  unresolvedInstallPath: string;
   isWindows: boolean;
 }): void {
   session.protocol.interceptFileProtocol(
     'file',
-    _createFileHandler({ userDataPath, installPath, isWindows })
+    _createFileHandler({
+      userDataPath,
+      unresolvedUserDataPath,
+      installPath,
+      unresolvedInstallPath,
+      isWindows,
+    })
   );
 }
 

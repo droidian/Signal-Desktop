@@ -5,8 +5,8 @@ import { ipcRenderer } from 'electron';
 import type {
   PromptOSAuthReasonType,
   PromptOSAuthResultType,
-} from './os/promptOSAuthMain.main.js';
-import { missingCaseError } from './missingCaseError.std.js';
+} from './os/promptOSAuthMain.main.ts';
+import { missingCaseError } from './missingCaseError.std.ts';
 
 export async function promptOSAuth(
   reason: PromptOSAuthReasonType
@@ -14,11 +14,14 @@ export async function promptOSAuth(
   return new Promise<PromptOSAuthResultType>((resolve, _reject) => {
     let localeString: string | undefined;
 
-    // TODO: DESKTOP-8895
     if (window.Signal.OS.isMacOS()) {
       if (reason === 'enable-backups') {
         localeString = window.SignalContext.i18n(
           'icu:Preferences__local-backups--enable--os-prompt--mac'
+        );
+      } else if (reason === 'link-device') {
+        localeString = window.SignalContext.i18n(
+          'icu:LinkDevice--OSPrompt--Mac'
         );
       } else if (reason === 'plaintext-export') {
         localeString = window.SignalContext.i18n(
@@ -26,7 +29,7 @@ export async function promptOSAuth(
         );
       } else if (reason === 'view-aep') {
         localeString = window.SignalContext.i18n(
-          'icu:Preferences--local-backups--view-backup-key--os-prompt--mac'
+          'icu:Preferences--local-backups--view-recovery-key--os-prompt--mac'
         );
       } else {
         throw missingCaseError(reason);
@@ -38,13 +41,17 @@ export async function promptOSAuth(
         localeString = window.SignalContext.i18n(
           'icu:Preferences__local-backups--enable--os-prompt--windows'
         );
+      } else if (reason === 'link-device') {
+        localeString = window.SignalContext.i18n(
+          'icu:LinkDevice--OSPrompt--Windows'
+        );
       } else if (reason === 'plaintext-export') {
         localeString = window.SignalContext.i18n(
           'icu:PlaintextExport--OSPrompt--Windows'
         );
       } else if (reason === 'view-aep') {
         localeString = window.SignalContext.i18n(
-          'icu:Preferences--local-backups--view-backup-key--os-prompt--windows'
+          'icu:Preferences--local-backups--view-recovery-key--os-prompt--windows'
         );
       } else {
         throw missingCaseError(reason);

@@ -1,18 +1,19 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { useSelector } from 'react-redux';
 
-import type { MutableRefObject } from 'react';
+import type { JSX } from 'react';
 
-import { ProfileEditor } from '../../components/ProfileEditor.dom.js';
-import { useConversationsActions } from '../ducks/conversations.preload.js';
-import { useToastActions } from '../ducks/toast.preload.js';
-import { useUsernameActions } from '../ducks/username.preload.js';
+import { ProfileEditor } from '../../components/ProfileEditor.dom.tsx';
+import { saveAttachmentToDisk } from '../../util/migrations.preload.ts';
+import { useConversationsActions } from '../ducks/conversations.preload.ts';
+import { useToastActions } from '../ducks/toast.preload.ts';
+import { useUsernameActions } from '../ducks/username.preload.ts';
 import {
   getMe,
   getProfileUpdateError,
-} from '../selectors/conversations.dom.js';
+} from '../selectors/conversations.dom.ts';
 import {
   getEmojiSkinToneDefault,
   getHasCompletedUsernameLinkOnboarding,
@@ -20,28 +21,26 @@ import {
   getUsernameLink,
   getUsernameLinkColor,
   getUsernameLinkCorrupted,
-} from '../selectors/items.dom.js';
-import { getIntl } from '../selectors/user.std.js';
+} from '../selectors/items.dom.ts';
+import { getIntl } from '../selectors/user.std.ts';
 import {
   getUsernameEditState,
   getUsernameLinkState,
-} from '../selectors/username.std.js';
-import { SmartUsernameEditor } from './UsernameEditor.preload.js';
-import { getSelectedLocation } from '../selectors/nav.preload.js';
-import { useNavActions } from '../ducks/nav.std.js';
-import { NavTab, SettingsPage } from '../../types/Nav.std.js';
+} from '../selectors/username.std.ts';
+import { SmartUsernameEditor } from './UsernameEditor.preload.tsx';
+import { getSelectedLocation } from '../selectors/nav.std.ts';
+import { useNavActions } from '../ducks/nav.std.ts';
+import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 
-import type { ProfileEditorPage } from '../../types/Nav.std.js';
-import type { SmartUsernameEditorProps } from './UsernameEditor.preload.js';
-import { ConfirmationDialog } from '../../components/ConfirmationDialog.dom.js';
+import type { ProfileEditorPage } from '../../types/Nav.std.ts';
+import type { SmartUsernameEditorProps } from './UsernameEditor.preload.tsx';
+import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
 
 function renderUsernameEditor(props: SmartUsernameEditorProps): JSX.Element {
   return <SmartUsernameEditor {...props} />;
 }
 
-export const SmartProfileEditor = memo(function SmartProfileEditor(props: {
-  contentsRef: MutableRefObject<HTMLDivElement | null>;
-}) {
+export const SmartProfileEditor = memo(function SmartProfileEditor() {
   const i18n = useSelector(getIntl);
   const {
     aboutEmoji,
@@ -71,7 +70,6 @@ export const SmartProfileEditor = memo(function SmartProfileEditor(props: {
     deleteAvatarFromDisk,
     myProfileChanged,
     replaceAvatar,
-    saveAttachment,
     saveAvatarToDisk,
     setProfileUpdateError,
   } = useConversationsActions();
@@ -89,14 +87,15 @@ export const SmartProfileEditor = memo(function SmartProfileEditor(props: {
   let errorDialog: JSX.Element | undefined;
   if (hasError) {
     errorDialog = (
-      <ConfirmationDialog
-        dialogName="ProfileEditorModal.error"
-        cancelText={i18n('icu:Confirmation--confirm')}
-        i18n={i18n}
-        onClose={() => setProfileUpdateError(false)}
+      <AxoConfirmDialog.Root
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:ProfileEditorModal--error')}
+        open
+        onOpenChange={() => setProfileUpdateError(false)}
       >
-        {i18n('icu:ProfileEditorModal--error')}
-      </ConfirmationDialog>
+        <AxoConfirmDialog.Ok />
+      </AxoConfirmDialog.Root>
     );
   }
 
@@ -109,7 +108,7 @@ export const SmartProfileEditor = memo(function SmartProfileEditor(props: {
 
   const editState = selectedLocation.details.state;
   const setEditState = (newState: ProfileEditorPage) => {
-    changeLocation({
+    void changeLocation({
       tab: NavTab.Settings,
       details: {
         page: SettingsPage.Profile,
@@ -125,7 +124,6 @@ export const SmartProfileEditor = memo(function SmartProfileEditor(props: {
         aboutEmoji={aboutEmoji}
         aboutText={aboutText}
         color={color}
-        contentsRef={props.contentsRef}
         conversationId={conversationId}
         deleteAvatarFromDisk={deleteAvatarFromDisk}
         deleteUsername={deleteUsername}
@@ -143,7 +141,7 @@ export const SmartProfileEditor = memo(function SmartProfileEditor(props: {
         renderUsernameEditor={renderUsernameEditor}
         replaceAvatar={replaceAvatar}
         resetUsernameLink={resetUsernameLink}
-        saveAttachment={saveAttachment}
+        saveAttachmentToDisk={saveAttachmentToDisk}
         saveAvatarToDisk={saveAvatarToDisk}
         setEditState={setEditState}
         setUsernameEditState={setUsernameEditState}

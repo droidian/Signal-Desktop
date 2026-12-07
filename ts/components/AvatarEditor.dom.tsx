@@ -1,42 +1,44 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import lodash from 'lodash';
 
-import type { AvatarColorType } from '../types/Colors.std.js';
 import type {
+  AvatarColorType,
   AvatarDataType,
   DeleteAvatarFromDiskActionType,
   ReplaceAvatarActionType,
   SaveAvatarToDiskActionType,
-} from '../types/Avatar.std.js';
-import { AvatarIconEditor } from './AvatarIconEditor.dom.js';
-import { AvatarModalButtons } from './AvatarModalButtons.dom.js';
-import { AvatarPreview } from './AvatarPreview.dom.js';
-import { AvatarTextEditor } from './AvatarTextEditor.dom.js';
-import { AvatarUploadButton } from './AvatarUploadButton.dom.js';
-import { BetterAvatar } from './BetterAvatar.dom.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { avatarDataToBytes } from '../util/avatarDataToBytes.dom.js';
-import { createAvatarData } from '../util/createAvatarData.std.js';
-import { isSameAvatarData } from '../util/isSameAvatarData.std.js';
-import { missingCaseError } from '../util/missingCaseError.std.js';
-import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.js';
+} from '../types/Avatar.std.ts';
+import { AvatarIconEditor } from './AvatarIconEditor.dom.tsx';
+import { AvatarModalButtons } from './AvatarModalButtons.dom.tsx';
+import { AvatarPreview } from './AvatarPreview.dom.tsx';
+import { AvatarTextEditor } from './AvatarTextEditor.dom.tsx';
+import { AvatarUploadButton } from './AvatarUploadButton.dom.tsx';
+import { BetterAvatar } from './BetterAvatar.dom.tsx';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { avatarDataToBytes } from '../util/avatarDataToBytes.dom.ts';
+import { createAvatarData } from '../util/createAvatarData.std.ts';
+import { isSameAvatarData } from '../util/isSameAvatarData.std.ts';
+import { missingCaseError } from '../util/missingCaseError.std.ts';
+import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
 
 const { isEqual } = lodash;
 
 export type PropsType = {
   avatarColor?: AvatarColorType;
   avatarUrl?: string;
-  avatarValue?: Uint8Array;
+  avatarValue?: Uint8Array<ArrayBuffer>;
   conversationId?: string;
   conversationTitle?: string;
   deleteAvatarFromDisk: DeleteAvatarFromDiskActionType;
   i18n: LocalizerType;
+  isInsideDialog: boolean;
   isGroup?: boolean;
   onCancel: () => unknown;
-  onSave: (buffer: Uint8Array | undefined) => unknown;
+  onSave: (buffer: Uint8Array<ArrayBuffer> | undefined) => unknown;
   userAvatarData: ReadonlyArray<AvatarDataType>;
   replaceAvatar: ReplaceAvatarActionType;
   saveAvatarToDisk: SaveAvatarToDiskActionType;
@@ -56,6 +58,7 @@ export function AvatarEditor({
   conversationTitle,
   deleteAvatarFromDisk,
   i18n,
+  isInsideDialog,
   isGroup,
   onCancel,
   onSave,
@@ -66,12 +69,12 @@ export function AvatarEditor({
   const [provisionalSelectedAvatar, setProvisionalSelectedAvatar] = useState<
     AvatarDataType | undefined
   >();
-  const [avatarPreview, setAvatarPreview] = useState<Uint8Array | undefined>(
-    avatarValue
-  );
-  const [initialAvatar, setInitialAvatar] = useState<Uint8Array | undefined>(
-    avatarValue
-  );
+  const [avatarPreview, setAvatarPreview] = useState<
+    Uint8Array<ArrayBuffer> | undefined
+  >(avatarValue);
+  const [initialAvatar, setInitialAvatar] = useState<
+    Uint8Array<ArrayBuffer> | undefined
+  >(avatarValue);
   const [localAvatarData, setLocalAvatarData] = useState<Array<AvatarDataType>>(
     userAvatarData.slice()
   );
@@ -87,10 +90,14 @@ export function AvatarEditor({
     [localAvatarData]
   );
 
-  const tryClose = useRef<() => void | undefined>();
+  const tryClose = useRef<(() => void) | null>(null);
   const [confirmDiscardModal, confirmDiscardIf] = useConfirmDiscard({
     i18n,
     name: 'AvatarEditor',
+    // @ts-expect-error ConfirmationDialog migration: Needs title
+    title: null,
+    // @ts-expect-error ConfirmationDialog migration: Needs description
+    description: null,
     tryClose,
   });
 
@@ -101,6 +108,7 @@ export function AvatarEditor({
     const onDiscard = () => undefined;
     confirmDiscardIf(hasChanges, onDiscard);
   }, [confirmDiscardIf, hasChanges]);
+  // oxlint-disable-next-line react/refs
   tryClose.current = onTryClose;
 
   const selectedAvatar = getSelectedAvatar(provisionalSelectedAvatar);
@@ -166,32 +174,35 @@ export function AvatarEditor({
     ]
   );
 
-  const handleAvatarLoaded = useCallback((avatarBuffer: Uint8Array) => {
-    setAvatarPreview(avatarBuffer);
-    setInitialAvatar(avatarBuffer);
-  }, []);
+  const handleAvatarLoaded = useCallback(
+    (avatarBuffer: Uint8Array<ArrayBuffer>) => {
+      setAvatarPreview(avatarBuffer);
+      setInitialAvatar(avatarBuffer);
+    },
+    []
+  );
 
   let content: JSX.Element | undefined;
 
   if (editMode === EditMode.Main) {
-    content = (
+    const body = (
       <>
-        <div className="AvatarEditor__preview">
-          <AvatarPreview
-            avatarColor={avatarColor}
-            avatarUrl={pendingClear ? undefined : avatarUrl}
-            avatarValue={avatarPreview}
-            conversationTitle={conversationTitle}
-            i18n={i18n}
-            isEditable
-            isGroup={isGroup}
-            onAvatarLoaded={handleAvatarLoaded}
-            onClear={() => {
-              setPendingClear(true);
-              setAvatarPreview(undefined);
-              setProvisionalSelectedAvatar(undefined);
-            }}
-          />
+        <AvatarPreview
+          avatarColor={avatarColor}
+          avatarUrl={pendingClear ? undefined : avatarUrl}
+          avatarValue={avatarPreview}
+          conversationTitle={conversationTitle}
+          i18n={i18n}
+          isEditable
+          isGroup={isGroup}
+          onAvatarLoaded={handleAvatarLoaded}
+          onClear={() => {
+            setPendingClear(true);
+            setAvatarPreview(undefined);
+            setProvisionalSelectedAvatar(undefined);
+          }}
+        />
+        <div className="AvatarEditor__top-buttons__container">
           <div className="AvatarEditor__top-buttons">
             <AvatarUploadButton
               className="AvatarEditor__button AvatarEditor__button--photo"
@@ -248,35 +259,56 @@ export function AvatarEditor({
             />
           ))}
         </div>
-        <AvatarModalButtons
-          hasChanges={hasChanges}
-          i18n={i18n}
-          onCancel={() => {
-            setAvatarPreview(initialAvatar);
-            setPendingClear(false);
-
-            // Delay navigation until new avatar data resolves and we are no longer dirty
-            setTimeout(() => onCancel(), 500);
-          }}
-          onSave={() => {
-            if (selectedAvatar) {
-              replaceAvatar(selectedAvatar, selectedAvatar, conversationId);
-            }
-
-            setInitialAvatar(avatarPreview);
-            setPendingClear(false);
-
-            // Delay navigation until new avatar data resolves and we are no longer dirty
-            setTimeout(() => onSave(avatarPreview), 500);
-          }}
-        />
       </>
     );
+
+    const footer = (
+      <AvatarModalButtons
+        isInsideDialog={isInsideDialog}
+        hasChanges={hasChanges}
+        i18n={i18n}
+        onCancel={() => {
+          setAvatarPreview(initialAvatar);
+          setPendingClear(false);
+
+          // Delay navigation until new avatar data resolves and we are no longer dirty
+          setTimeout(() => onCancel(), 500);
+        }}
+        onSave={() => {
+          if (selectedAvatar) {
+            replaceAvatar(selectedAvatar, selectedAvatar, conversationId);
+          }
+
+          setInitialAvatar(avatarPreview);
+          setPendingClear(false);
+
+          // Delay navigation until new avatar data resolves and we are no longer dirty
+          setTimeout(() => onSave(avatarPreview), 500);
+        }}
+      />
+    );
+
+    if (isInsideDialog) {
+      content = (
+        <>
+          <AxoDialog.Body forceMaxHeight>{body}</AxoDialog.Body>
+          <AxoDialog.Footer>{footer}</AxoDialog.Footer>
+        </>
+      );
+    } else {
+      content = (
+        <>
+          {body}
+          {footer}
+        </>
+      );
+    }
   } else if (editMode === EditMode.Text) {
     content = (
       <AvatarTextEditor
         avatarData={selectedAvatar}
         i18n={i18n}
+        isInsideDialog={isInsideDialog}
         onCancel={() => {
           setEditMode(EditMode.Main);
           if (selectedAvatar) {
@@ -313,6 +345,7 @@ export function AvatarEditor({
       <AvatarIconEditor
         avatarData={selectedAvatar}
         i18n={i18n}
+        isInsideDialog={isInsideDialog}
         onClose={avatarData => {
           if (avatarData) {
             updateAvatarDataList(avatarData, selectedAvatar);
@@ -327,7 +360,7 @@ export function AvatarEditor({
   }
 
   return (
-    <div className="AvatarEditor">
+    <div>
       {confirmDiscardModal}
       {content}
     </div>

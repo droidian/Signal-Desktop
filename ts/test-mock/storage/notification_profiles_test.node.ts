@@ -3,21 +3,51 @@
 
 import assert from 'node:assert';
 import { Proto, StorageState } from '@signalapp/mock-server';
+import type { StorageStateRecord } from '@signalapp/mock-server';
 import { expect } from 'playwright/test';
-import Long from 'long';
 
-import * as Bytes from '../../Bytes.std.js';
-import * as durations from '../../util/durations/index.std.js';
-import { dropNull } from '../../util/dropNull.std.js';
-import { constantTimeEqual } from '../../Crypto.node.js';
-import { generateNotificationProfileId } from '../../types/NotificationProfile-node.node.js';
-import { Bootstrap, debug } from './fixtures.node.js';
-import { typeIntoInput } from '../helpers.node.js';
+import * as Bytes from '../../Bytes.std.ts';
+import * as durations from '../../util/durations/index.std.ts';
+import { dropNull } from '../../util/dropNull.std.ts';
+import { constantTimeEqual } from '../../Crypto.node.ts';
+import { generateNotificationProfileId } from '../../types/NotificationProfile-node.node.ts';
+import { Bootstrap, debug } from './fixtures.node.ts';
+import { typeIntoInput } from '../helpers.node.ts';
 
-import type { App } from './fixtures.node.js';
-import { DayOfWeek } from '../../types/NotificationProfile.std.js';
+import type { App } from './fixtures.node.ts';
+import { DayOfWeek } from '../../types/NotificationProfile.std.ts';
 
 const IdentifierType = Proto.ManifestRecord.Identifier.Type;
+
+function isActiveNotificationProfile(
+  record: StorageStateRecord
+): record is StorageStateRecord<{
+  notificationProfile: Proto.NotificationProfile.Params;
+}> {
+  return (
+    record.type === IdentifierType.NOTIFICATION_PROFILE &&
+    record.record.notificationProfile != null &&
+    !record.record.notificationProfile.deletedAtTimestampMs
+  );
+}
+
+export const DEFAULT_PROFILE = {
+  allowAllCalls: true,
+  allowAllMentions: false,
+  scheduleStartTime: 900,
+  scheduleEndTime: 1700,
+  scheduleEnabled: false,
+  scheduleDaysEnabled: [
+    DayOfWeek.MONDAY,
+    DayOfWeek.TUESDAY,
+    DayOfWeek.WEDNESDAY,
+    DayOfWeek.THURSDAY,
+    DayOfWeek.FRIDAY,
+  ],
+  emoji: null,
+  allowedMembers: null,
+  deletedAtTimestampMs: null,
+};
 
 describe('storage service/notification profiles', function (this: Mocha.Suite) {
   this.timeout(durations.MINUTE);
@@ -61,9 +91,6 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
 
     const state = await phone.expectStorageState('initial state');
 
-    // wait for initial sync storage service update
-    const secondState = await phone.waitForStorageState({ after: state });
-
     debug('Opening settings tab');
     await window.locator('[data-testid="NavTabsItem--Settings"]').click();
 
@@ -72,7 +99,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
 
     const profileName = 'NewProfile';
     debug('Starting Notification Profiles onboarding');
-    await window.getByRole('button', { name: 'Set up' }).click();
+    await window.getByRole('button', { name: 'Notification profiles' }).click();
 
     debug('Dismiss onboarding dialog');
     await window.getByRole('button', { name: 'Continue' }).click();
@@ -92,7 +119,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     await window.locator('button[role="switch"]').click();
     await window.getByRole('button', { name: 'Next' }).click();
 
-    debug('Done page');
+    debug('Done with schedule page');
     await window.getByRole('button', { name: 'Done' }).click();
 
     debug('List page');
@@ -100,26 +127,20 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
       window.getByTestId(`EditProfile--${profileName}`)
     ).toBeVisible();
 
-    // finally, this storage service update should include the new notification profile
-    const thirdState = await phone.waitForStorageState({
-      after: secondState,
+    const createdState = await phone.waitForStorageState({
+      after: state,
+      predicate: storageState =>
+        storageState.hasRecord(
+          ({ record }) =>
+            record.notificationProfile?.name === profileName &&
+            record.notificationProfile.scheduleEnabled === true
+        ),
     });
 
-    let profileId: Uint8Array | undefined;
-    const profilewasAdded = thirdState.hasRecord(record => {
-      const isMatch =
-        record.type === IdentifierType.NOTIFICATION_PROFILE &&
-        record.record?.notificationProfile?.name === profileName &&
-        record.record?.notificationProfile?.scheduleEnabled === true;
-      if (isMatch) {
-        profileId = dropNull(record.record?.notificationProfile?.id);
-      }
-
-      return isMatch;
-    });
-    if (!profilewasAdded) {
-      throw new Error('Did not find new profile in storage service');
-    }
+    const profile = createdState
+      .filterRecords(isActiveNotificationProfile)
+      .find(({ record }) => record.notificationProfile.name === profileName);
+    const profileId = dropNull(profile?.record.notificationProfile.id);
     if (!profileId || !profileId.length) {
       throw new Error('No profileId found on new notification record');
     }
@@ -131,10 +152,10 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     await window.getByTestId('EditSchedule').click();
     await window.locator('button[role="switch"]').click();
 
-    debug('Done page');
+    debug('Done with schedule page');
     await window.getByRole('button', { name: 'Done' }).click();
 
-    debug('Done page');
+    debug('Done with edit page');
     await window.getByRole('button', { name: 'Done' }).click();
 
     debug('List page');
@@ -142,27 +163,23 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
       window.getByTestId(`EditProfile--${profileName}`)
     ).toBeVisible();
 
-    // finally, this storage service update should include the new notification profile
-    const fourthState = await phone.waitForStorageState({
-      after: secondState,
+    const updatedState = await phone.waitForStorageState({
+      after: createdState,
+      predicate: storageState =>
+        storageState.hasRecord(record => {
+          return (
+            record.type === IdentifierType.NOTIFICATION_PROFILE &&
+            record.record.notificationProfile?.name === profileName &&
+            record.record.notificationProfile?.scheduleEnabled === false
+          );
+        }),
     });
-
-    const profileScheduleIsOff = fourthState.hasRecord(record => {
-      return (
-        record.type === IdentifierType.NOTIFICATION_PROFILE &&
-        record.record?.notificationProfile?.name === profileName &&
-        record.record?.notificationProfile?.scheduleEnabled === false
-      );
-    });
-    if (!profileScheduleIsOff) {
-      throw new Error('Profile schedule was not disabled in storage service');
-    }
 
     debug('Opening chats tab');
     await window.locator('[data-testid="NavTabsItem--Chats"]').click();
 
     debug('Click triple-dot button');
-    await window.getByRole('button', { name: 'More Actions' }).click();
+    await window.getByRole('button', { name: 'More actions' }).click();
     await window
       .getByRole('menuitem', { name: 'Notification profile', exact: true })
       .click();
@@ -170,35 +187,20 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     debug('Click to add enabled=true override');
     await window.getByRole('menuitem', { name: profileName }).click();
 
-    // finally, this storage service update should have the new override
-    const fifthState = await phone.waitForStorageState({
-      after: secondState,
+    await phone.waitForStorageState({
+      after: updatedState,
+      predicate: storageState => {
+        const id =
+          storageState.getAccountRecord()?.notificationProfileManualOverride
+            ?.override?.enabled?.id;
+        return id != null && constantTimeEqual(id, profileId);
+      },
     });
-
-    const acountRecordHasOverride = fifthState.hasRecord(record => {
-      const id =
-        record.record?.account?.notificationProfileManualOverride?.enabled?.id;
-
-      return Boolean(
-        record.type === IdentifierType.ACCOUNT &&
-          id &&
-          id.length &&
-          profileId &&
-          constantTimeEqual(id, profileId)
-      );
-    });
-    if (!acountRecordHasOverride) {
-      throw new Error('Did not find matching override in storage service');
-    }
   });
 
   it('reconciles profiles from storage service when sync is reenabled', async () => {
     const { phone } = bootstrap;
     const window = await app.getWindow();
-
-    const starting = await phone.expectStorageState('initial state');
-
-    const firstState = await phone.waitForStorageState({ after: starting });
 
     debug('Opening settings tab');
     await window.locator('[data-testid="NavTabsItem--Settings"]').click();
@@ -207,7 +209,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     await window.getByRole('button', { name: 'Notifications' }).click();
 
     debug('Open Notification Profiles list page');
-    await window.getByRole('button', { name: 'Set up' }).click();
+    await window.getByRole('button', { name: 'Notification profiles' }).click();
 
     debug('Dismiss onboarding dialog');
     await window.getByRole('button', { name: 'Continue' }).click();
@@ -231,22 +233,11 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
       generateNotificationProfileId()
     );
 
-    const DEFAULT_PROFILE = {
-      allowAllCalls: true,
-      allowAllMentions: false,
-      scheduleStartTime: 900,
-      scheduleEndTime: 1700,
-      scheduleEnabled: false,
-      scheduleDaysEnabled: [
-        DayOfWeek.MONDAY,
-        DayOfWeek.TUESDAY,
-        DayOfWeek.WEDNESDAY,
-        DayOfWeek.THURSDAY,
-        DayOfWeek.FRIDAY,
-      ],
-    };
-
+    let uploadedState: StorageState;
     {
+      const firstState = await phone.expectStorageState(
+        'before adding profiles'
+      );
       let newState = firstState.addRecord({
         type: IdentifierType.NOTIFICATION_PROFILE,
         record: {
@@ -254,7 +245,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
             id: notificationProfileId1,
             name: notificationProfileName1,
             color: 0xffff0000,
-            createdAtMs: Long.fromNumber(now + 1),
+            createdAtMs: BigInt(now + 1),
             ...DEFAULT_PROFILE,
           },
         },
@@ -267,7 +258,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
             id: notificationProfileId2,
             name: notificationProfileName2,
             color: 0xff00ff00,
-            createdAtMs: Long.fromNumber(now + 2),
+            createdAtMs: BigInt(now + 2),
             ...DEFAULT_PROFILE,
             allowAllCalls: false,
           },
@@ -276,20 +267,23 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
 
       newState = newState.updateAccount({
         notificationProfileManualOverride: {
-          enabled: {
-            id: notificationProfileId1,
+          override: {
+            enabled: {
+              id: notificationProfileId1,
+              endAtTimestampMs: null,
+            },
           },
         },
       });
 
-      await phone.setStorageState(newState);
+      uploadedState = await phone.setStorageState(newState);
     }
 
     debug('Waiting for desktop to process storage service updates');
     await phone.sendFetchStorage({
       timestamp: bootstrap.getTimestamp(),
     });
-    await app.waitForManifestVersion(firstState.version + 1);
+    await app.waitForManifestVersion(uploadedState.version);
 
     debug('Now we should be on the Notification Profiles list page');
     await expect(
@@ -303,7 +297,10 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     await window.locator('button[role="switch"]').click();
 
     const secondState = await phone.waitForStorageState({
-      after: firstState,
+      after: uploadedState,
+      predicate: storageState =>
+        storageState.getAccountRecord()?.notificationProfileSyncDisabled ===
+        true,
     });
 
     debug(
@@ -318,31 +315,14 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
 
     {
       const accountRecord = secondState.getAccountRecord();
-      if (!accountRecord?.notificationProfileSyncDisabled) {
-        throw new Error('Notification profile sync is disabled!');
-      }
 
-      assert.deepEqual(accountRecord?.notificationProfileManualOverride, {
-        enabled: {
-          id: notificationProfileId1,
-        },
-      });
-
-      let countOfProfiles = 0;
-      secondState.hasRecord(record => {
-        const deletedTimestamp =
-          record.record.notificationProfile?.deletedAtTimestampMs;
-        if (
-          record.type === IdentifierType.NOTIFICATION_PROFILE &&
-          (!deletedTimestamp || deletedTimestamp.isZero())
-        ) {
-          countOfProfiles += 1;
-        }
-        return false;
-      });
+      assert.deepEqual(
+        accountRecord?.notificationProfileManualOverride?.override?.enabled?.id,
+        notificationProfileId1
+      );
 
       assert.strictEqual(
-        countOfProfiles,
+        secondState.filterRecords(isActiveNotificationProfile).length,
         2,
         'Expect the original two still in storage service'
       );
@@ -357,10 +337,10 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     await window.getByTestId('EditSchedule').click();
     await window.locator('button[role="switch"]').click();
 
-    debug('Done page');
+    debug('Done with schedule page');
     await window.getByRole('button', { name: 'Done' }).click();
 
-    debug('Done page');
+    debug('Done with edit page');
     await window.getByRole('button', { name: 'Done' }).click();
 
     debug('List page');
@@ -382,7 +362,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     debug('Schedule page');
     await window.getByRole('button', { name: 'Next' }).click();
 
-    debug('Done page');
+    debug('Done with schedule page');
     await window.getByRole('button', { name: 'Done' }).click();
 
     debug('List page');
@@ -399,7 +379,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
             id: notificationProfileId1,
             name: notificationProfileName1,
             color: 0xffff0000,
-            createdAtMs: Long.fromNumber(now + 1),
+            createdAtMs: BigInt(now + 1),
             ...DEFAULT_PROFILE,
           },
         },
@@ -412,7 +392,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
             id: notificationProfileId2,
             name: notificationProfileName2,
             color: 0xff00ff00,
-            createdAtMs: Long.fromNumber(now + 2),
+            createdAtMs: BigInt(now + 2),
             ...DEFAULT_PROFILE,
             allowAllCalls: false,
           },
@@ -426,7 +406,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
             id: notificationProfileId3,
             name: notificationProfileName3,
             color: 0xff0000ff,
-            createdAtMs: Long.fromNumber(now + 3),
+            createdAtMs: BigInt(now + 3),
             ...DEFAULT_PROFILE,
           },
         },
@@ -439,7 +419,7 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
             id: notificationProfileId4,
             name: notificationProfileName4,
             color: 0xff0000ff,
-            createdAtMs: Long.fromNumber(now + 4),
+            createdAtMs: BigInt(now + 4),
             ...DEFAULT_PROFILE,
             allowAllCalls: false,
             scheduleStartTime: 1000,
@@ -451,14 +431,17 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
 
       newState = newState.updateAccount({
         notificationProfileManualOverride: {
-          enabled: {
-            id: notificationProfileId1,
+          override: {
+            enabled: {
+              id: notificationProfileId1,
+              endAtTimestampMs: null,
+            },
           },
         },
         notificationProfileSyncDisabled: false,
       });
 
-      await phone.setStorageState(newState);
+      uploadedState = await phone.setStorageState(newState);
     }
 
     // now desktop will see the off->on flip for sync, and reconcile profiles:
@@ -470,12 +453,13 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
     await phone.sendFetchStorage({
       timestamp: bootstrap.getTimestamp(),
     });
-    await app.waitForManifestVersion(secondState.version + 1);
+    await app.waitForManifestVersion(uploadedState.version);
 
     debug('Check what is on the list page now');
     await expect(
       window.getByTestId(`EditProfile--${notificationProfileName1}`)
     ).toBeVisible();
+    // Storage service reconciliation prefixes "Copy of" ("icu:NotificationProfile--copy-label")
     await expect(
       window.getByTestId(`EditProfile--Copy of ${notificationProfileName1}`)
     ).toBeVisible();
@@ -489,27 +473,28 @@ describe('storage service/notification profiles', function (this: Mocha.Suite) {
       window.getByTestId(`EditProfile--${notificationProfileName4}`)
     ).toBeVisible();
 
-    const thirdState = await phone.waitForStorageState({
-      after: secondState,
+    const expectedProfileNames = [
+      notificationProfileName1,
+      `Copy of ${notificationProfileName1}`,
+      notificationProfileName2,
+      notificationProfileName3,
+      notificationProfileName4,
+    ];
+    await phone.waitForStorageState({
+      after: uploadedState,
+      predicate: storageState => {
+        const profiles = storageState.filterRecords(
+          isActiveNotificationProfile
+        );
+        return (
+          profiles.length === expectedProfileNames.length &&
+          expectedProfileNames.every(name =>
+            profiles.some(
+              ({ record }) => record.notificationProfile.name === name
+            )
+          )
+        );
+      },
     });
-
-    let countOfProfiles = 0;
-    thirdState.hasRecord(record => {
-      const deletedTimestamp =
-        record.record.notificationProfile?.deletedAtTimestampMs;
-      if (
-        record.type === IdentifierType.NOTIFICATION_PROFILE &&
-        (!deletedTimestamp || deletedTimestamp.isZero())
-      ) {
-        countOfProfiles += 1;
-      }
-      return false;
-    });
-
-    assert.strictEqual(
-      countOfProfiles,
-      5,
-      'Expect all profiles in storage service'
-    );
   });
 });

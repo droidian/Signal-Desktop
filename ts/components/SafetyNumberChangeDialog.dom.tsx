@@ -1,31 +1,27 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import * as React from 'react';
-import lodash from 'lodash';
-import classNames from 'classnames';
-
-import { Avatar, AvatarSize } from './Avatar.dom.js';
-import type { ActionSpec } from './ConfirmationDialog.dom.js';
-import { ConfirmationDialog } from './ConfirmationDialog.dom.js';
-import { InContactsIcon } from './InContactsIcon.dom.js';
-import { Modal } from './Modal.dom.js';
-
-import type { ConversationType } from '../state/ducks/conversations.preload.js';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { ThemeType } from '../types/Util.std.js';
-import { isInSystemContacts } from '../util/isInSystemContacts.std.js';
-import { missingCaseError } from '../util/missingCaseError.std.js';
-import { ContextMenu } from './ContextMenu.dom.js';
-import { Theme } from '../util/theme.std.js';
-import { isNotNil } from '../util/isNotNil.std.js';
-import { MY_STORY_ID } from '../types/Stories.std.js';
-import type { ServiceIdString } from '../types/ServiceId.std.js';
-import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.js';
-import { UserText } from './UserText.dom.js';
-
-const { noop } = lodash;
+import { useState, useEffect, type JSX, useCallback } from 'react';
+import { Avatar, AvatarSize } from './Avatar.dom.tsx';
+import { InContactsIcon } from './InContactsIcon.dom.tsx';
+import type { ConversationType } from '../state/ducks/conversations.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import type { ThemeType } from '../types/Util.std.ts';
+import { isInSystemContacts } from '../util/isInSystemContacts.std.ts';
+import { missingCaseError } from '../util/missingCaseError.std.ts';
+import { isNotNil } from '../util/isNotNil.std.ts';
+import { MY_STORY_ID } from '../types/Stories.std.ts';
+import type { ServiceIdString } from '../types/ServiceId.std.ts';
+import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.ts';
+import { UserText } from './UserText.dom.tsx';
+import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { SAFETY_NUMBER_VIEWER_DIALOG_BODY_MAX_HEIGHT } from './SafetyNumberViewer.dom.tsx';
+import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
 
 enum DialogState {
   StartingInReview = 'StartingInReview',
@@ -100,45 +96,46 @@ export function SafetyNumberChangeDialog({
   const allVerified = contacts.every(item =>
     item.contacts.every(contact => contact.isVerified)
   );
-  const [dialogState, setDialogState] = React.useState<DialogState>(
+  const [dialogState, setDialogState] = useState<DialogState>(
     getStartingDialogState(totalCount)
   );
-  const [selectedContact, setSelectedContact] = React.useState<
-    ConversationType | undefined
-  >(undefined);
-  const cancelButtonRef = React.createRef<HTMLButtonElement>();
+  const [selectedContact, setSelectedContact] =
+    useState<ConversationType | null>(null);
 
-  React.useEffect(() => {
-    if (cancelButtonRef && cancelButtonRef.current) {
-      cancelButtonRef.current.focus();
-    }
-  }, [cancelButtonRef, contacts]);
-
-  React.useEffect(() => {
+  useEffect(() => {
     if (
       dialogState === DialogState.ExplicitReviewStep &&
       (totalCount === 0 || allVerified)
     ) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setDialogState(DialogState.ExplicitReviewComplete);
     }
   }, [allVerified, dialogState, setDialogState, totalCount]);
 
-  const onClose = selectedContact
-    ? () => {
-        setSelectedContact(undefined);
-      }
-    : onCancel;
+  const onClearSelectedContact = useCallback(() => {
+    setSelectedContact(null);
+  }, []);
 
   if (selectedContact) {
     return (
-      <Modal
-        modalName="SafetyNumberChangeDialog"
-        hasXButton
-        i18n={i18n}
-        onClose={onClose}
-      >
-        {renderSafetyNumber({ contactID: selectedContact.id, onClose })}
-      </Modal>
+      <AxoDialog.Root open onOpenChange={onClearSelectedContact}>
+        <AxoDialog.Content size="md" escape="cancel-is-destructive">
+          <AxoDialog.Header>
+            <AxoDialog.Back onClick={onClearSelectedContact} />
+            <AxoDialog.Title>
+              {i18n('icu:SafetyNumberModal__title')}
+            </AxoDialog.Title>
+          </AxoDialog.Header>
+          <AxoDialog.Body
+            maxHeight={SAFETY_NUMBER_VIEWER_DIALOG_BODY_MAX_HEIGHT}
+          >
+            {renderSafetyNumber({
+              contactID: selectedContact.id,
+              onClose: onClearSelectedContact,
+            })}
+          </AxoDialog.Body>
+        </AxoDialog.Content>
+      </AxoDialog.Root>
     );
   }
 
@@ -156,48 +153,61 @@ export function SafetyNumberChangeDialog({
     }
 
     return (
-      <ConfirmationDialog
-        key="SafetyNumberChangeDialog.reviewing"
-        dialogName="SafetyNumberChangeDialog.reviewing"
-        actions={[
-          {
-            action: () => {
-              if (dialogState === DialogState.ExplicitReviewStep) {
-                setDialogState(DialogState.ExplicitReviewComplete);
-              } else {
-                onConfirm();
-              }
-            },
-            text,
-            style: 'affirmative',
-          },
-        ]}
-        hasXButton
-        i18n={i18n}
-        moduleClassName="module-SafetyNumberChangeDialog__confirm-dialog"
-        noMouseClose
-        onCancel={onClose}
-        onClose={noop}
-      >
-        <div className="module-SafetyNumberChangeDialog__shield-icon" />
-        <div className="module-SafetyNumberChangeDialog__title">
-          {i18n('icu:safetyNumberChanges')}
-        </div>
-        <div className="module-SafetyNumberChangeDialog__message">
-          {i18n('icu:safetyNumberChangeDialog__message')}
-        </div>
-        {contacts.map((section: StoryContacts) => (
-          <ContactSection
-            key={section.story?.name || 'default'}
-            section={section}
-            getPreferredBadge={getPreferredBadge}
-            i18n={i18n}
-            removeFromStory={removeFromStory}
-            setSelectedContact={setSelectedContact}
-            theme={theme}
-          />
-        ))}
-      </ConfirmationDialog>
+      <AxoDialog.Root open onOpenChange={onCancel}>
+        <AxoDialog.Content size="md" escape="cancel-is-destructive">
+          <AxoDialog.Body>
+            <div className={tw('mb-2.5 flex justify-center')}>
+              <ShieldIcon />
+            </div>
+            <div className={tw('text-center')}>
+              <AxoDialog.Title>
+                <span className={tw('type-title-medium')}>
+                  {i18n('icu:safetyNumberChanges')}
+                </span>
+              </AxoDialog.Title>
+              <AxoDialog.Description>
+                <p className={tw('mb-2.5')}>
+                  {i18n('icu:safetyNumberChangeDialog__message')}
+                </p>
+              </AxoDialog.Description>
+            </div>
+            {contacts.map((section: StoryContacts) => (
+              <ContactSection
+                key={section.story?.name || 'default'}
+                section={section}
+                getPreferredBadge={getPreferredBadge}
+                i18n={i18n}
+                removeFromStory={removeFromStory}
+                setSelectedContact={setSelectedContact}
+                theme={theme}
+              />
+            ))}
+          </AxoDialog.Body>
+          <AxoDialog.Footer>
+            <AxoDialog.Actions>
+              <AxoDialog.Action
+                variant="subtle-secondary"
+                onClick={onCancel}
+                autoFocus
+              >
+                {i18n('icu:cancel')}
+              </AxoDialog.Action>
+              <AxoDialog.Action
+                variant="strong-primary"
+                onClick={() => {
+                  if (dialogState === DialogState.ExplicitReviewStep) {
+                    setDialogState(DialogState.ExplicitReviewComplete);
+                  } else {
+                    onConfirm();
+                  }
+                }}
+              >
+                {text}
+              </AxoDialog.Action>
+            </AxoDialog.Actions>
+          </AxoDialog.Footer>
+        </AxoDialog.Content>
+      </AxoDialog.Root>
     );
   }
 
@@ -210,53 +220,56 @@ export function SafetyNumberChangeDialog({
     throw missingCaseError(dialogState);
   }
 
-  const actions: Array<ActionSpec> = [
-    {
-      action: onConfirm,
-      text,
-      style: 'affirmative',
-    },
-  ];
-
-  if (dialogState === DialogState.ExplicitReviewNeeded) {
-    actions.unshift({
-      action: () => setDialogState(DialogState.ExplicitReviewStep),
-      text: i18n('icu:safetyNumberChangeDialog__review'),
-    });
-  }
-
   return (
-    <ConfirmationDialog
-      key="SafetyNumberChangeDialog.manyContacts"
-      dialogName="SafetyNumberChangeDialog.manyContacts"
-      actions={actions}
-      hasXButton
-      i18n={i18n}
-      moduleClassName="module-SafetyNumberChangeDialog__confirm-dialog"
-      noMouseClose
-      noDefaultCancelButton={dialogState === DialogState.ExplicitReviewNeeded}
-      onCancel={onClose}
-      onClose={noop}
-    >
-      <div className="module-SafetyNumberChangeDialog__shield-icon" />
-      <div className="module-SafetyNumberChangeDialog__title">
-        {i18n('icu:safetyNumberChanges')}
-      </div>
-      <div
-        className={classNames(
-          'module-SafetyNumberChangeDialog__message',
-          dialogState === DialogState.ExplicitReviewComplete
-            ? 'module-SafetyNumberChangeDialog__message--narrow'
-            : undefined
-        )}
-      >
-        {dialogState === DialogState.ExplicitReviewNeeded
-          ? i18n('icu:safetyNumberChangeDialog__many-contacts', {
-              count: totalCount,
-            })
-          : i18n('icu:safetyNumberChangeDialog__post-review')}
-      </div>
-    </ConfirmationDialog>
+    <AxoDialog.Root open onOpenChange={onCancel}>
+      <AxoDialog.Content size="md" escape="cancel-is-destructive">
+        <AxoDialog.Body>
+          <div className={tw('mb-2.5 flex justify-center')}>
+            <ShieldIcon />
+          </div>
+          <div className={tw('text-center')}>
+            <AxoDialog.Title>
+              <span className={tw('type-title-medium')}>
+                {i18n('icu:safetyNumberChanges')}
+              </span>
+            </AxoDialog.Title>
+            <AxoDialog.Description>
+              <p>
+                {dialogState === DialogState.ExplicitReviewNeeded
+                  ? i18n('icu:safetyNumberChangeDialog__many-contacts', {
+                      count: totalCount,
+                    })
+                  : i18n('icu:safetyNumberChangeDialog__post-review')}
+              </p>
+            </AxoDialog.Description>
+          </div>
+        </AxoDialog.Body>
+        <AxoDialog.Footer>
+          <AxoDialog.Actions>
+            {dialogState !== DialogState.ExplicitReviewNeeded && (
+              <AxoDialog.Action
+                variant="subtle-secondary"
+                onClick={onCancel}
+                autoFocus
+              >
+                {i18n('icu:cancel')}
+              </AxoDialog.Action>
+            )}
+            {dialogState === DialogState.ExplicitReviewNeeded && (
+              <AxoDialog.Action
+                variant="strong-primary"
+                onClick={() => setDialogState(DialogState.ExplicitReviewStep)}
+              >
+                {i18n('icu:safetyNumberChangeDialog__review')}
+              </AxoDialog.Action>
+            )}
+            <AxoDialog.Action variant="strong-primary" onClick={onConfirm}>
+              {text}
+            </AxoDialog.Action>
+          </AxoDialog.Actions>
+        </AxoDialog.Footer>
+      </AxoDialog.Content>
+    </AxoDialog.Root>
   );
 }
 
@@ -315,7 +328,7 @@ function ContactSection({
       : section.story.name;
 
   return (
-    <div className="module-SafetyNumberChangeDialog__section">
+    <div>
       <div className="module-SafetyNumberChangeDialog__row">
         <div className="module-SafetyNumberChangeDialog__row__story-name">
           {sectionName}
@@ -328,7 +341,6 @@ function ContactSection({
             i18n={i18n}
             memberCount={serviceIds.length}
             storyName={sectionName}
-            theme={theme}
             removeFromStory={() => {
               removeFromStory(distributionId, serviceIds);
             }}
@@ -364,57 +376,58 @@ function SectionButtonWithMenu({
   removeFromStory,
   storyName,
   memberCount,
-  theme,
 }: Readonly<{
   ariaLabel: string;
   i18n: LocalizerType;
   removeFromStory: () => unknown;
   storyName: string;
   memberCount: number;
-  theme: ThemeType;
 }>) {
-  const [isConfirming, setIsConfirming] = React.useState<boolean>(false);
+  const [isConfirming, setIsConfirming] = useState<boolean>(false);
 
   return (
     <>
-      <ContextMenu
-        ariaLabel={ariaLabel}
-        i18n={i18n}
-        menuOptions={[
-          {
-            icon: 'module-SafetyNumberChangeDialog__menu-icon--delete',
-            label: i18n('icu:safetyNumberChangeDialog__remove-all'),
-            onClick: () => setIsConfirming(true),
-          },
-        ]}
-        moduleClassName="module-SafetyNumberChangeDialog__row__chevron"
-        theme={theme === ThemeType.dark ? Theme.Dark : Theme.Light}
-      />
-      {isConfirming && (
-        <ConfirmationDialog
-          key="SafetyNumberChangeDialog.confirm-remove-all"
-          dialogName="SafetyNumberChangeDialog.confirm-remove-all"
-          actions={[
-            {
-              action: () => {
-                removeFromStory();
-                setIsConfirming(false);
-              },
-              text: i18n('icu:safetyNumberChangeDialog__remove-all'),
-              style: 'affirmative',
-            },
-          ]}
-          i18n={i18n}
-          noMouseClose
-          onCancel={() => setIsConfirming(false)}
-          onClose={noop}
+      <div className="module-SafetyNumberChangeDialog__row__chevron">
+        <AxoDropdownMenu.Root>
+          <AxoDropdownMenu.Trigger>
+            <AxoIconButton.Root
+              variant="implied-secondary"
+              size="sm"
+              symbol="chevron-down"
+              label={ariaLabel}
+            />
+          </AxoDropdownMenu.Trigger>
+          <AxoDropdownMenu.Content>
+            <AxoDropdownMenu.Item
+              symbol="x-circle"
+              onSelect={() => setIsConfirming(true)}
+            >
+              {i18n('icu:safetyNumberChangeDialog__remove-all')}
+            </AxoDropdownMenu.Item>
+          </AxoDropdownMenu.Content>
+        </AxoDropdownMenu.Root>
+      </div>
+      <AxoConfirmDialog.Root
+        open={isConfirming}
+        onOpenChange={setIsConfirming}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:safetyNumberChangeDialog__confirm-remove-all', {
+          story: storyName,
+          count: memberCount,
+        })}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={() => {
+            removeFromStory();
+            setIsConfirming(false);
+          }}
         >
-          {i18n('icu:safetyNumberChangeDialog__confirm-remove-all', {
-            story: storyName,
-            count: memberCount,
-          })}
-        </ConfirmationDialog>
-      )}
+          {i18n('icu:safetyNumberChangeDialog__remove-all')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
     </>
   );
 }
@@ -457,7 +470,6 @@ function ContactRow({
         profileName={contact.profileName}
         theme={theme}
         title={contact.title}
-        sharedGroupNames={contact.sharedGroupNames}
         size={AvatarSize.THIRTY_TWO}
       />
       <div className="module-SafetyNumberChangeDialog__row--wrapper">
@@ -496,7 +508,6 @@ function ContactRow({
             contact: contact.title,
           })}
           i18n={i18n}
-          theme={theme}
           removeFromStory={() => removeFromStory(distributionId, [serviceId])}
           verifyContact={() => setSelectedContact(contact)}
         />
@@ -521,32 +532,42 @@ function RowButtonWithMenu({
   i18n,
   removeFromStory,
   verifyContact,
-  theme,
 }: Readonly<{
   ariaLabel: string;
   i18n: LocalizerType;
   removeFromStory: () => unknown;
   verifyContact: () => unknown;
-  theme: ThemeType;
 }>) {
   return (
-    <ContextMenu
-      ariaLabel={ariaLabel}
-      i18n={i18n}
-      menuOptions={[
-        {
-          icon: 'module-SafetyNumberChangeDialog__menu-icon--verify',
-          label: i18n('icu:safetyNumberChangeDialog__verify-number'),
-          onClick: verifyContact,
-        },
-        {
-          icon: 'module-SafetyNumberChangeDialog__menu-icon--delete',
-          label: i18n('icu:safetyNumberChangeDialog__remove'),
-          onClick: removeFromStory,
-        },
-      ]}
-      moduleClassName="module-SafetyNumberChangeDialog__row__chevron"
-      theme={theme === ThemeType.dark ? Theme.Dark : Theme.Light}
-    />
+    <div className="module-SafetyNumberChangeDialog__row__chevron">
+      <AxoDropdownMenu.Root>
+        <AxoDropdownMenu.Trigger>
+          <AxoIconButton.Root
+            variant="implied-secondary"
+            size="sm"
+            symbol="chevron-down"
+            label={ariaLabel}
+          />
+        </AxoDropdownMenu.Trigger>
+        <AxoDropdownMenu.Content>
+          <AxoDropdownMenu.Item symbol="shield-check" onSelect={verifyContact}>
+            {i18n('icu:safetyNumberChangeDialog__verify-number')}
+          </AxoDropdownMenu.Item>
+          <AxoDropdownMenu.Item symbol="x-circle" onSelect={removeFromStory}>
+            {i18n('icu:safetyNumberChangeDialog__remove')}
+          </AxoDropdownMenu.Item>
+        </AxoDropdownMenu.Content>
+      </AxoDropdownMenu.Root>
+    </div>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <div
+      className={tw('size-fit rounded-full p-3', 'bg-accent-tint text-accent')}
+    >
+      <AxoSymbol.Icon label={null} size={24} symbol="shield-check" />
+    </div>
   );
 }

@@ -1,28 +1,27 @@
 // Copyright 2023 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-
-import type { ReactNode } from 'react';
-import React, { useCallback, useState, useRef } from 'react';
+import type { ReactNode, JSX } from 'react';
+import { useCallback, useState, useRef, Fragment } from 'react';
 import lodash from 'lodash';
-
-import type { AttachmentType } from '../types/Attachment.std.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import type { MessagePropsType } from '../state/selectors/message.preload.js';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.js';
+import type { AttachmentType } from '../types/Attachment.std.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import type { MessagePropsType } from '../state/selectors/message.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
 import {
   Message,
   MessageInteractivity,
   TextDirection,
-} from './conversation/Message.dom.js';
-import { Modal } from './Modal.dom.js';
-import { WidthBreakpoint } from './_util.std.js';
-import { shouldNeverBeCalled } from '../util/shouldNeverBeCalled.std.js';
-import { useTheme } from '../hooks/useTheme.dom.js';
-import { isSameDay } from '../util/timestamp.std.js';
-import { TimelineDateHeader } from './conversation/TimelineDateHeader.dom.js';
-import { AxoContextMenu } from '../axo/AxoContextMenu.dom.js';
-import { drop } from '../util/drop.std.js';
-import type { AxoMenuBuilder } from '../axo/AxoMenuBuilder.dom.js';
+} from './conversation/Message.dom.tsx';
+import { WidthBreakpoint } from './_util.std.ts';
+import { shouldNeverBeCalled } from '../util/shouldNeverBeCalled.std.ts';
+import { useTheme } from '../hooks/useTheme.dom.ts';
+import { isSameDay } from '../util/timestamp.std.ts';
+import { TimelineDateHeader } from './conversation/TimelineDateHeader.dom.tsx';
+import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
+import { drop } from '../util/drop.std.ts';
+import type { AxoMenuBuilder } from '../axo/menus/AxoMenuBuilder.dom.tsx';
+import { strictAssert } from '../util/assert.std.ts';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
 
 const { noop } = lodash;
 
@@ -42,7 +41,8 @@ export type PropsType = {
 
 const MESSAGE_DEFAULT_PROPS = {
   canDeleteForEveryone: false,
-  checkForAccount: shouldNeverBeCalled,
+  canRetryDeleteForEveryone: false,
+  retryDeleteForEveryone: shouldNeverBeCalled,
   clearSelectedMessage: shouldNeverBeCalled,
   clearTargetedMessage: shouldNeverBeCalled,
   containerWidthBreakpoint: WidthBreakpoint.Medium,
@@ -52,6 +52,7 @@ const MESSAGE_DEFAULT_PROPS = {
   isMessageRequestAccepted: true,
   markAttachmentAsCorrupted: shouldNeverBeCalled,
   messageExpanded: shouldNeverBeCalled,
+  handleClickCtaButton: shouldNeverBeCalled,
   onReplyToMessage: shouldNeverBeCalled,
   onToggleSelect: shouldNeverBeCalled,
   openGiftBadge: shouldNeverBeCalled,
@@ -78,7 +79,7 @@ const MESSAGE_DEFAULT_PROPS = {
   showLightboxForViewOnceMedia: shouldNeverBeCalled,
   showMediaNoLongerAvailableToast: shouldNeverBeCalled,
   showTapToViewNotAvailableModal: shouldNeverBeCalled,
-  startConversation: shouldNeverBeCalled,
+  startConversationWithSharedContact: shouldNeverBeCalled,
   textDirection: TextDirection.Default,
   viewStory: shouldNeverBeCalled,
 };
@@ -113,150 +114,166 @@ export function EditHistoryMessagesModal({
   >({});
 
   const [currentMessage, ...pastEdits] = editHistoryMessages;
+  strictAssert(currentMessage, 'Missing currentMessage');
   const currentMessageId = `${currentMessage.id}.${currentMessage.timestamp}`;
 
   let previousItem = currentMessage;
 
   return (
-    <Modal
-      hasXButton
-      i18n={i18n}
-      modalName="EditHistoryMessagesModal"
-      moduleClassName="EditHistoryMessagesModal"
-      onClose={closeEditHistoryModal}
-      noTransform
-    >
-      <div ref={containerElementRef}>
-        <TimelineDateHeader i18n={i18n} timestamp={currentMessage.timestamp} />
-        <Message
-          {...MESSAGE_DEFAULT_PROPS}
-          {...currentMessage}
-          id={currentMessageId}
-          containerElementRef={containerElementRef}
-          displayLimit={displayLimitById[currentMessageId]}
-          getPreferredBadge={getPreferredBadge}
-          i18n={i18n}
-          interactivity={MessageInteractivity.Static}
-          isEditedMessage
-          isSpoilerExpanded={revealedSpoilersById[currentMessageId] || {}}
-          key={currentMessage.timestamp}
-          kickOffAttachmentDownload={() =>
-            kickOffAttachmentDownload({ messageId: currentMessage.id })
-          }
-          cancelAttachmentDownload={() =>
-            cancelAttachmentDownload({ messageId: currentMessage.id })
-          }
-          messageExpanded={(messageId, displayLimit) => {
-            const update = {
-              ...displayLimitById,
-              [messageId]: displayLimit,
-            };
-            setDisplayLimitById(update);
-          }}
-          platform={platform}
-          showLightbox={closeAndShowLightbox}
-          showSpoiler={(messageId, data) => {
-            const update = {
-              ...revealedSpoilersById,
-              [messageId]: data,
-            };
-            setRevealedSpoilersById(update);
-          }}
-          theme={theme}
-          renderMessageContextMenu={(
-            _renderer: AxoMenuBuilder.Renderer,
-            children
-          ) => {
-            return (
-              <EditHistoryMessageContextMenu
-                i18n={i18n}
-                timestamp={currentMessage.timestamp}
-              >
-                {children}
-              </EditHistoryMessageContextMenu>
-            );
-          }}
-        />
-
-        <hr className="EditHistoryMessagesModal__divider" />
-
-        <h3 className="EditHistoryMessagesModal__title">
-          {i18n('icu:EditHistoryMessagesModal__title')}
-        </h3>
-
-        {pastEdits.map(messageAttributes => {
-          const syntheticId = `${messageAttributes.id}.${messageAttributes.timestamp}`;
-
-          const shouldShowDateHeader = Boolean(
-            !previousItem ||
-              // This comparison avoids strange header behavior for out-of-order messages.
-              (messageAttributes.timestamp > previousItem.timestamp &&
-                !isSameDay(previousItem.timestamp, messageAttributes.timestamp))
-          );
-          const dateHeaderElement = shouldShowDateHeader ? (
+    <AxoDialog.Root open onOpenChange={closeEditHistoryModal}>
+      <AxoDialog.Content
+        size="md"
+        escape="cancel-is-noop"
+        disableMissingAriaDescriptionWarning
+      >
+        <AxoDialog.Header floating>
+          <AxoDialog.Title>
+            {i18n('icu:EditHistoryMessagesModal__title')}
+          </AxoDialog.Title>
+          <AxoDialog.Close />
+        </AxoDialog.Header>
+        <AxoDialog.Body>
+          <div ref={containerElementRef} className="EditHistoryMessagesModal">
             <TimelineDateHeader
+              noPaddingTop
               i18n={i18n}
-              timestamp={messageAttributes.timestamp}
+              timestamp={currentMessage.timestamp}
             />
-          ) : null;
+            <Message
+              {...MESSAGE_DEFAULT_PROPS}
+              {...currentMessage}
+              id={currentMessageId}
+              containerElementRef={containerElementRef}
+              displayLimit={displayLimitById[currentMessageId]}
+              getPreferredBadge={getPreferredBadge}
+              i18n={i18n}
+              interactivity={MessageInteractivity.Static}
+              isEditedMessage
+              isSpoilerExpanded={revealedSpoilersById[currentMessageId] || {}}
+              key={currentMessage.timestamp}
+              kickOffAttachmentDownload={() =>
+                kickOffAttachmentDownload({ messageId: currentMessage.id })
+              }
+              cancelAttachmentDownload={() =>
+                cancelAttachmentDownload({ messageId: currentMessage.id })
+              }
+              messageExpanded={(messageId, displayLimit) => {
+                const update = {
+                  ...displayLimitById,
+                  [messageId]: displayLimit,
+                };
+                setDisplayLimitById(update);
+              }}
+              platform={platform}
+              showLightbox={closeAndShowLightbox}
+              showSpoiler={(messageId, data) => {
+                const update = {
+                  ...revealedSpoilersById,
+                  [messageId]: data,
+                };
+                setRevealedSpoilersById(update);
+              }}
+              theme={theme}
+              renderMessageContextMenu={(
+                _renderer: AxoMenuBuilder.Renderer,
+                children
+              ) => {
+                return (
+                  <EditHistoryMessageContextMenu
+                    i18n={i18n}
+                    timestamp={currentMessage.timestamp}
+                  >
+                    {children}
+                  </EditHistoryMessageContextMenu>
+                );
+              }}
+            />
 
-          previousItem = messageAttributes;
+            <hr className="EditHistoryMessagesModal__divider" />
 
-          return (
-            <React.Fragment key={messageAttributes.timestamp}>
-              {dateHeaderElement}
-              <Message
-                {...MESSAGE_DEFAULT_PROPS}
-                {...messageAttributes}
-                id={syntheticId}
-                interactivity={MessageInteractivity.Static}
-                containerElementRef={containerElementRef}
-                displayLimit={displayLimitById[syntheticId]}
-                getPreferredBadge={getPreferredBadge}
-                i18n={i18n}
-                isSpoilerExpanded={revealedSpoilersById[syntheticId] || {}}
-                kickOffAttachmentDownload={() =>
-                  kickOffAttachmentDownload({ messageId: currentMessage.id })
-                }
-                cancelAttachmentDownload={() =>
-                  cancelAttachmentDownload({ messageId: currentMessage.id })
-                }
-                messageExpanded={(messageId, displayLimit) => {
-                  const update = {
-                    ...displayLimitById,
-                    [messageId]: displayLimit,
-                  };
-                  setDisplayLimitById(update);
-                }}
-                platform={platform}
-                showLightbox={closeAndShowLightbox}
-                showSpoiler={(messageId, data) => {
-                  const update = {
-                    ...revealedSpoilersById,
-                    [messageId]: data,
-                  };
-                  setRevealedSpoilersById(update);
-                }}
-                theme={theme}
-                renderMessageContextMenu={(
-                  _renderer: AxoMenuBuilder.Renderer,
-                  children
-                ) => {
-                  return (
-                    <EditHistoryMessageContextMenu
-                      i18n={i18n}
-                      timestamp={messageAttributes.timestamp}
-                    >
-                      {children}
-                    </EditHistoryMessageContextMenu>
-                  );
-                }}
-              />
-            </React.Fragment>
-          );
-        })}
-      </div>
-    </Modal>
+            <h3 className="EditHistoryMessagesModal__title">
+              {i18n('icu:EditHistoryMessagesModal__title')}
+            </h3>
+
+            {pastEdits.map(messageAttributes => {
+              const syntheticId = `${messageAttributes.id}.${messageAttributes.timestamp}`;
+
+              const shouldShowDateHeader =
+                !previousItem ||
+                // This comparison avoids strange header behavior for out-of-order messages.
+                (messageAttributes.timestamp > previousItem.timestamp &&
+                  !isSameDay(
+                    previousItem.timestamp,
+                    messageAttributes.timestamp
+                  ));
+              const dateHeaderElement = shouldShowDateHeader ? (
+                <TimelineDateHeader
+                  i18n={i18n}
+                  timestamp={messageAttributes.timestamp}
+                />
+              ) : null;
+
+              previousItem = messageAttributes;
+
+              return (
+                <Fragment key={messageAttributes.timestamp}>
+                  {dateHeaderElement}
+                  <Message
+                    {...MESSAGE_DEFAULT_PROPS}
+                    {...messageAttributes}
+                    id={syntheticId}
+                    interactivity={MessageInteractivity.Static}
+                    containerElementRef={containerElementRef}
+                    displayLimit={displayLimitById[syntheticId]}
+                    getPreferredBadge={getPreferredBadge}
+                    i18n={i18n}
+                    isSpoilerExpanded={revealedSpoilersById[syntheticId] || {}}
+                    kickOffAttachmentDownload={() =>
+                      kickOffAttachmentDownload({
+                        messageId: currentMessage.id,
+                      })
+                    }
+                    cancelAttachmentDownload={() =>
+                      cancelAttachmentDownload({ messageId: currentMessage.id })
+                    }
+                    messageExpanded={(messageId, displayLimit) => {
+                      const update = {
+                        ...displayLimitById,
+                        [messageId]: displayLimit,
+                      };
+                      setDisplayLimitById(update);
+                    }}
+                    platform={platform}
+                    showLightbox={closeAndShowLightbox}
+                    showSpoiler={(messageId, data) => {
+                      const update = {
+                        ...revealedSpoilersById,
+                        [messageId]: data,
+                      };
+                      setRevealedSpoilersById(update);
+                    }}
+                    theme={theme}
+                    renderMessageContextMenu={(
+                      _renderer: AxoMenuBuilder.Renderer,
+                      children
+                    ) => {
+                      return (
+                        <EditHistoryMessageContextMenu
+                          i18n={i18n}
+                          timestamp={messageAttributes.timestamp}
+                        >
+                          {children}
+                        </EditHistoryMessageContextMenu>
+                      );
+                    }}
+                  />
+                </Fragment>
+              );
+            })}
+          </div>
+        </AxoDialog.Body>
+      </AxoDialog.Content>
+    </AxoDialog.Root>
   );
 }
 

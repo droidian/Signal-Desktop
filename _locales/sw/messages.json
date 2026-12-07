@@ -1,4 +1,73 @@
 {
+  "icu:AxoAlertDialog.Cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:AxoAlertDialog.Ok": {
+    "messageformat": "Sawa"
+  },
+  "icu:AxoButton.Pending": {
+    "messageformat": "Unasubiri"
+  },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "Ukolevu wa rangi"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "Ukolevu"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "Mwangaza"
+  },
+  "icu:AxoDialog.Back": {
+    "messageformat": "Rudi nyuma"
+  },
+  "icu:AxoDialog.Close": {
+    "messageformat": "Funga"
+  },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "Inapakia"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "Cheza"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "Sitisha"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "Pakua"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "Ghairi upakuaji"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "Inatuma"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "Umetumwa"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "Imewasilishwa"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "Iliyosomwa"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "Umesitisha utumaji"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "Imeshindwa kutuma"
+  },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "Onyesha Nenosiri"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "Inapakia"
+  },
+  "icu:AxoTextField.Clear": {
+    "messageformat": "Futa"
+  },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "+{max,number}"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Ongeza kwenye kikundi"
   },
@@ -36,13 +105,25 @@
     "messageformat": "Uanachama wake unasubiri"
   },
   "icu:Preferences__sent-media-quality": {
-    "messageformat": "Ubora wa media iliyotumwa"
+    "messageformat": "Ubora wa picha na video iliyotumwa"
   },
   "icu:Preferences__sent-media-quality__description": {
-    "messageformat": "Kutuma media za ubora wa juu kutatumia data zaidi."
+    "messageformat": "Kutuma picha na video za ubora wa juu kutatumia data zaidi."
   },
   "icu:Preferences__DonateTitle": {
     "messageformat": "Changia Signal"
+  },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "Kipengele cha <bold> Vifaa Vilivyounganishwa</bold> kinakuwezesha kufikia akaunti na jumbe zako za Signal kwa usalama kwenye vifaa vyako vingine vya ziada."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "Unaweza unganisha kompyuta, tablet au simu ya ziada."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "Kifaa chako cha msingi kinadhibiti zilizounganishwa, unaweza kuunganisha hadi vifaa 5."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "Mipangilio ya akaunti na Hifadhi Nakala Salama ya Signal inaweza tu kudhibitiwa kwenye kifaa chako cha msingi."
   },
   "icu:sentMediaQualityStandard": {
     "messageformat": "Kiwango"
@@ -51,7 +132,7 @@
     "messageformat": "Juu"
   },
   "icu:softwareAcknowledgments": {
-    "messageformat": "Shukrani wa Wasadini Programu"
+    "messageformat": "Shukrani ya Wasadini Programu"
   },
   "icu:privacyPolicy": {
     "messageformat": "Sera ya Masharti na Usiri"
@@ -71,11 +152,14 @@
   "icu:unknownContact": {
     "messageformat": "Anwani isiyojulikana"
   },
+  "icu:deletedAccount": {
+    "messageformat": "Akaunti iliyofutwa"
+  },
   "icu:unknownContactShort": {
-    "messageformat": "Isiyojulikana"
+    "messageformat": "Asiyejulikana"
   },
   "icu:unknownGroup": {
-    "messageformat": "Kikundi hakijulikani"
+    "messageformat": "Kikundi kisichojulikana"
   },
   "icu:cantOpenSignalError": {
     "messageformat": "Imeshindwa kufungua Signal"
@@ -84,7 +168,7 @@
     "messageformat": "Ili kusaidia kurekebisha tatizo, fuata mwongozo wa usaidizi kwenye ukurasa wa usaidizi au wasiliana na usaidizi wa Signal ili usaidiwe kurekebisha tatizo.\n\nIkiwa unahitaji kutumia Signal papo hapo, unaweza futa data yako na kuunganisha tena kompyuta hii ya mezani. Utakuwa na chaguo la kuhamisha historia ya ujumbe kutoka kwenye simu yako."
   },
   "icu:databaseError": {
-    "messageformat": "Hitilafu ya hifadhidata"
+    "messageformat": "Hitilafu ya hifadhi data"
   },
   "icu:deleteAndRestart": {
     "messageformat": "Futa data na anza upya"
@@ -186,7 +270,7 @@
     "messageformat": "Punguza"
   },
   "icu:windowMenuZoom": {
-    "messageformat": "Angaza Karibu na"
+    "messageformat": "Angaza Karibu"
   },
   "icu:windowMenuBringAllToFront": {
     "messageformat": "Leta Yote Mbele"
@@ -206,9 +290,6 @@
   "icu:viewMenuToggleDevTools": {
     "messageformat": "Zana za Kugura za Msanidi Programu"
   },
-  "icu:viewMenuOpenCallingDevTools": {
-    "messageformat": "Fungua Zana za Usanidi Programu za Kupiga Simu"
-  },
   "icu:menuSetupAsNewDevice": {
     "messageformat": "Weka kama Kifaa Kipya"
   },
@@ -220,6 +301,12 @@
   },
   "icu:messageContextMenuButton": {
     "messageformat": "Vitendo zaidi"
+  },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "Weka kwa Favorites"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "Ondoa kwa Favorites"
   },
   "icu:contextMenuCopyLink": {
     "messageformat": "Nakili Kiungo"
@@ -241,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "Gumzo Zilizohifadhiwa"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "Vitendo zaidi"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "Weka folda la gumzo"
@@ -273,7 +363,7 @@
     "messageformat": "Tafuta kwa nambari ya simu"
   },
   "icu:LeftPaneFindByHelper__title--findByUsername": {
-    "messageformat": "Tafuta kwa jina la mtumiaji"
+    "messageformat": "Tafuta kutumia jina la mtumiaji"
   },
   "icu:LeftPaneFindByHelper__title--findByPhoneNumber": {
     "messageformat": "Tafuta kwa nambari ya simu"
@@ -299,20 +389,20 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "Magumzo yote"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "+{maxCount,number}"
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} majumbe haijasomewa} other {{count,number} Jumbe hazijasomwa}}"
   },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
-    "messageformat": "Alamisha zote zilimesomwa"
+    "messageformat": "Alamisha zote zimesomwa"
   },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MuteNotifications": {
     "messageformat": "Nyamazisha arifa"
   },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MuteNotifications__UnmuteAll": {
-    "messageformat": "Weka sauti"
+    "messageformat": "Weka sauti kwa zote"
   },
   "icu:LeftPaneChatFolders__Item__ContextMenu__UnmuteAll": {
-    "messageformat": "Weka sauti"
+    "messageformat": "Weka sauti kwa zote"
   },
   "icu:LeftPaneChatFolders__Item__ContextMenu__EditFolder": {
     "messageformat": "Badili folda"
@@ -344,9 +434,6 @@
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "{count,number} hazijasomwa"
   },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "Imetiwa alama haijasomwa"
-  },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "Gumzo"
   },
@@ -358,9 +445,6 @@
   },
   "icu:NavTabs__ItemLabel--Settings": {
     "messageformat": "Mipangilio"
-  },
-  "icu:NavTabs__ItemLabel--Profile": {
-    "messageformat": "Wasifu"
   },
   "icu:NavSidebar__BackButtonLabel": {
     "messageformat": "Rudi nyuma"
@@ -440,17 +524,8 @@
   "icu:unpinConversation": {
     "messageformat": "Bandua gumzo"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Unaweza kubandika hadi gumzo 4 tu"
-  },
-  "icu:loadingMessages--other": {
-    "messageformat": "{daysAgo, plural, one {Inapakua jumbe za kutoka siku 1 iliyopita...} other {Inapakua jumbe za kutoka siku {daysAgo,number} zilizopita...}}"
-  },
-  "icu:loadingMessages--yesterday": {
-    "messageformat": "Inapakua jumbe za kutoka jana..."
-  },
-  "icu:loadingMessages--today": {
-    "messageformat": "Inapakua jumbe za kutoka leo..."
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {Unaweza tu kubandika gumzo hadi {maxPinnedConversations,number}} other {Unaweza tu kubandika magumzo hadi {maxPinnedConversations,number}}}"
   },
   "icu:view": {
     "messageformat": "Tazama"
@@ -539,6 +614,9 @@
   "icu:debugLogExplanation": {
     "messageformat": "Ukibonyeza Wasilisha, logi yako itachapishwa mtandaoni kwa siku 30 katika anuani ya URL ya kipekee ambayo haijachapishwa. Unaweza kuihifadhi kwenye simu kwanza."
   },
+  "icu:debugLogExplanation--close": {
+    "messageformat": "Kumbukumbu hii itachapishwa hadharani mtandaoni ili wachangiaji watazame. Unaweza kuipakua kabla hujawasilisha."
+  },
   "icu:debugLogError": {
     "messageformat": "Kuna hitilafu katika upakiaji! Tafadhali tuma barua pepe kwa support@signal.org  na uambatanishe na logi yako kama faili ya maandishi."
   },
@@ -572,16 +650,82 @@
   "icu:SafetyNumberViewer__clearVerification": {
     "messageformat": "Futa uthibitishwaji"
   },
-  "icu:SafetyNumberViewer__hint": {
-    "messageformat": "Ili kuthibitisha usimbaji fiche wa mwanzo hadi mwisho na {name}, linganisha nambari zilizo hapo juu na kifaa chao. Pia, wanaweza kupiga skani msimbo wako na kifaa chao."
+  "icu:SafetyNumberViewer__hint-v2": {
+    "messageformat": "Ili kuthibitisha usimbaji fiche wa mwanzo hadi mwisho ukitumia {name}, linganisha namba zilizo hapo juu na kifaa chake. Pia, wanaweza kuskani msimbo wako na kifaa chao."
   },
   "icu:SafetyNumberViewer__learn_more": {
     "messageformat": "Jifunze zaidi"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__title": {
+    "messageformat": "Uthibitishaji wa Kiotomatiki wa Ufunguo"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--idle": {
+    "messageformat": "Thibitisha kiotomatiki"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--running": {
+    "messageformat": "Inathibitisha usimbaji fiche..."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--ok": {
+    "messageformat": "Usimbaji fiche umethibitishwa"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__button--fail": {
+    "messageformat": "Uthibitishaji wa kiotomatiki haupatikani"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__hint": {
+    "messageformat": "Uthibitishaji wa kiotomatiki haupatikani kwa magumzo yote."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__learn_more": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--ok__title": {
+    "messageformat": "Usimbaji fiche umethibitishwa kiotomatiki kwa gumzo hili "
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--ok__body-2": {
+    "messageformat": "Kwa wawasiliani uliounganishwa nao moja kwa moja kupitia namba ya simu, Signal inaweza kuthibitisha kiotomatiki iwapo muunganisho huo ni salama kwa kutumia mchakato unaoitwa uwazi wa funguo. Ili uimarishe usalama, thibitisha mwenyewe usimbaji fiche wa mwanzo hadi mwisho kwa kulinganisha namba kwenye skrini iliyotangulia au kuchanganua msimbo kwenye kifaa chako."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--fail__title-2": {
+    "messageformat": "Uthibitishaji wa kiotomatiki haupatikani kwa gumzo hili"
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--fail__body-2": {
+    "messageformat": "Signal haiwezi kuthibitisha kiotomatiki usimbaji fiche wa gumzo hili. Huenda hali hii ni kwa sababu {name} alibadilisha namba yake ya simu kwenye mipangilio ya faragha ya namba yake ya simu. Thibitisha usimbaji fiche wa mwanzo hadi mwisho kwa kulinganisha mwenyewe namba kwenye skrini iliyotangulia au kuchanganua msimbo kwenye kifaa hiki."
+  },
+  "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
+    "messageformat": "Signal inaweza tu kuthibitisha kiotomatiki usimbaji fiche kwenye magumzo unapounganishwa na mtu kupitia namba ya simu. Ikiwa gumzo lilianzishwa na jina la mtumiaji au kikundi cha pamoja, thibitisha usimbaji fiche wa mwanzo hadi mwisho kwa kulinganisha namba kwenye skrini iliyotangulia au kuchanganua msimbo kwenye kifaa chake."
   },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Nambari ya usalama itaundwa na mtu huyu baada ya kubadilishana nao jumbe."
   },
   "icu:SafetyNumberNotReady__learn-more": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "Uthibitishaji Kiotomatiki wa Funguo kwa sasa haupatikani kwenye kifaa chako. Ripoti ili utusaidie kuimarika?"
+  },
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "Kujumuisha faili yako ya marekebisho kunatusaidia kutambua na kurekebisha tatizo na haina taarifa za kutambulisha. Kushiriki na wengine ni kwa hiari yako."
+  },
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "Jumuisha faili ya rekebisho"
+  },
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
+    "messageformat": "Tazama"
+  },
+  "icu:KeyTransparencyErrorDialog__Submit": {
+    "messageformat": "Tuma"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "Hapana nashukuru"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Title": {
+    "messageformat": "Sasa Signal inaweza kuthibitisha kiotomatiki usimbaji fiche"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Description-v2": {
+    "messageformat": "<paragraph>Kwa anwani ulizounganisha nazo moja kwa moja kupitia namba ya simu, Signal inaweza kuthibitisha kiotomatiki iwapo miunganisho hiyo ni salama kwa kutumia mchakato unaoitwa uwazi wa funguo.</paragraph><paragraph>Kwa usalama wa ziada, bado unaweza kuthibitisha mwenyewe miunganisho ukitumia code ya QR au namba za usalama.</paragraph>"
+  },
+  "icu:KeyTransparencyOnboardingDialog__Continue": {
+    "messageformat": "Endelea"
+  },
+  "icu:KeyTransparencyOnboardingDialog__LearnMore": {
     "messageformat": "Jifunze zaidi"
   },
   "icu:verified": {
@@ -595,18 +739,6 @@
   },
   "icu:media": {
     "messageformat": "Media"
-  },
-  "icu:mediaEmptyState": {
-    "messageformat": "Huna media yoyote kwenye gumzo hii"
-  },
-  "icu:allMedia": {
-    "messageformat": "Media Zote"
-  },
-  "icu:documents": {
-    "messageformat": "Hati"
-  },
-  "icu:documentsEmptyState": {
-    "messageformat": "Huna nyaraka zozote kwenye gumzo hili"
   },
   "icu:today": {
     "messageformat": "Leo"
@@ -647,9 +779,6 @@
   "icu:Toast__ActionLabel--SubmitLog": {
     "messageformat": "Wasilisha logi"
   },
-  "icu:Toast--FailedToSendWithEndorsements": {
-    "messageformat": "Failed to send message with endorsements"
-  },
   "icu:Toast--SQLError": {
     "messageformat": "Hitilafu ya kanzidata: tafadhali tuma kumbukumbu zako."
   },
@@ -674,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Folda ya {chatFolderName} imeongezwa"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Kifaa kipya \"{name}\" kimeunganishwa"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" imetenganishwa"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Jina la kifaa limesasishwa"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Usawazishaji wa ujumbe umekamilika"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Huwezi kuchagua picha na video pamoja na faili."
   },
@@ -683,8 +824,14 @@
   "icu:maximumAttachments": {
     "messageformat": "Hauwezi kuongeza viambatisho vingine zaidi kwenye ujumbe huu."
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "Samahani, faili lililochaguliwa limepita vikwazo vya ukubwa wa ujumbe. {limit,number} {units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "Imeshindwa kutuma faili hii kwa sababu ni kubwa mno. Unaweza kutuma faili hadi {limit,number}{units}."
+  },
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "Huwezi kutuma faili hii ya video kwa sababu ni kubwa mno. Unaweza kutuma faili za video hadi {limit,number}{units}."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "Haiwezi kutuma video kwa sababu ina urefu zaidi ya {maxDuration}"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Imeshindwa kupakia kiambatisho kilichochaguliwa."
@@ -706,6 +853,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "Angalia muunganisho wako wa mtandao"
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "Tarehe ya kifaa chako si sahihi. Rekebisha saa yako kisha ujaribu tena. Tarehe na muda wa kifaa chako ni:"
   },
   "icu:submitDebugLog": {
     "messageformat": "Faili la rekebisho"
@@ -742,12 +892,6 @@
   },
   "icu:screenShareWindow": {
     "messageformat": "Kushiriki skrini"
-  },
-  "icu:callingDeveloperTools": {
-    "messageformat": "Zana za Wasanidi Programu za Kupiga Simu"
-  },
-  "icu:callingDeveloperToolsDescription": {
-    "messageformat": "Dirisha hili linatumika wakati wa usanidi ili kuonyesha matengenezo kutoka kwenye simu zinazoendelea."
   },
   "icu:speech": {
     "messageformat": "Hotuba"
@@ -821,6 +965,9 @@
   "icu:whatsNew": {
     "messageformat": "Pata {whatsNew} katika sasisho hili"
   },
+  "icu:signalNonProfit": {
+    "messageformat": "Signal ni shirika lilisilo la faida"
+  },
   "icu:viewReleaseNotes": {
     "messageformat": "vitu vipya"
   },
@@ -835,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "Tuma Ujumbe"
-  },
-  "icu:home": {
-    "messageformat": "gombo kaya"
-  },
-  "icu:work": {
-    "messageformat": "kazi"
-  },
-  "icu:mobile": {
-    "messageformat": "rununu"
-  },
-  "icu:email": {
-    "messageformat": "barua pepe"
-  },
-  "icu:phone": {
-    "messageformat": "simu"
-  },
-  "icu:address": {
-    "messageformat": "anwani"
   },
   "icu:poBox": {
     "messageformat": "Sanduku la Posta"
@@ -931,6 +1060,9 @@
   },
   "icu:mute": {
     "messageformat": "Nyamazisha"
+  },
+  "icu:muted": {
+    "messageformat": "Imenyamazishwa"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Signal imeshindwa kusasisha. <retryUpdateButton>Jaribu tena kusasisha</retryUpdateButton> au tembelea {url} ili kusanikisha mwenyewe. Halafu, <contactSupportLink>wasiliana na usaidizi</contactSupportLink> kuhusu tatizo hili"
@@ -1046,6 +1178,12 @@
   "icu:AboutContactModal__system-contact": {
     "messageformat": "{name} yupo kwenye wawasiliani wako wa kwenye simu"
   },
+  "icu:AboutContactModal__add-member-label": {
+    "messageformat": "Ongeza lebo ya mwanachama"
+  },
+  "icu:AboutContactModal__your-qr-code": {
+    "messageformat": "Code yako ya QR"
+  },
   "icu:NotePreviewModal__Title": {
     "messageformat": "Kidokezo"
   },
@@ -1098,10 +1236,10 @@
     "messageformat": "Maelezo"
   },
   "icu:MessageContextMenu__PinMessage": {
-    "messageformat": "Bandika ujumbe"
+    "messageformat": "Pin"
   },
   "icu:MessageContextMenu__UnpinMessage": {
-    "messageformat": "Unpin message"
+    "messageformat": "Bandua"
   },
   "icu:Poll__end-poll": {
     "messageformat": "Maliza kupiga kura ya maoni"
@@ -1193,6 +1331,9 @@
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Jumbe zote kwenye gumzo hili zitafutwa kwenye vifaa vyako vyote."
   },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "Jumbe zote kwenye gumzo hili zitafutwa kwenye vifaa vyako vyote. Utaendelea kuwa mwanachama wa kikundi hiki."
+  },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Ondoka kwenye kikundi"
   },
@@ -1220,9 +1361,6 @@
   "icu:PinMessageDialog__Title": {
     "messageformat": "Bandika jumbe kwa..."
   },
-  "icu:PinMessageDialog__Close": {
-    "messageformat": "Funga"
-  },
   "icu:PinMessageDialog__Option--TIME_24_HOURS": {
     "messageformat": "Saa 24"
   },
@@ -1241,6 +1379,21 @@
   "icu:PinMessageDialog__Pin": {
     "messageformat": "Pin"
   },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Title": {
+    "messageformat": "Ungependa kubadilisha ujumbe wa zamani zaidi uliobandika?"
+  },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Description": {
+    "messageformat": "Kubandika ujumbe huu kutabadilisha ujumbe wa zamani zaidi."
+  },
+  "icu:PinMessageDialog--HasMaxPinnedMessages__Continue": {
+    "messageformat": "Endelea"
+  },
+  "icu:PinMessageDisappearingMessagesWarningDialog__Title": {
+    "messageformat": "Kubandika jumbe za kutoweka"
+  },
+  "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
+    "messageformat": "Jumbe za kutoweka zitabanduliwa kipima muda chake kitakapoisha muda na ujumbe kuondolewa kwenye gumzo."
+  },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Ujumbe uliobandikwa} other {Jumbe zilizobandikwa}}"
   },
@@ -1254,7 +1407,7 @@
     "messageformat": "Vitendo zaidi"
   },
   "icu:PinnedMessagesBar__ActionsMenu__UnpinMessage": {
-    "messageformat": "Bandua ujumbe"
+    "messageformat": "Bandua"
   },
   "icu:PinnedMessagesBar__ActionsMenu__GoToMessage": {
     "messageformat": "Nenda kwenye ujumbe"
@@ -1262,53 +1415,62 @@
   "icu:PinnedMessagesBar__ActionsMenu__SeeAllMessages": {
     "messageformat": "Angalia jumbe zote"
   },
-  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Address": {
-    "messageformat": "Address"
-  },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--VoiceMessage": {
-    "messageformat": "Voice message"
+    "messageformat": "Ujumbe wa sauti"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Gif": {
     "messageformat": "GIF"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--File": {
-    "messageformat": "File"
-  },
-  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Contact": {
-    "messageformat": "Contact"
+    "messageformat": "Faili"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Payment": {
-    "messageformat": "Payment"
+    "messageformat": "Malipo"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Poll": {
-    "messageformat": "Poll"
+    "messageformat": "Kura ya maoni"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Sticker": {
-    "messageformat": "Sticker"
+    "messageformat": "Kibandiko"
+  },
+  "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--ViewOnceMedia": {
+    "messageformat": "Media ya mtazamo-mmoja"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Photo": {
-    "messageformat": "Photo"
+    "messageformat": "Picha"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Video": {
     "messageformat": "Video"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--VoiceMessage": {
-    "messageformat": "Voice message"
+    "messageformat": "Ujumbe wa sauti"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Gif": {
     "messageformat": "GIF"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Payment": {
-    "messageformat": "Payment"
+    "messageformat": "Malipo"
   },
   "icu:PinnedMessagesBar__MessagePreview__Text--Sticker": {
-    "messageformat": "Sticker"
+    "messageformat": "Kibandiko"
+  },
+  "icu:PinnedMessagesBar__MessagePreview__Text--ViewOnceMedia": {
+    "messageformat": "Media ya mtazamo-mmoja"
   },
   "icu:PinnedMessagesPanel__Title": {
-    "messageformat": "Pinned messages"
+    "messageformat": "Jumbe zilizobandikwa"
   },
   "icu:PinnedMessagesPanel__UnpinAllMessages": {
-    "messageformat": "Unpin all messages"
+    "messageformat": "Bandua Jumbe Zote"
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Title": {
+    "messageformat": "Bandua jumbe zote?"
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Description": {
+    "messageformat": "Jumbe zitabanduliwa kwa wanachama wa gumzo hili."
+  },
+  "icu:PinnedMessagesPanel__UnpinAllMessages__ConfirmDialog__Unpin": {
+    "messageformat": "Bandua"
   },
   "icu:sessionEnded": {
     "messageformat": "Kipindi salama kimewekwa upya"
@@ -1360,6 +1522,9 @@
   },
   "icu:ConversationMerge--learn-more": {
     "messageformat": "Jifunze Zaidi"
+  },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "Historia ya ujumbe imeunganishwa"
   },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "Baada ya kutuma ujumbe kupitia {obsoleteConversationTitle} umejua kuwa nambari hii ni ya {conversationTitle}. Nambari yao ya simu ni ya siri."
@@ -1493,6 +1658,15 @@
   "icu:Install__support-link": {
     "messageformat": "Unahitaji usaidizi?"
   },
+  "icu:Install__confirm-data-deletion__title": {
+    "messageformat": "Futa data yote?"
+  },
+  "icu:Install__confirm-data-deletion__body": {
+    "messageformat": "Unajaribu kuunganisha akaunti tofauti ya Signal kwenye kompyuta hii. Ukiendelea, data yote iliyo kwenye Signal Desktop itafutwa."
+  },
+  "icu:Install__confirm-data-deletion__continue": {
+    "messageformat": "Endelea"
+  },
   "icu:Preferences--header": {
     "messageformat": "Mipangilio"
   },
@@ -1508,9 +1682,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "Emoji ya rangi ya ngozi"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "Folda la magumzo"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "Weka folda la gumzo"
   },
@@ -1522,12 +1693,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, one {Folda {chatFoldersCount,number}} other {Folda {chatFoldersCount,number}}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "Weka mipangilio"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "Dhibiti"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "Badili folda"
@@ -1543,9 +1708,6 @@
   },
   "icu:Preferences__ChatsPage__DeleteChatFolderDialog__DeleteButton": {
     "messageformat": "Futa"
-  },
-  "icu:Preferences__ChatsPage__DeleteChatFolderDialog__CancelButton": {
-    "messageformat": "Ghairi"
   },
   "icu:Preferences__ChatFoldersPage__Title": {
     "messageformat": "Folda la magumzo"
@@ -1625,6 +1787,9 @@
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__Search__Placeholder": {
     "messageformat": "Tafuta"
   },
+  "icu:Preferences__EditChatFolderPage__SelectChatsDialog__NoChats": {
+    "messageformat": "Hakuna magumzo"
+  },
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__ChatTypesSection__Title": {
     "messageformat": "Aina za gumzo"
   },
@@ -1670,9 +1835,6 @@
   "icu:Preferences__EditChatFolderPage__DeleteChatFolderDialog__DeleteButton": {
     "messageformat": "Futa"
   },
-  "icu:Preferences__EditChatFolderPage__DeleteChatFolderDialog__CancelButton": {
-    "messageformat": "Ghairi"
-  },
   "icu:Preferences__EditChatFolderPage__SaveChangesFolderDialog__Title": {
     "messageformat": "Hifadhi mabadiliko?"
   },
@@ -1690,6 +1852,30 @@
   },
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "Ghairi"
+  },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "Mtumaji mwenye muhuri"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "Ruhusu kutoka kwa kila mtu"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "Wezesha mtumaji mwenye muhuri kwa jumbe zinazoingia kutoka kwa wasio wasiliani na watu ambao hukushiriki wasifu wako <learnMoreLink>Pata maelezo zaidi</learnMoreLink>."
+  },
+  "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
+    "messageformat": "Onyesha aikoni ya hali"
+  },
+  "icu:Preferences__PrivacyPage__ShowStatusIcon__Description": {
+    "messageformat": "Onyesha aikoni katika maelezo ya ujumbe wakati uliwasilishwa kwa kutumia huduma ya kuficha ujumbe."
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__Label": {
+    "messageformat": "Uthibitishaji wa Kiotomatiki wa Ufunguo"
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__Description": {
+    "messageformat": "Ikiwezeshwa, Signal itajaribu kuthibitisha kiotomatiki usimbaji fiche wa magumzo ya 1:1."
+  },
+  "icu:Preferences__PrivacyPage__KeyTransparency__LearnMore": {
+    "messageformat": "Jifunze Zaidi"
   },
   "icu:initialSync": {
     "messageformat": "Unganisha wawasiliani na vikundi"
@@ -1841,6 +2027,27 @@
   "icu:CallingButton--more-options": {
     "messageformat": "Chaguzi zaidi"
   },
+  "icu:CallingParticipantMenu__MuteAudio": {
+    "messageformat": "Zima sauti"
+  },
+  "icu:CallingParticipantMenu__UnmuteAudio": {
+    "messageformat": "Rejesha sauti"
+  },
+  "icu:CallingParticipantMenu__ViewProfile": {
+    "messageformat": "Angalia wasifu"
+  },
+  "icu:CallingParticipantMenu__GoToChat": {
+    "messageformat": "Nenda kwenye gumzo"
+  },
+  "icu:CallingParticipantMenu__RemoveFromCall": {
+    "messageformat": "Ondoa kwenye simu"
+  },
+  "icu:CallingParticipantListItem__ContextMenuButton": {
+    "messageformat": "Vitendo zaidi"
+  },
+  "icu:CallingParticipantListItem__Presenting": {
+    "messageformat": "Anawasilisha"
+  },
   "icu:CallingPendingParticipants__ApproveUser": {
     "messageformat": "Idhinisha ombi la kujiunga"
   },
@@ -1879,9 +2086,6 @@
   },
   "icu:CallingRaisedHandsList__Title": {
     "messageformat": "{count, plural, one {mkono {count,number} umeinuliwa} other {mikono {count,number} imeinuliwa}}"
-  },
-  "icu:CallingRaisedHandsList__TitleHint": {
-    "messageformat": "(wa kwanza hadi wa mwisho)"
   },
   "icu:CallingReactions--me": {
     "messageformat": "Wewe"
@@ -2072,6 +2276,39 @@
   "icu:deleteAllDataProgress": {
     "messageformat": "Inatenganisha na kufuta data yote…"
   },
+  "icu:deleteAccountHeader": {
+    "messageformat": "Futa akaunti"
+  },
+  "icu:deleteAccountExplanation": {
+    "messageformat": "Mchakato huu utafuta maelezo ya akaunti yako, wasifu na jumbe zako zote. Pia utaondolewa kwenye vikundi vyote vya Signal."
+  },
+  "icu:deleteAccountButton": {
+    "messageformat": "Futa akaunti"
+  },
+  "icu:deleteAccountDialogHeader": {
+    "messageformat": "Ungependa Kufuta Akaunti?"
+  },
+  "icu:deleteAccountDialogBody": {
+    "messageformat": "Mchakato huu utafuta maelezo ya akaunti yako, wasifu na jumbe zako zote. Pia utaondolewa kwenye vikundi vyote vya Signal. Programu hii itafunga baada ya mchakato huu kukamilika."
+  },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "Futa akaunti"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "Mchakato huu utafuta maelezo ya akaunti yako, wasifu na jumbe zako zote. Pia utaondolewa kwenye vikundi vyote vya Signal."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "Thibitisha namba yako ya simu"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "Code ya nchi"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "Nambari ya simu"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "Futa"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "Una data nzee kutokana na usanikishaji wa awali wa Signal Desktop. Ukichagua kuendelea, itafutwa na utaanza kutoka mwanzoni."
   },
@@ -2105,6 +2342,18 @@
   "icu:deleteFailed": {
     "messageformat": "Imeshindikana kufuta"
   },
+  "icu:deleteFailedClickForDetails": {
+    "messageformat": "Imeshindwa kufuta, bofya upate maelezo"
+  },
+  "icu:retryDeleteForEveryone--title": {
+    "messageformat": "Jaribu tena kufuta ujumbe?"
+  },
+  "icu:retryDeleteForEveryone--body": {
+    "messageformat": "Imeshindwa kufuta ujumbe. Angalia muunganisho wako wa mtandao kisha ujaribu tena."
+  },
+  "icu:retryDeleteForEveryone--tryAgain": {
+    "messageformat": "Jaribu tena"
+  },
   "icu:editFailed": {
     "messageformat": "Uhariri umeshindwa, bofya kwa maelezo"
   },
@@ -2114,8 +2363,8 @@
   "icu:partiallySent": {
     "messageformat": "Ujumbe wote haujatumwa, bonyeza upate maelezo"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Imefutika nusu, bonyeza kujaribu tena"
+  "icu:partiallyDeleted--clickForDetails": {
+    "messageformat": "Haijafutwa yote, bofya kwa maelezo"
   },
   "icu:expiredWarning": {
     "messageformat": "Toleo hili la Signal Desktop limeisha. Tafadhali boresha hadi kwenye toleo la hivi punde zaidi  ili uendelee kutuma ujumbe."
@@ -2134,9 +2383,6 @@
   },
   "icu:syncNow": {
     "messageformat": "Hamisha sasa"
-  },
-  "icu:syncing": {
-    "messageformat": "Inahamisha…"
   },
   "icu:syncFailed": {
     "messageformat": "Hamisho limeshindwa. Hakikisha tarakilishi na simu zako zimeunganishwa kwenye mtandao."
@@ -2216,9 +2462,6 @@
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "Cheza sauti za kupiga simu"
   },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "Onyesha arifa za simu zinazopigwa"
-  },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "Wezesha simu zinazoingia"
   },
@@ -2230,9 +2473,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "Hakikisha Nambari ya Usalama"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "Nambari ya Usalama imebadilika"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "Mabadiliko ya Nambari ya Usalama"
@@ -2251,6 +2491,9 @@
   },
   "icu:ConversationDetails--support-center": {
     "messageformat": "Kituo cha Usaidizi"
+  },
+  "icu:ConversationDetails__GroupTerminatedBanner": {
+    "messageformat": "Kikundi hiki kimefungwa"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Tazama Nambari za Usalama"
@@ -2316,7 +2559,16 @@
     "messageformat": "Upakuaji umeshindwa"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
+  },
+  "icu:ToastManager__CannotAddMemberLabel": {
+    "messageformat": "Admins pekee ndio wanaweza kuongeza vyeo vya wanachama katika kikundi."
+  },
+  "icu:Toast--viewOnceEnabled": {
+    "messageformat": "Kipengele cha angalia mara moja kimewashwa"
+  },
+  "icu:Toast--viewOnceDisabled": {
+    "messageformat": "Kipengele cha angalia mara moja kimezimwa"
   },
   "icu:ToastManager__CannotEditMessage_24": {
     "messageformat": "Mabadiliko yanaweza kufanywa ndani ya saa 3 kutoka muda uliotuma ujumbe huu."
@@ -2390,6 +2642,12 @@
   "icu:unlinked": {
     "messageformat": "Havijaunganishwa"
   },
+  "icu:unregisteredWarning": {
+    "messageformat": "Bofya ili kusajili upya au kuendelea kutuma ujumbe. Signal Desktop haijasajiliwa labda kwa sababu umesajili namba ya simu yako kwa kutumia Signal kwenye kifaa tofauti."
+  },
+  "icu:unregistered": {
+    "messageformat": "Haijasajiliwa tena"
+  },
   "icu:autoUpdateNewVersionTitle": {
     "messageformat": "Sasisho jipya la Signal linapatikana"
   },
@@ -2422,6 +2680,27 @@
   },
   "icu:youUpdatedTheGroup": {
     "messageformat": "Umesasisha kikundi"
+  },
+  "icu:collapsedGroupUpdates": {
+    "messageformat": "{count, plural, one {Taarifa {count,number} kuhusu kikundi} other {Taarifa {count,number} kuhusu kikundi}}"
+  },
+  "icu:multidayCollapse__container": {
+    "messageformat": "{containerDescription} · {dayCountSummary}"
+  },
+  "icu:multidayCollapse__dayCountSummary": {
+    "messageformat": "{dayCount, plural, one {siku 1{dayCount,number}} other {siku {dayCount,number}}}"
+  },
+  "icu:collapsedChatUpdates": {
+    "messageformat": "{count, plural, one {Taarifa {count,number} kuhusu gumzo} other {Taarifa {count,number} kuhusu gumzo}}"
+  },
+  "icu:collapsedTimerChanges": {
+    "messageformat": "{count, plural, one {Badiliko {count,number} la kipima muda cha jumbe zinazotoweka · {endingState}} other {Mabadiliko {count,number} ya kipima muda cha jumbe zinazotoweka · {endingState}}}"
+  },
+  "icu:collapsedTimerChanges--disabled": {
+    "messageformat": "{count, plural, one {Badiliko {count,number} la kipima muda cha jumbe zinazotoweka · Imezimwa} other {Mabadiliko {count,number} ya kipima muda cha jumbe zinazotoweka · Yamezimwa}}"
+  },
+  "icu:collapsedCallEvents": {
+    "messageformat": "{count, plural, one {Tukio {count,number} kuhusu simu} other {Matukio {count,number} kuhusu simu}}"
   },
   "icu:updatedGroupAvatar": {
     "messageformat": "Umbo la kikundi limebadilishwa."
@@ -2501,8 +2780,14 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Ujumbe huu umefutwa."
+  "icu:message--deletedByAdmin": {
+    "messageformat": "Admin {admin} amefuta ujumbe huu"
+  },
+  "icu:message--deletedForEveryone--incoming": {
+    "messageformat": "{name} amefuta ujumbe huu"
+  },
+  "icu:message--deletedForEveryone--outgoing": {
+    "messageformat": "Umefuta ujumbe huu."
   },
   "icu:message--attachmentTooBig--one": {
     "messageformat": "Kiambatishi ni kikubwa sana hakiwezi kuonekana."
@@ -2539,6 +2824,12 @@
   },
   "icu:message--donation--preview--sent": {
     "messageformat": "Umemchangia {recipient}"
+  },
+  "icu:message--pinned--preview--received": {
+    "messageformat": "{sender} amebandika ujumbe"
+  },
+  "icu:message--pinned--preview--sent": {
+    "messageformat": "Umebandika ujumbe"
   },
   "icu:message--donation": {
     "messageformat": "Mchango"
@@ -2579,14 +2870,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Pakiti ya vibandiko haikuweza kusimikwa"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Inapatikana"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Hakuna pakiti za vibandiko, weka vibandiko ili utume kwa marafiki zako."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Imesimikwa"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Hakuna vibandiko vilivyosimikwa"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Weka Vibandiko"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Mfululizo wa Sanaa za Signal"
@@ -2594,14 +2882,17 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Hakuna vibandiko vya Msanii wa Signal vinavyopatikana"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Vibandiko Ulivyovipokea"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Imetumwa Kwako"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Vibandiko kutoka kwa ujumbe unaoingia vitaonekana hapa"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Ukipokea kibandiko kutoka kwa mtu mwingine, pakiti ya vibandiko kitaonekana hapa."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Simika"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Imesimikwa"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Sakinusha"
@@ -2609,11 +2900,113 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Unaweza shindwa kusimika upya pakiti hii ya vibandiko kama tena hauna chanzo cha ujumbe."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Ondoa pakiti ya vibandiko?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Hii itaondoa pakiti ya vibandiko. Huwezi kuiweka tena bila kutumia kiungo au kibandiko cha ujumbe."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Ondoa"
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Zote"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Vibandiko Vyangu"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Ungependa kuficha pakiti ya vibandiko?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Hii itaondoa pakiti ya vibandiko. Huwezi kuiweka tena bila kutumia kiungo au kibandiko cha ujumbe."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Ficha"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Ongeza"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Ondoa"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Ficha"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Buruta kisha upange tena pakiti ya vibandiko"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Pakiti za vibandiko za Mfululizo wa Wasanii wa Signal"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Umepokea pakiti ya vibandiko"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Umeweka pakiti ya vibandiko"
+  },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Pakiti ya Vibandiko"
   },
   "icu:stickers--StickerPreview--Error": {
     "messageformat": "Hitilafu katika kufungua pakiti ya vibandiko. Angalia muunganisho wako na ujaribu tena."
+  },
+  "icu:stickers--StickerPreview--Install": {
+    "messageformat": "Weka Vibandiko"
+  },
+  "icu:stickers--StickerPreview--Remove": {
+    "messageformat": "Ondoa"
+  },
+  "icu:stickers--StickerPreview--Link": {
+    "messageformat": "Kiungo"
+  },
+  "icu:stickers--StickerPreview--LinkCopied": {
+    "messageformat": "Kiungo kimenakiliwa"
+  },
+  "icu:stickers--StickerPreview--StickerCount": {
+    "messageformat": "{count, plural, one {Kibandiko {count,number}} other {Vibandiko {count,number}}}"
+  },
+  "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
+    "messageformat": "Kibandiko bila emoji"
+  },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "Angalia maelezo ya kibandiko"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "Maelezo ya kibandiko"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "Weka kwa Favorites"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "Ondoa kwa Favorites"
+  },
+  "icu:stickers--StickerPackLinkPreviewDescription": {
+    "messageformat": "Kifurushi cha Vibandiko vya {author}"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "Umeweka kibandiko kwenye Favorites"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "Umeondoa kibandiko kwenye Favorites"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Bofya kibandiko kwenye kitufe cha kulia ili uongeze kwenye Vipendwa"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {Unaweza kuweka kibandiko {count,number} tu kwenye Vipendwa} other {Unaweza kuweka vibandiko {count,number} tu kwenye Vipendwa}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Pakiti ya vibandiko imefichwa"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Ondoa"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Umefichua pakiti ya vibandiko"
+  },
+  "icu:stickers--ViewPack": {
+    "messageformat": "Tazama Kifurushi"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -2720,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "Pakiti ya Vibandiko"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "Favorites"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "Iliyotumiwa hivi majuzi"
   },
@@ -2732,20 +3128,29 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "Iliyotumiwa hivi majuzi"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "Favorites"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "Iliyoangaziwa"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "Hamna vibandiko vilivyopatikana"
   },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "Weka kwa Favorites"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "Ondoa kwa Favorites"
+  },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "Onyesho la kibandiko"
   },
-  "icu:FunPanelGifs__SearchLabel--Tenor": {
-    "messageformat": "Tafuta GIFs kwa kutumia Tenor"
+  "icu:FunPanelGifs__SearchLabel": {
+    "messageformat": "Tafuta GIF"
   },
-  "icu:FunPanelGifs__SearchPlaceholder--Tenor": {
-    "messageformat": "Tafuta Tenor"
+  "icu:FunPanelGifs__SearchPlaceholder": {
+    "messageformat": "Tafuta GIF"
   },
   "icu:FunPanelGifs__SubNavLabel": {
     "messageformat": "Aina za GIFs"
@@ -2792,8 +3197,8 @@
   "icu:FunPanelGifs__LightboxDialog__Label": {
     "messageformat": "Onyesho la GIF"
   },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "Futa Utafutaji"
+  "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
+    "messageformat": "Imewezeshwa na GIPHY"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "Rangi ya ngozi"
@@ -2824,6 +3229,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Ongeza kibandiko"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Jibu"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Tuma"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Ghairi"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Kibandiko"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Ghairi"
@@ -2870,8 +3287,8 @@
   "icu:Message--tap-to-view--incoming--expired-toast": {
     "messageformat": "Tayari umetazama huu ujumbe."
   },
-  "icu:Message--tap-to-view--outgoing--expired-toast": {
-    "messageformat": "Jumbe za kuonwa mara moja hazihifadhiwi kwenye historia yako ya gumzo."
+  "icu:Message--tap-to-view--outgoing--expired-toast-2": {
+    "messageformat": "Media za kuangalia mara moja hufutwa baada ya kutuma"
   },
   "icu:Message--tap-to-view--video": {
     "messageformat": "Video ya Kutazama Mara Moja"
@@ -3080,6 +3497,9 @@
   "icu:Keyboard--toggle-preview": {
     "messageformat": "Washa na uzime onyesha lililopanuliwa"
   },
+  "icu:Keyboard--toggle-raise-hand": {
+    "messageformat": "Inua au shusha mkono wako (simu za kikundi tu)"
+  },
   "icu:Keyboard--accept-video-call": {
     "messageformat": "Jibu simu kwa video (simu za video peke yake)"
   },
@@ -3137,17 +3557,38 @@
   "icu:ReactionsViewer--all": {
     "messageformat": "Zote"
   },
-  "icu:SafetyTipsModal__Title": {
+  "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Vidokezo vya Usalama"
   },
-  "icu:SafetyTipsModal__Description": {
-    "messageformat": "Kuwa makini unapokubali maombi ya ujumbe kutoka kwa watu usiowafahamu. Kuwa makini na:"
+  "icu:SafetyTipsModal__TipTitle--SignalChat": {
+    "messageformat": "Usijibu magumzo kutoka Signal"
   },
-  "icu:SafetyTipsModal__TipTitle--Fake": {
-    "messageformat": "Majina na akaunti bandia"
+  "icu:SafetyTipsModal__TipDescription--SignalChat": {
+    "messageformat": "Signal haiwezi kukutumia ujumbe ikiomba code yako ya usajili, Nenosiri au ufunguo wa kurejesha akaunti. Usijibu gumzo linaloiga kuwa Signal."
   },
-  "icu:SafetyTipsModal__TipDescription--Fake": {
-    "messageformat": "Signal haitawahi wasiliana nawe kupata nambari yako ya usajili au PIN. Kuwa makini na maombi yanayoiga wengine. Majina ya wasifu huchaguliwa na mmiliki wa akaunti na huwa hayajathibitishwa."
+  "icu:SafetyTipsModal__TipTitle--NamesAndPhotos": {
+    "messageformat": "Kagua majina na picha"
+  },
+  "icu:SafetyTipsModal__TipDescription--NamesAndPhotos": {
+    "messageformat": "Tafuta ilani ya \"Jina halijathibitishwa\". Kila mtu huweka jina lake la wasifu katika Signal."
+  },
+  "icu:SafetyTipsModal__TipTitle--Scams": {
+    "messageformat": "Kuwa makini na ulaghai"
+  },
+  "icu:SafetyTipsModal__TipDescription--Scams": {
+    "messageformat": "Epuka jumbe zisizoeleweka zinazojaribu kukufanya ujibu. Kuwa makini na dondoo za fedha na viungo vya tovuti vinavyotiliwa shaka."
+  },
+  "icu:SafetyTipsModal__TipTitle--DontRespond": {
+    "messageformat": "Usijibu magumzo kutoka Signal"
+  },
+  "icu:SafetyTipsModal__TipDescription--DontRespond": {
+    "messageformat": "Signal haiwezi kukutumia ujumbe ikiomba code yako ya usajili, Nenosiri au ufunguo wa kurejesha akaunti. Usijibu magumzo yanayoiga kuwa Signal au timu ya Usaidizi ya Signal. Waigizaji wahalifu huanzisha mazungumzo ya uwongo ili kujaribu kuchukua udhibiti wa akaunti yako."
+  },
+  "icu:SafetyTipsModal__TipTitle--ReviewNames": {
+    "messageformat": "Kagua majina na picha"
+  },
+  "icu:SafetyTipsModal__TipDescription--ReviewNames": {
+    "messageformat": "Tafuta ilani ya \"Jina halijathibitishwa\". Kila mtu huweka jina la wasifu na picha yake kwenye Signal. Ikiwa hauna uhakika ombi jipya limetoka wapi ni salama zaidi ukilipuuzia."
   },
   "icu:SafetyTipsModal__TipTitle--Crypto": {
     "messageformat": "Ulaghai wa crypto au fedha"
@@ -3161,11 +3602,11 @@
   "icu:SafetyTipsModal__TipDescription--Vague": {
     "messageformat": "Mara nyingi walaghai huanza na jumbe nyepesi kama vile \"Mambo\" ili kukuvuta. Ukijibu wanaweza kuendelea kuwasiliana nawe."
   },
-  "icu:SafetyTipsModal__TipTitle--Links": {
-    "messageformat": "Jumbe zenye viungo"
-  },
   "icu:SafetyTipsModal__TipDescription--Links": {
     "messageformat": "Kuwa makini na jumbe kutoka kwa watu usiowafahamu ambazo zina viungo vya tovuti. Usitembelee viungo kutoka kwa watu usiowaamini."
+  },
+  "icu:SafetyTipsModal__TipTitle--Links-v2": {
+    "messageformat": "Jumbe zenye viungo vya tovuti"
   },
   "icu:SafetyTipsModal__TipTitle--Business": {
     "messageformat": "Taasisi na biashara batili"
@@ -3173,17 +3614,8 @@
   "icu:SafetyTipsModal__TipDescription--Business": {
     "messageformat": "Kuwa makini na biashara au mawakala wa serikali wanaokutafuta. Ujumbe unaohusisha mawakala wa kodi, matarishi, na zaidi unaweza kuwa wa ulaghai."
   },
-  "icu:SafetyTipsModal__DotLabel": {
-    "messageformat": "Nenda ukurasa wa {page,number}"
-  },
-  "icu:SafetyTipsModal__Button--Previous": {
-    "messageformat": "Kidokezo kilichopita"
-  },
-  "icu:SafetyTipsModal__Button--Next": {
-    "messageformat": "Kidokezo kifuatacho"
-  },
-  "icu:SafetyTipsModal__Button--Done": {
-    "messageformat": "Imekamilika"
+  "icu:SafetyTipsModal__Button--ViewMore": {
+    "messageformat": "Tazama zaidi"
   },
   "icu:MessageRequests--message-direct": {
     "messageformat": "Ungependa kumruhusu {name} akutumie ujumbe na ushiriki jina na picha yako naye? Hatajua umeona ujumbe wake hadi utakapokubali."
@@ -3215,6 +3647,9 @@
   "icu:MessageRequests--unblock-group-confirm-body": {
     "messageformat": "Washiriki wa kikundi wataweza kukuongeza kwenye kundi hili tena."
   },
+  "icu:MessageRequests--unblock-signal-confirm-body": {
+    "messageformat": "Utapokea sasisho za taarifa na habari za Signal."
+  },
   "icu:MessageRequests--block-and-report-spam-success-toast": {
     "messageformat": "Imeripotiwa kuwa spam na imezuiliwa."
   },
@@ -3229,6 +3664,9 @@
   },
   "icu:MessageRequests--block-group-confirm-body": {
     "messageformat": "Hutapokea tena ujumbe au arifa kutoka kwenye kikundi hiki na washiriki hawataweza kukuongeza kwenye kikundi hiki tena."
+  },
+  "icu:MessageRequests--block-signal-confirm-body": {
+    "messageformat": "Hutapokea tena sasisho za taarifa na habari za Signal."
   },
   "icu:MessageRequests--reportAndMaybeBlock": {
     "messageformat": "Mripoti..."
@@ -3281,11 +3719,11 @@
   "icu:MessageRequests--accept": {
     "messageformat": "Kubali"
   },
-  "icu:MessageRequests--accept-confirm-title": {
+  "icu:MessageRequests--accept-confirm-title-v2": {
     "messageformat": "Je, kubali ombi?"
   },
-  "icu:MessageRequests--accept-confirm-body": {
-    "messageformat": "Kagua maombi kwa uangalifu. Majina ya wasifu huchaguliwa na mmiliki wa akaunti na huwa hayathibitishwi."
+  "icu:MessageRequests--accept-confirm-body-v2": {
+    "messageformat": "Kubali tu maombi kutoka kwa watu unaowaamini. <bold>Signal haiwezi</bold> kukutumia ujumbe ikiomba code yako ya usajili, Nenosiri au ufunguo wa kurejesha akaunti."
   },
   "icu:MessageRequests--continue": {
     "messageformat": "Endelea"
@@ -3329,17 +3767,26 @@
   "icu:ConversationHero--group-members-other-and-you": {
     "messageformat": "{remainingCount, plural, one {{member1}, {member2}, {member3} na <clickable>mwingine{remainingCount,number} </clickable>} other {{member1}, {member2}, {member3} na <clickable>wengine{remainingCount,number} </clickable>}}"
   },
-  "icu:ConversationHero--review-carefully": {
-    "messageformat": "Kagua kwa uangalifu"
-  },
   "icu:ConversationHero--group-names": {
     "messageformat": "<clickable>Majina ya vikundi</clickable> hayajathibitishwa"
   },
   "icu:ConversationHero--profile-names": {
     "messageformat": "<clickable>Majina ya wasifu</clickable> hayajathibitishwa"
   },
+  "icu:ConversationHero--name-not-verified": {
+    "messageformat": "Jina halijathibitishwa"
+  },
   "icu:ConversationHero--signal-official-chat": {
     "messageformat": "Hili ndilo gumzo rasmi na pekee kutoka Signal"
+  },
+  "icu:ConversationHero--signal-official-chat-title": {
+    "messageformat": "Gumzo rasmi"
+  },
+  "icu:ConversationHero--signal-official-account--description": {
+    "messageformat": "Gumzo rasmi pekee kutoka Signal. Pata taarifa mpya za habari na matoleo."
+  },
+  "icu:Timeline--signal-official-chat--chip": {
+    "messageformat": "Gumzo rasmi pekee kutoka Signal."
   },
   "icu:ConversationHero--release-notes": {
     "messageformat": "Pata taarifa mpya za habari na matoleo."
@@ -3548,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "Mipangilio"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "Mpangilio wa kupiga simu"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {{people,number} katika mazungumzo ya simu} other {{people,number} katika mazungumzo ya simu}}"
   },
@@ -3581,20 +4031,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "Punguza onyesho"
   },
-  "icu:calling__change-view": {
-    "messageformat": "Badili mtazamo"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "Mtazamo wa kigridi"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "Mtazamo wa pembeni"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "Mtazamo wa mzungumzaji"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "Mtazamo umesasishwa"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "Badilisha muundo"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "Gridi"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "Utepe"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "Mzungumzaji"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "Shiriki skrini yako"
@@ -3611,17 +4061,11 @@
   "icu:calling__SelectPresentingSourcesModal--window": {
     "messageformat": "Dirisha"
   },
-  "icu:calling__ParticipantInfoButton": {
-    "messageformat": "Taarifa zaidi kuhusu muwasiliani huyu"
-  },
   "icu:CallingAdhocCallInfo__CopyLink": {
     "messageformat": "Nakili kiungo cha simu"
   },
   "icu:CallingAdhocCallInfo__ShareViaSignal": {
     "messageformat": "Shiriki kiungo cha simu kupitia Signal"
-  },
-  "icu:CallingAdhocCallInfo__RemoveClient": {
-    "messageformat": "Toa mtu huyu kwenye simu hii"
   },
   "icu:CallingAdhocCallInfo__RemoveClientDialogBody": {
     "messageformat": "Muondoe {name} kutoka kwenye simu?"
@@ -3644,9 +4088,6 @@
   "icu:CallingAdhocCallInfo__UnknownContactInfoDialogBody": {
     "messageformat": "Kabla ya kujiunga na simu utaona tu majina ya wawasiliani, watu ambao uko nao kikundi kimoja, au watu uliopiga nao gumzo ya 1:1. Utaona majina na picha zote mara tu utakapojiunga na simu."
   },
-  "icu:CallingAdhocCallInfo__UnknownContactInfoDialogOk": {
-    "messageformat": "Nimeelewa"
-  },
   "icu:callingDeviceSelection__label--video": {
     "messageformat": "Video"
   },
@@ -3662,29 +4103,62 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "Chaguo msingi"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "Chaguomsingi: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "Chaguomsingi: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "Mawasiliano Chaguomsingi: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "Nyamazisha arifa"
   },
   "icu:notMuted": {
     "messageformat": "Haijanyamazishwa"
   },
-  "icu:muteHour": {
-    "messageformat": "Nyamazisha kwa lisaa limoja"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "Nyamazisha kwa masaa manane"
-  },
-  "icu:muteDay": {
-    "messageformat": "Nyamazisha kwa siku moja"
-  },
-  "icu:muteWeek": {
-    "messageformat": "Nyamazisha kwa wiki moja"
-  },
-  "icu:muteAlways": {
-    "messageformat": "Nyamazisha wakati wote"
-  },
   "icu:unmute": {
     "messageformat": "Washa"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "Zima sauti ya gumzo hili kwa…"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "Saa moja"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "Saa 8"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "Siku moja"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "Wiki moja"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "Hadi…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "Kila mara"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "Chagua tarehe"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "Chagua muda"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "Zima sauti ya gumzo hili hadi…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "Tarehe"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "Muda"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "Saa zote katika {timeZone}"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "Imenyamazishwa wakati wote"
@@ -3706,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Hapana nashukuru"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "Sawa"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Haiwezekani kuhariri ujumbe"
@@ -3785,11 +4256,23 @@
   "icu:GroupV2--join--requested": {
     "messageformat": "Ombi lako la kujiunga limetumwa kwa msimamizi wa kikundi. Utaarifiwa wanapochukua hatua."
   },
+  "icu:GroupV2--join--group-terminated": {
+    "messageformat": "Imeshindikana kujiunga na kikundi hiki."
+  },
   "icu:GroupV2--join--general-join-failure--title": {
     "messageformat": "Hitilafu ya Kiungo"
   },
   "icu:GroupV2--join--general-join-failure": {
     "messageformat": "Hujaweza kujiunga na kikundi. Jaribu tena baadaye."
+  },
+  "icu:GroupV2--terminate-group-in-progress": {
+    "messageformat": "Unafunga kikundi..."
+  },
+  "icu:TerminateGroupFailedModal__description": {
+    "messageformat": "Umeshindwa kufunga kikundi. Angalia muunganisho wako wa mtandao kisha ujaribu tena."
+  },
+  "icu:TerminateGroupFailedModal__try-again": {
+    "messageformat": "Jaribu tena"
   },
   "icu:GroupV2--admin": {
     "messageformat": "Msimamizi"
@@ -3866,23 +4349,41 @@
   "icu:GroupV2--access-attributes--all--unknown": {
     "messageformat": "Msimamizi amebadilisha mtu ambaye anaweza kubadilisha maelezo ya kikundi kuwa \"Wanachama wote.\""
   },
-  "icu:GroupV2--access-members--admins--other": {
-    "messageformat": "{adminName} amebadilisha mtu ambaye anaweza kubadilisha maelezo ya kikundi kuwa \"Wasimamizi pekee.\""
-  },
   "icu:GroupV2--access-members--admins--you": {
     "messageformat": "Umebadilisha mtu ambaye anaweza kubadilisha uanachama wa kikundi kuwa \"Wasimamizi pekee.\""
+  },
+  "icu:GroupV2--access-members--admins--other": {
+    "messageformat": "{adminName} amebadilisha mtu ambaye anaweza kubadilisha maelezo ya kikundi kuwa \"Wasimamizi pekee.\""
   },
   "icu:GroupV2--access-members--admins--unknown": {
     "messageformat": "Msimamizi amebadilisha mtu ambaye anaweza kubadilisha uanachama wa kikundi kuwa \"Wasimamizi pekee.\""
   },
-  "icu:GroupV2--access-members--all--other": {
-    "messageformat": "{adminName} amebadilisha mtu ambaye anaweza kubadilisha uanachama wa kikundi kuwa \"Wanachama wote.\""
-  },
   "icu:GroupV2--access-members--all--you": {
     "messageformat": "Umebadilisha mtu ambaye anaweza kubadilisha uanachama wa kikundi kuwa \"Wanachama wote.\""
   },
+  "icu:GroupV2--access-members--all--other": {
+    "messageformat": "{adminName} amebadilisha mtu ambaye anaweza kubadilisha uanachama wa kikundi kuwa \"Wanachama wote.\""
+  },
   "icu:GroupV2--access-members--all--unknown": {
     "messageformat": "Msimamizi amebadilisha mtu ambaye anaweza kubadilisha uanachama wa kikundi kuwa \"Wanachama wote.\""
+  },
+  "icu:GroupV2--access-member-label--admins--you": {
+    "messageformat": "Umebadilisha watu wanaoweza kuweka vyeo vya wanachama kuwa \"Admins pekee.\""
+  },
+  "icu:GroupV2--access-member-label--admins--other": {
+    "messageformat": "{adminName} amebadilisha watu wanaoweza kuweka vyeo vya wanachama kuwa \"Admins pekee.\""
+  },
+  "icu:GroupV2--access-member-label--admins--unknown": {
+    "messageformat": "Admin amebadilisha watu wanaoweza kuweka vyeo vya wanachama kuwa \"Admins pekee.\""
+  },
+  "icu:GroupV2--access-member-label--all--you": {
+    "messageformat": "Umebadilisha watu wanaoweza kuweka vyeo vya wanachama kuwa \"Wanachama wote.\""
+  },
+  "icu:GroupV2--access-member-label--all--other": {
+    "messageformat": "{adminName} amebadilisha watu wanaoweza kuweka vyeo vya wanachama kuwa \"Wanachama wote.\""
+  },
+  "icu:GroupV2--access-member-label--all--unknown": {
+    "messageformat": "Admin amebadilisha watu wanaoweza kuweka vyeo vya wanachama kuwa \"Wanachama wote.\""
   },
   "icu:GroupV2--access-invite-link--disabled--you": {
     "messageformat": "Umezima idhini ya msimamizi ya kiungo cha kikundi."
@@ -4214,6 +4715,15 @@
   "icu:GroupV2--summary": {
     "messageformat": "Wanachama wa kundi au mipangilio imebadilika."
   },
+  "icu:GroupV2--terminated--you": {
+    "messageformat": "Umefunga kikundi"
+  },
+  "icu:GroupV2--terminated--other": {
+    "messageformat": "{memberName} amefunga kikundi"
+  },
+  "icu:GroupV2--terminated--unknown": {
+    "messageformat": "Kikundi hiki kimefungwa"
+  },
   "icu:GroupV1--Migration--disabled--link": {
     "messageformat": "Sasisha kikundi hiki ili kuamilisha vipengele vupya kama @kutaja na ma-admini. Wanakikundi ambao hawajashiriki majina au picha zao kwenye kikundi hiki wataalikwa kujiunga. <learnMoreLink>Pata maelezo zaidi.</learnMoreLink>"
   },
@@ -4298,29 +4808,23 @@
   "icu:ClearingData__description": {
     "messageformat": "Huenda hatua hii ikachukua dakika kadhaa"
   },
+  "icu:DeletingAccount__LeavingGroups__Title": {
+    "messageformat": "Unaondoka kwenye vikundi..."
+  },
+  "icu:DeletingAccount__LeavingGroups__Detail": {
+    "messageformat": "Kulingana na idadi ya vikundi ulivyomo, hii inaweza kuchukua dakika chache"
+  },
+  "icu:DeletingAccount__DeletingData__Title": {
+    "messageformat": "Inafuta akaunti na data yote..."
+  },
+  "icu:DeletingAccount__DeletingData__Detail": {
+    "messageformat": "Kufuta data za mtumiaji na kupanga upya programu"
+  },
   "icu:BadgeDialog__become-a-sustainer-button": {
     "messageformat": "Changia Signal"
   },
-  "icu:BadgeSustainerInstructions__header": {
-    "messageformat": "Changia Signal"
-  },
-  "icu:BadgeSustainerInstructions__subheader": {
-    "messageformat": "Signal inawezeshwa na watu kama wewe. Changia upate beji."
-  },
-  "icu:BadgeSustainerInstructions__instructions__1": {
-    "messageformat": "Fungua Signal kwenye simu yako"
-  },
-  "icu:BadgeSustainerInstructions__instructions__2": {
-    "messageformat": "Bonyeza picha yako ya wasifu kwenye sehemu ya juu kushoto ili ufungue Mipangilio"
-  },
-  "icu:BadgeSustainerInstructions__instructions__3": {
-    "messageformat": "Bonyeza \"Changia Signal\" kisha jiandikishe"
-  },
-  "icu:ProfileMovedModal__title": {
-    "messageformat": "Wasifu wako umehamishwa"
-  },
-  "icu:ProfileMovedModal__description": {
-    "messageformat": "Fungua kichupo cha Mipangilio na uhariri wasifu wako."
+  "icu:BadgeDialog__name-supports-signal": {
+    "messageformat": "{name} anaichangia Signal"
   },
   "icu:BackupImportScreen__title": {
     "messageformat": "Sawazisha jumbe"
@@ -4412,9 +4916,6 @@
   "icu:BackupMediaDownloadCancelConfirmation__description": {
     "messageformat": "Picha na video zako bado hazijakamilka kusawazishwa. Ukichagua kughairi, unaweza kusawazisha tena kwa kuunganisha upya kutoka kwenye Mipangilio. <learnMoreLink>Pata maelezo zaidi</learnMoreLink>."
   },
-  "icu:BackupMediaDownloadCancelConfirmation__button-continue": {
-    "messageformat": "Endelea kusawazisha"
-  },
   "icu:BackupMediaDownloadCancelConfirmation__button-confirm-cancel": {
     "messageformat": "Sitisha usawazishaji"
   },
@@ -4451,9 +4952,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Panua"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Ambatisha faili"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Picha na Video"
   },
@@ -4462,6 +4960,69 @@
   },
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "Kura ya maoni"
+  },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "Mwasiliani"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "Chagua mtu wa kuwasiliana naye"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "Tafuta"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "Hakuna anwani"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "Hakuna matokeo ya \"{searchQuery}\""
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "Shiriki anwani"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "Mtu yeyote utakayemtumia wasifu huu, ataweza kumtumia ujumbe {name}."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "Tuma muwasiliani"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "Hariri jina"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "Hariri jina"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "Kiambishi awali"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "Jina la kwanza"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "Jina la katikati"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "Jina La Mwisho"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "Kiambishi tamati"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "Shirika"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "Hariri picha"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "Chagua picha"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "Picha ya mwasiliani"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "Picha ya wasifu"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "Avata chaguomsingi"
   },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "Ongeza kiambatisho au kura ya maoni"
@@ -4490,17 +5051,26 @@
   "icu:CompositionArea__ConfirmGifSelection__ReplaceButton": {
     "messageformat": "Badilisha"
   },
+  "icu:CompositionArea--group-terminated": {
+    "messageformat": "Huwezi kutuma jumbe kwa sababu kikundi kimefungwa."
+  },
+  "icu:CompositionArea--viewOnceToggle": {
+    "messageformat": "Angalia mara moja"
+  },
+  "icu:CompositionArea--viewOnceMediaPlaceholder": {
+    "messageformat": "Tazama mara moja"
+  },
   "icu:CompositionInput__editing-message": {
     "messageformat": "Hariri ujumbe"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "Jumuisha magumzo yaliyonyamazishwa kwenye hesabu za beji"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "Jina la utani"
   },
   "icu:ContactModal--rm-admin": {
     "messageformat": "Ondoa kama admin"
+  },
+  "icu:ContactModal--rm-admin--clear-label": {
+    "messageformat": "Hii pia itafuta cheo cha Mwanachama."
   },
   "icu:ContactModal--make-admin": {
     "messageformat": "Mteue kuwa msimamizi"
@@ -4520,6 +5090,30 @@
   "icu:ContactModal--voice": {
     "messageformat": "Sauti"
   },
+  "icu:ContactModal--mute-audio": {
+    "messageformat": "Zima sauti"
+  },
+  "icu:ContactModal--confirm-mute-body": {
+    "messageformat": "Una uhakika ungependa kutopokea arifa zilizozimwa sauti {contact}?"
+  },
+  "icu:ContactModal--confirm-mute-primary-button": {
+    "messageformat": "Nyamazisha"
+  },
+  "icu:ContactModal--remove-from-call": {
+    "messageformat": "Ondoa kwenye simu"
+  },
+  "icu:GroupMemberLabelInfoModal--title": {
+    "messageformat": "Lebo za Wanachama"
+  },
+  "icu:GroupMemberLabelInfoModal--description": {
+    "messageformat": "Tumia lebo ya mwanachama kujielezea wewe au jukumu lako kwenye klikundi hiki. Lebo za wanachama zinaonekana kwenye kundi hili."
+  },
+  "icu:GroupMemberLabelInfoModal--add-label": {
+    "messageformat": "Weka lebo"
+  },
+  "icu:GroupMemberLabelInfoModal--edit-label": {
+    "messageformat": "Hariri lebo yako"
+  },
   "icu:showChatColorEditor": {
     "messageformat": "Rangi ya gumzo"
   },
@@ -4529,11 +5123,38 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "Mipangilio ya Gumzo"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "Washa gumzo hili?"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "Kiungo cha kikundi"
+  },
+  "icu:ConversationDetails--member-label": {
+    "messageformat": "Lebo ya Mwanachama"
+  },
+  "icu:ConversationDetails--member-label--placeholder": {
+    "messageformat": "Weka lebo yako ya mwanachama"
+  },
+  "icu:ConversationDetails--member-label--description": {
+    "messageformat": "Weka lebo ya mwanachama kujielezea wewe au jukumu lako kwenye klikundi hiki. Lebo za wanachama zinaonekana kwenye kikundi hiki tu."
+  },
+  "icu:ConversationDetails--member-label--preview": {
+    "messageformat": "Hakiki"
+  },
+  "icu:ConversationDetails--member-label--hello": {
+    "messageformat": "Habari!"
+  },
+  "icu:ConversationDetails--member-label--list-header": {
+    "messageformat": "Wanakikundi walio na vyeo"
+  },
+  "icu:ConversationDetails--member-label--no-members": {
+    "messageformat": "Hakuna wanachama wengine wenye vyeo"
+  },
+  "icu:ConversationDetails--member-label--error-title": {
+    "messageformat": "Imeshindwa kuhifadhi cheo cha mwanachama"
+  },
+  "icu:ConversationDetails--member-label--error-generic": {
+    "messageformat": "Angalia muunganisho wako wa mtandao kisha ujaribu tena."
+  },
+  "icu:ConversationDetails--member-label--error-permissions": {
+    "messageformat": "Admins pekee ndio wanaweza kuweka vyeo vya wanachama katika kikundi."
   },
   "icu:ConversationDetails--disappearing-messages-label": {
     "messageformat": "Jumbe zinazotoweka"
@@ -4565,8 +5186,8 @@
   "icu:ConversationDetails--group-info-label": {
     "messageformat": "Nani anayeweza kubadilisha maelezo ya kikundi"
   },
-  "icu:ConversationDetails--group-info-info": {
-    "messageformat": "Chagua ni nani anayeweza kubadilisha jina la kikundi, picha, maelezo, na kipima muda cha ujumbe unaotoweka."
+  "icu:ConversationDetails--group-info-info-v2": {
+    "messageformat": "Chagua nani anaweza kuhariri jina la kikundi, picha, maelezo, kipima muda cha jumbe zinazotoweka na jumbe zilizobandikwa."
   },
   "icu:ConversationDetails--add-members-label": {
     "messageformat": "Nani anayeweza kuongeza wanachama"
@@ -4580,17 +5201,47 @@
   "icu:ConversationDetails--announcement-info": {
     "messageformat": "Chagua ni nani anayeweza kutuma ujumbe kwenye kikundi."
   },
+  "icu:ConversationDetails--member-label--label": {
+    "messageformat": "Nani anaweza kuweka vyeo vya wanachama"
+  },
+  "icu:ConversationDetails--member-label--info": {
+    "messageformat": "Chagua nani anayeweza kuweka vyeo vya wanachama katika kikundi hiki."
+  },
+  "icu:ConversationDetails--label-clear-warning--title": {
+    "messageformat": "Vyeo vya wanachama vitafutwa"
+  },
+  "icu:ConversationDetails--label-clear-warning--description": {
+    "messageformat": "Kubadilisha ruhusa hii kuwa ya \"Admins pekee\" kutafuta vyeo vya wanachama vilivyowekwa na watu wasio admins katika kikundi hiki."
+  },
+  "icu:ConversationDetails--label-clear-warning--continue": {
+    "messageformat": "Endelea"
+  },
   "icu:ConversationDetails--requests-and-invites": {
     "messageformat": "Maombi na Mialiko"
   },
   "icu:ConversationDetailsActions--leave-group": {
     "messageformat": "Ondoka kwenye kikundi"
   },
+  "icu:ConversationDetailsActions--terminate-group": {
+    "messageformat": "Funga kikundi"
+  },
   "icu:ConversationDetailsActions--block-group": {
     "messageformat": "Zuia kikundi"
   },
   "icu:ConversationDetailsActions--unblock-group": {
     "messageformat": "Ondoa kizuizi kwa kikundi"
+  },
+  "icu:ConversationDetailsActions--report-spam": {
+    "messageformat": "Toa ripoti ya spam"
+  },
+  "icu:ConversationDetailsActions--archive": {
+    "messageformat": "Hifadhi Gumzo"
+  },
+  "icu:ConversationDetailsActions--unarchive": {
+    "messageformat": "Ondoa Gumzo kwenye Hifadhi"
+  },
+  "icu:ConversationDetailsActions--delete": {
+    "messageformat": "Futa gumzo"
   },
   "icu:ConversationDetailsActions--leave-group-must-choose-new-admin": {
     "messageformat": "Kabla ya kuondoka, sharti uchague angalau msimamizi mmoja mpya wa kikundi hiki."
@@ -4603,6 +5254,18 @@
   },
   "icu:ConversationDetailsActions--leave-group-modal-confirm": {
     "messageformat": "Ondoka"
+  },
+  "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
+    "messageformat": "Ungependa kufunga \"{groupName}\"?"
+  },
+  "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
+    "messageformat": "Wanakikundi hawataweza tena kutuma ujumbe au kupiga simu kwenye kikundi hiki. Wataarifiwa kuwa umefunga kikundi na bado wataweza kufikia historia ya jumbe."
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
+    "messageformat": "Funga kikundi"
+  },
+  "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
+    "messageformat": "Kitendo hiki kitafunga kabisa kikundi. Una uhakika unataka kuendelea?"
   },
   "icu:ConversationDetailsActions--unblock-group-modal-title": {
     "messageformat": "Ondoa kizuizi kwa kikundi cha \"{groupName}\"?"
@@ -4622,6 +5285,18 @@
   "icu:ConversationDetailsActions--unblock-group-modal-confirm": {
     "messageformat": "Ondoa kizuizi"
   },
+  "icu:ConversationDetailsActions--report-spam-modal-content-direct": {
+    "messageformat": "Signal itataarifiwa kuwa mtu huyu inawezekana anatuma jumbe za spam. Signal haiwezi kuona maudhui ya gumzo lolote."
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-content-group": {
+    "messageformat": "Signal itataarifiwa kuwa mtu aliyekualika kwenye kikundi hiki, inawezekana anakutumia barua taka. Signal haiwezi kuona maudhui ya gumzo zozote."
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-report-spam": {
+    "messageformat": "Toa ripoti ya spam"
+  },
+  "icu:ConversationDetailsActions--report-spam-modal-report-and-block": {
+    "messageformat": "Toa ripoti na uzuie"
+  },
   "icu:ConversationDetailsHeader--members": {
     "messageformat": "{number, plural, one {Mwanachama {number,number}} other {Wanachama {number,number}}}"
   },
@@ -4631,11 +5306,20 @@
   "icu:ConversationDetailsMembershipList--title": {
     "messageformat": "{number, plural, one {Mwanachama {number,number}} other {Wanachama {number,number}}}"
   },
+  "icu:ConversationDetailsMembershipList--terminated-title": {
+    "messageformat": "{number, plural, one {Mwanakikundi wa zamani {number,number}} other {Wanakikundi wa zamani {number,number}}}"
+  },
   "icu:ConversationDetailsMembershipList--add-members": {
     "messageformat": "Ongeza wanachama"
   },
+  "icu:ConversationDetailsMembershipList--add-member-label": {
+    "messageformat": "Ongeza cheo cha mwanachama"
+  },
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "Tazama zote"
+  },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "Tafuta"
   },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, one {Kuna vikundi {count,number}mnavyoshiriki pamoja} other {Kuna vikundi {count,number}mnavyoshiriki pamoja}}"
@@ -4673,17 +5357,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "Kidokezo"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "Ikiwa imezimwa sauti"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "Chagua arifa za kuonekana wakati gumzo hili limezimwa."
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "Simu"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "Piga simu au toa arifa pale simu inapopigwa wakati gumzo hili limezimwa sauti."
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "Kutajwa"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "Pokea arifa wakati unatajwa katika gumzo zilizonyamazishwa"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "Toa taarifa unapotajwa wakati gumzo hili limezimwa."
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "Arifu kila wakati"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "Majibu"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "Usiarifu ikiwa mazungumzo yamenyamazishwa"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "Toa taarifa mtu anapojibu jumbe zako wakati gumzo hili limezimwa."
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "Hakuna"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "Simu"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "Kutajwa"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "Majibu"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "Simu, kutajwa"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "Simu, majibu"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "Kutajwa, majibu"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "Simu, kutajwa, majibu"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "Chagua arifa zionekane kwa magumzo yaliyozimwa."
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "Piga simu au toa arifa simu inapopigwa katika gumzo lililozimwa sauti."
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "Toa taarifa unapotajwa kwenye gumzo lililozimwa."
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "Toa taarifa mtu anapojibu jumbe zako katika gumzo lililozimwa."
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "Vikumbusho ambavyo havijasomwa"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "Mara moja moja toa arifa panapokuwa na jumbe ambazo hazijasomwa wakati gumzo hili limezimwa sauti."
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "Mara moja moja toa arifa panapokuwa na jumbe ambazo hazijasomwa katika magumzo yaliyozimwa sauti."
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, one {Una ujumbe {messageCount,number} ambao haujasomwa kutoka kwa {person1}.} other {Una jumbe {messageCount,number} ambazo hazijasomwa kutoka kwa {person1}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, one {Una ujumbe {messageCount,number} ambao haujasomwa kutoka kwa {person1} na {person2}.} other {Una jumbe {messageCount,number} ambazo hazijasomwa kutoka kwa {person1} na {person2}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, one {Una ujumbe {messageCount,number} ambao haujasomwa kutoka kwa {person1}, {person2} na wengine.} other {Una jumbe {messageCount,number} ambazo hazijasomwa kutoka kwa {person1}, {person2} na wengine.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, one {Una ujumbe {messageCount,number} ambao haujasomwa, pamoja na {mentionSummary}.} other {Una jumbe {messageCount,number} ambazo hazijasomwa, pamoja na {mentionSummary}.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, one {Una ujumbe {messageCount,number} ambao haujasomwa, pamoja na {replySummary}.} other {Una jumbe {messageCount,number} ambazo hazijasomwa, pamoja na {replySummary}.}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, one {Una ujumbe {messageCount,number} ambao haujasomwa.} other {Una jumbe {messageCount,number} ambazo hazijasomwa.}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, one {umetajwa na {person1}} other {Umetajwa mara {mentionCount,number} na {person1}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, one {Umetajwa mara {mentionCount,number} na {person1} na {person2}} other {Umetajwa mara {mentionCount,number} na {person1} na {person2}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, one {Umetajwa mara {mentionCount,number} na {person1} na wengine} other {Umetajwa mara {mentionCount,number} na {person1} na wengine}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, one {jibu kutoka kwa {person1}} other {Majibu {replyCount,number} kutoka kwa {person1}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, one {Majibu {replyCount,number} kutoka kwa {person1} na {person2}} other {Majibu {replyCount,number} kutoka kwa {person1} na {person2}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, one {Majibu {replyCount,number} kutoka kwa {person1} na wengine} other {Majibu {replyCount,number} kutoka kwa {person1} na wengine}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "Umenakili kiungo cha kikundi."
@@ -4705,6 +5482,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "Nakili kiungo cha kikundi cha Signal. kwenye ubao wa kunakili"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "Tafuta wanakikundi"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "Tafuta"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "Tafuta admins"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "Tafuta wawasiliani"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "Chujio"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "Wanachama wote"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "Wasimamizi"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "Wawasiliani"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "Hakuna matokeo"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "Hakuna matokeo ya \"{searchQuery}\""
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "Msimamizi"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "Tafuta Matokeo"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "Ongeza wanachama"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "Alikuwa kupitia kiungo cha kikundi"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "Maombi ({count,number})"
@@ -4778,14 +5597,11 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Sambaza jumbe zilizochaguliwa"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {Futa ujumbe {count,number}?} other {Futa jumbe {count,number}?}}"
+  "icu:DeleteMessagesModal--title-2": {
+    "messageformat": "{count, plural, one {Futa ujumbe uliochaguliwa?} other {Futa jumbe {count,number} zilizochaguliwa?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {Ungependa kufuta ujumbe huu kwa nani?} other {Ungependa kufuta jumbe hizi kwa nani?}}"
-  },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {Ungependa kufuta ujumbe huu kutoka kwenye vifaa gani?} other {Ungependa kufuta jumbe hizi kutoka kwenye vifaa gani?}}"
   },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {Ujumbe huu utafutwa kwenye vifaa vyako vyote.} other {Jumbe hizi zitafutwa kwenye vifaa vyako vyote.}}"
@@ -4793,20 +5609,39 @@
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Futa kwangu"
   },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Futa kwenye kifaa hiki"
-  },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Futa kwa kila mtu"
   },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Futa kwenye vifaa vyote"
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--title": {
+    "messageformat": "Futa kwa kila mtu?"
+  },
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--description": {
+    "messageformat": "{count, plural, one {Kama admin, wanakikundi wataona kuwa umefuta ujumbe huu.} other {Kama admin, wanakikundi wataona kuwa umefuta jumbe hizi.}}",
+    "ignoreUnused": true
+  },
+  "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
+    "messageformat": "{count, plural, one {Wanakikundi wanaotumia matoleo mapya ya Signal wataona kuwa ulifuta ujumbe huu.} other {Wanakikundi wanaotumia matoleo mapya ya Signal wataona kuwa ulifuta jumbe hizi.}}"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Futa"
   },
   "icu:DeleteMessagesModal__toast--TooManyMessagesToDeleteForEveryone": {
     "messageformat": "{count, plural, one {Unaweza kuchagua hadi ujumbe {count,number} wa kufuta kwa kila mtu} other {Unaweza kuchagua hadi jumbe {count,number} za kufuta kwa kila mtu}}"
+  },
+  "icu:DiscardDraftDialog__title": {
+    "messageformat": "Je, tupilia rasimu?"
+  },
+  "icu:DiscardDraftDialog__description": {
+    "messageformat": "Kitendo hiki hakiwezi kutenguliwa."
+  },
+  "icu:DeleteAttachmentModal__Title": {
+    "messageformat": "Futa kipengee?"
+  },
+  "icu:DeleteAttachmentModal__Body": {
+    "messageformat": "Hii itafuta kabisa kipengee. Ujumbe wowote ule unaohusiana na kipengee hiki pia utafutwa."
+  },
+  "icu:DeleteAttachmentModal__Delete": {
+    "messageformat": "Futa"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Unaweza kusambaza jumbe hadi30 pekee"
@@ -4910,7 +5745,10 @@
   "icu:ShareCallLinkViaSignal__DraftMessageText": {
     "messageformat": "Tumia kiungo hiki ili kujiunga na simu ya Signal: {url}"
   },
-  "icu:MessageRequestWarning__safety-tips": {
+  "icu:MessageRequestWarning__review-carefully": {
+    "messageformat": "Kagua maombi kwa uangalifu"
+  },
+  "icu:MessageRequestWarning__safety-tips-v2": {
     "messageformat": "Vidokezo vya Usalama"
   },
   "icu:ContactSpoofing__same-name--link": {
@@ -4969,6 +5807,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "Baada ya kuthibitisha, unaweza kuendelea kutuma ujumbe. Ujumbe wowote uliositishwa utatumwa kiotomatiki."
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "Endelea"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "Ungependa kuendelea bila kuthibitisha?"
@@ -5126,6 +5967,9 @@
   "icu:AudioListItem__subtitle--audio": {
     "messageformat": "Sauti"
   },
+  "icu:ContactListItem__subtitle": {
+    "messageformat": "Mwasiliani"
+  },
   "icu:LinkPreviewItem__alt": {
     "messageformat": "Fungua kiungo kwenye kivinjari"
   },
@@ -5140,6 +5984,18 @@
   },
   "icu:MediaGallery__tab__links": {
     "messageformat": "Viungo"
+  },
+  "icu:MediaGallery__sort": {
+    "messageformat": "Panga kwa"
+  },
+  "icu:MediaGallery__sort--header": {
+    "messageformat": "Panga kwa"
+  },
+  "icu:MediaGallery__sort__date": {
+    "messageformat": "Tarehe"
+  },
+  "icu:MediaGallery__sort__size": {
+    "messageformat": "Ukubwa"
   },
   "icu:MediaGallery__EmptyState__title--media": {
     "messageformat": "Hakuna media"
@@ -5159,17 +6015,29 @@
   "icu:MediaGallery__EmptyState__description--links-2": {
     "messageformat": "Viungo unavyotuma na kupokea vitaonekana hapa"
   },
-  "icu:MediaGallery__EmptyState__description--documents": {
-    "messageformat": "Viungo unavyotuma na kupokea vitaonekana hapa"
-  },
   "icu:MediaGallery__EmptyState__title--documents": {
     "messageformat": "Hakuna Faili"
   },
   "icu:MediaGallery__EmptyState__description--documents-2": {
     "messageformat": "Sauti unazotuma na kupokea zitaonekana hapa"
   },
-  "icu:MediaGallery__EmptyState__description--links": {
-    "messageformat": "Sauti unazotuma na kupokea zitaonekana hapa"
+  "icu:MediaGallery__ContextMenu__ViewInChat": {
+    "messageformat": "Tazama kwenye gumzo"
+  },
+  "icu:MediaGallery__ContextMenu__Forward": {
+    "messageformat": "Shiriki kwa"
+  },
+  "icu:MediaGallery__ContextMenu__Save": {
+    "messageformat": "Hifadhi"
+  },
+  "icu:MediaGallery__ContextMenu__Send": {
+    "messageformat": "Tuma ujumbe"
+  },
+  "icu:MediaGallery__ContextMenu__Copy": {
+    "messageformat": "Nakili kiungo"
+  },
+  "icu:MediaGallery__ContextMenu__Delete": {
+    "messageformat": "Futa"
   },
   "icu:MediaQualitySelector--button": {
     "messageformat": "Chagua ubora wa media"
@@ -5384,6 +6252,10 @@
   "icu:AnnouncementsOnlyGroupBanner--admins": {
     "messageformat": "wasimamizi"
   },
+  "icu:Avatar__View": {
+    "messageformat": "Tazama",
+    "limit": 7
+  },
   "icu:AvatarEditor--choose": {
     "messageformat": "Chagua umbo"
   },
@@ -5404,6 +6276,18 @@
   },
   "icu:Preferences__message-audio-description": {
     "messageformat": "Sikia sauti ya kuarifu kutumwa na kupokewa kwa ujumbe unapokuwa kwenye gumzo."
+  },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "Arifa za majibu"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "Toa arifa mtu akijibu ujumbe wako"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "Akaunti"
+  },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Vifaa Vilivyounganishwa"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Jumla"
@@ -5462,15 +6346,6 @@
   "icu:Preferences__button--set-up": {
     "messageformat": "Weka mipangilio"
   },
-  "icu:Preferences__internal__local-backups": {
-    "messageformat": "Hifadhi nakala za kifaa"
-  },
-  "icu:Preferences__internal__export-local-backup": {
-    "messageformat": "Hamisha…"
-  },
-  "icu:Preferences__internal__export-local-backup--description": {
-    "messageformat": "Hamisha hifadhi nakala ya kifaa iliyosimbwa fiche kwenye folda na kuihakikisha"
-  },
   "icu:Preferences__internal__validate-backup--description": {
     "messageformat": "Hamishia hifadhi nakala iliyosimbwa fiche kwenye kumbukumbu na utekeleze masharti ya uthibitishaji juu yake"
   },
@@ -5483,14 +6358,236 @@
   "icu:Preferences--system": {
     "messageformat": "Mfumo"
   },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "Unganisha kifaa kipya"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Thibitisha utambulisho wako ili uunganishe kifaa kipya."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Unganisha kifaa"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Uthibitishaji unahitajika ili kuunganisha kifaa kipya."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Vifaa vilivyounganishwa"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Tumia Signal kwenye kifaa kingine. Jumbe zako zitasawazishwa kwenye vifaa vyako vilivyounganishwa. <learnMore>Pata maelezo zaidi</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Unganisha kifaa kipya"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Vifaa vilivyounganishwa"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Vifaa vilivyounganishwa"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Kimeunganishwa {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Mwisho hai {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Fungua menyu"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Badilisha jina"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Ondoa unganisho"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Taarifa za jumbe na gumzo zinalindwa na usimbaji fiche kwenye vifaa vyote"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal kwenye kifaa kilichounganishwa"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Utumaji ujumbe wa vifaa vilivyounganishwa ni wa faragha"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Ujumbe wa Signal utasawazishwa na Signal kwenye kompyuta yako baada ya kuunganisha vifaa hivyo."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Kwenye kifaa chako kingine, tembelea <linkToSignal>signal.org/download</linkToSignal> ili kusakinisha Signal."
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Hariri jina la kifaa"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Tenganisha \"{name}\"?"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Kifaa hiki hakitaweza tena kutuma au kupokea ujumbe kikitenganishwa."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Ondoa unganisho"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Skani code ya QR"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Skani Msimbo wa QR ulioonyeshwa kwenye kifaa ili kuunganisha"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Uunganishaji Kifaa Umefeli"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Hakikisha unatumia toleo jipya zaidi la Signal na unachanganua msimbo wa QR kupitia programu ya Signal, si programu nyingine."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Jaribu Upya"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Maliza kuunganisha"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Hamisha historia ya jumbe"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Hamisha ujumbe wako wa maandishi na video na picha za siku 45 zilizopita"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Usihamishe"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Hakuna jumbe za zamani au picha na video zitahamishiwa kwenye kifaa chako kilichounganishwa"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Inasawazisha ujumbe..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "Imekamilika kwa {percentage,number,percent}"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Usifunge Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Kifaa kinaunganishwa"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Kifaa chako kinaunganishwa..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Uunganishaji Kifaa Umefeli"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Kuna hitilafu fulani imetokea! Hakikisha vifaa vyote viwili vimeunganishwa kwenye intaneti, kisha ujaribu tena."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Wasiliana Msaada"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Jaribu Upya"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Hakuna nafasi ya kutosha"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "Huna nafasi ya hifadhi ya kutosha kwenye kifaa chako ya kukuwezesha kuhamisha jumbe zako. Futa baadhi ya maudhui kisha ujaribu tena au uunganishe kifaa chako bila kuhamisha jumbe zako."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Usawazishaji wa ujumbe umeshindikana"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Kifaa chako kimeunganishwa, lakini jumbe zako hazikuweza kuhamishwa."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Wasiliana Msaada"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Endelea"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Usawazishaji wa ujumbe umeshindikana"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Jumbe zako zimeshindwa kuhamishiwa kwenye kifaa chako kilichounganishwa. Unaweza kujaribu kuunganisha na kuhamisha tena au ukaendelea bila kuhamisha historia ya jumbe zako."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Endelea bila kuhamisha"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Jaribu Upya"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Ungependa kujumuisha faili la rekebisho?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Kujumuisha faili la rekebisho kutatusaidia kutambua na kurekebisha tatizo. Haina taarifa zinazoweza kukutambulisha. Hii ni hiari."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Jumuisha faili ya rekebisho"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Tazama"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Hapana nashukuru"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Wasiliana Msaada"
+  },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "Maelezo yako ya Signal Login yanatumika kurudisha na kurejesha akaunti yako. Hifadhi funguo hizi kwa njia salama katika kidhibiti cha manenosiri unachokiamini. <learnMoreLink>Pata maelezo zaidi</learnMoreLink>."
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "Akaunti na urejeshaji"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "Funguo 2"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "Signal Login Yako"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "Hifadhi maelezo haya mahali salama, maelezo yako ya kuingia katika akaunti yanahitajika ili kurejesha akaunti na data yako. Usimpatie mtu yeyote."
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "ID ya Akaunti"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "Ufunguo wa kurejesha akaunti"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "Hifadhi"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "Hiki ni kifaa kilichounganishwa"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "Ili udhibiti mipangilio ya akaunti yako, fungua Signal kwenye kifaa chako cha msingi."
+  },
   "icu:Preferences--zoom": {
     "messageformat": "Kiwango cha Kukuza"
   },
   "icu:Preferences__link-previews--title": {
     "messageformat": "Onyesha uhakiki wa viungo"
   },
-  "icu:Preferences__link-previews--description": {
-    "messageformat": "Ili kubadili mpangilio huu, fungua programu ya Signal kwenye kifaa chako cha mkononi nenda kwenye Mipangilio > Gumzo"
+  "icu:Preferences__link-previews--new-description": {
+    "messageformat": "Chukua hakiki za viungo moja kwa moja kutoka kwenye tovuti kwa ujumbe unaotuma."
+  },
+  "icu:Preferences__address-book-photos--title": {
+    "messageformat": "Tumia picha za orodha ya waasiliani"
+  },
+  "icu:Preferences__address-book-photos--description": {
+    "messageformat": "Onyesha picha za wawasiliani wako walio kwenye kitabu chako cha anwani ikiwa kipo."
   },
   "icu:Preferences__auto-convert-emoji--title": {
     "messageformat": "Badili emoticons zilizoandikwa kuwa emoji"
@@ -5507,8 +6604,110 @@
   "icu:Preferences--advanced": {
     "messageformat": "ya juu"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "Arifa za maudhui"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "Badilisha PINI yako"
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "Badili"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "Unda Nenosiri"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "Unda"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "Nenosiri la Signal"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "PIN zinahifadhi maelezo kwenye Signal kwa kuyasimba kwa njia fiche ili wewe pekee ndio uyafikie. PIN yako haiwezi kurejeshwa. Wasifu, mipangilio na wawasiliani wako watarejeshwa ukisakinisha upya. <learnMoreLink>Pata maelezo zaidi</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "Mipangilio ya PIN ya Hali ya Juu"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "Lemaza PIN"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "Lemaza"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "Ukizima PIN, utapoteza data yote utakaposajili upya Signal isipokuwa ukihifadhi nakala yake na kuirejesha mwenyewe. Huwezi kuwasha Kufuli ya Usajili wakati PIN imezimwa."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "Umeshindwa kuzima PIN kwa sababu ya lock ya usajili"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "Ni lazima uzime kipengele cha Lock ya Usajili kabla ya kuzima PIN yako."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "Sawa"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "Umeshindwa kuzima PIN kwa sababu ya zoezi la kuhifadhi nakala"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "Ni lazima uzime zoezi la kuhifadhi nakala kabla ya kuzima PIN yako."
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "Washa PIN"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "Washa"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "Vikumbusho vya PIN"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "Lock ya usajili"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "Inahitaji PIN yako ya Signal ili usajili tena namba yako ya simu ukitumia Signal."
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "Uingizaji maandishi"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "Folda la magumzo"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "Onyesha"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "Sauti"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "Beji ambayo hazisomwa"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "Weka upya mipangilio ya arifa iwe chaguomsingi, ikiwa ni pamoja na mipangilio maalum ya magumzo yako."
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "Weka upya"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "Ungependa kuweka upya mipangilio yote aria iwe chaguo kwa magumzo yote?"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "Weka upya"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "Idadi ya beji"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "Chagua kama idadi ya beji itaonyesha idadi ya jumbe au magumzo ambayo hayajasomwa"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "Jumbe hazijasomwa"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "Magumzo hayajasomwa"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "Jumuisha magumzo yaliyozimwa sauti katika programu ya beji"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "Beji za folda za magumzo mara zote yatajumuisha magumzo yaliyozimwa sauti"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "Hamisha historia ya gumzo"
@@ -5530,9 +6729,6 @@
   },
   "icu:PlaintextExport--Confirmation--ContinueButton": {
     "messageformat": "Endelea"
-  },
-  "icu:PlaintextExport--Confirmation--WaitingLabel": {
-    "messageformat": "Inasubiri ingizo"
   },
   "icu:PlaintextExport--OSPrompt--Mac": {
     "messageformat": "hamisha historia yako ya gumzo"
@@ -5594,6 +6790,24 @@
   "icu:PlaintextExport--Error--DiskPermssions--Detail": {
     "messageformat": "Historia yako ya gumzo imeshindwa kuhamishwa kwa sababu Signal haina ruhusa ya kuhifadhi faili kwenye diski. Jaribu kubadilisha ruhusa za diski yako au kusasisha mipangilio yako ya mfumo kisha uhamishe tena."
   },
+  "icu:LocalBackupExport--ProgressDialog--Header": {
+    "messageformat": "Kuhamisha nakala hifadhi"
+  },
+  "icu:LocalBackupExport--CompleteDialog--Header": {
+    "messageformat": "Uhamishaji wa nakala hifadhi umekamilika"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsHeader": {
+    "messageformat": "Ili kurejesha nakala hii:"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsTransfer": {
+    "messageformat": "Hamisha folda yako ya hifadhi nakala kwenye simu yako"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsInstall": {
+    "messageformat": "Weka nakala mpya ya Signal kwenye simu yako"
+  },
+  "icu:LocalBackupExport--CompleteDialog--RestoreInstructionsRestore": {
+    "messageformat": "Gusa “Rejesha au Hamisha” kisha uchague “Uhifadhi Nakala Kwenye Simu”"
+  },
   "icu:NotificationProfile--moon-icon": {
     "messageformat": "Aikoni ya mwezi"
   },
@@ -5645,9 +6859,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "Arifa za Wasifu"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "Weka mipangilio"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "Arifa za Wasifu"
   },
@@ -5659,9 +6870,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "Ongeza au hariri wasifu wa arifa"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, one {Wasifu mmoja} other {Wasifu {profileCount,number}}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "Tengeneza wasifu"
@@ -5834,6 +7042,36 @@
   "icu:Preferences--blocked": {
     "messageformat": "Zuiliwa"
   },
+  "icu:Preferences--blocked-count-both-new": {
+    "messageformat": "{num, plural, =0 { Hakuna watumiaji au vikundi } one {Mtumiaji au kikundi {num,number}} other {Watumiaji au vikundi {num,number}}}"
+  },
+  "icu:Preferences--blocked-count-contacts-new": {
+    "messageformat": "{num, plural, =0 { Hakuna watumiaji } one {Mtumiaji {num,number}} other {Watumiaji {num,number}}}"
+  },
+  "icu:Preferences--blocked-count-groups-new": {
+    "messageformat": "{num, plural, =0 { Hakuna vikundi } one {Kikundi {num,number}} other {Vikundi {num,number}}}"
+  },
+  "icu:Preferences--blocked-users--description": {
+    "messageformat": "Watumiaji waliozuiliwa hawataweza kukupigia simu au kukutumia ujumbe"
+  },
+  "icu:Preferences--add-blocked": {
+    "messageformat": "Muweke Mtumiaji au Kikundi Kilichozuiliwa"
+  },
+  "icu:Preferences--blocked-users": {
+    "messageformat": "Watumiaji waliozuiliwa"
+  },
+  "icu:Preferences--blocked-groups": {
+    "messageformat": "Vikundi Vilivyozuiliwa"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "Ako blocked kwenye {blockedAt}"
+  },
+  "icu:Preferences--BlockChooser--Done": {
+    "messageformat": "Imekamilika"
+  },
+  "icu:Preferences--BlockChooser--Search--Placeholder": {
+    "messageformat": "Tafuta"
+  },
   "icu:Preferences--signal-backups": {
     "messageformat": "Hifadhi Nakala ya Signal iliyo Salama"
   },
@@ -5889,13 +7127,13 @@
     "messageformat": "Hifadhi nakala za eneo-kazi"
   },
   "icu:Preferences__local-backups-section__description": {
-    "messageformat": "Hifadhi nakala zimezimbwa kwa njia fiche kwa kutumia ufunguo na kuhifadhiwa kwenye kompyuta yako."
+    "messageformat": "Nakala yako iliyohifadhiwa imesimbwa kwa njia fiche kuanzia mwanzo hadi mwisho."
   },
   "icu:Preferences--local-backups-off-description": {
     "messageformat": "Unda hifadhi nakala iliyosimbwa kwa njia fiche ambayo unaweza kurejesha kwenye simu yako. "
   },
   "icu:Preferences--local-backups-restore-info": {
-    "messageformat": "Ili uweze kurejesha hifadhi nakala yako, weka nakala mpya ya Signal. Fungua programu kisha gusa Rejesha hifadhi nakala, kisha tafuta folda ya hifadhi nakala. <learnMoreLink>Pata maelezo zaidi.</learnMoreLink>"
+    "messageformat": "Ili urejeshe nakala iliyohifadhiwa, sakinisha nakala mpya ya Signal kwenye simu yako. Fungua programu kisha gusa &quot;Rejesha au hamisha.&quot; <learnMoreLink>Pata maelezo zaidi.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-setup-folder": {
     "messageformat": "Chagua folda"
@@ -5909,35 +7147,50 @@
   "icu:Preferences--local-backups-view-backup-key-done": {
     "messageformat": "Imekamilika"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt--mac": {
-    "messageformat": "onyesha ufunguo wako mbadala"
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt--mac": {
+    "messageformat": "onyesha ufunguo wako wa kurejesha akaunti"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt--windows": {
-    "messageformat": "Thibitisha utambulisho wako ili kutazama ufunguo wako mbadala."
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt--windows": {
+    "messageformat": "Thibitisha utambulisho wako kutazama ufunguo wako wa kurejesha akaunti."
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt-description--linux": {
-    "messageformat": "Tazama ufunguo mbadala"
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt-description--linux": {
+    "messageformat": "Tazama ufunguo wa kurejesha akaunti"
   },
-  "icu:Preferences--local-backups--view-backup-key--os-prompt-message--linux": {
-    "messageformat": "Uthibitishaji unahitajika ili utazame ufunguo wako mbadala."
+  "icu:Preferences--local-backups--view-recovery-key--os-prompt-message--linux": {
+    "messageformat": "Uthibitishaji unahitajika kutazama ufunguo wako wa kurejesha akaunti."
   },
-  "icu:Preferences--local-backups-backup-key-text-box": {
-    "messageformat": "Kisanduku cha maandishi cha ufunguo mbadala"
+  "icu:Preferences--local-backups-recovery-key-text-box": {
+    "messageformat": "Ufunguo wa kurejesha akaunti"
   },
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Ingiza ufunguo"
   },
-  "icu:Preferences--local-backups-record-backup-key": {
-    "messageformat": "Rekodi ufunguo wangu wa ziada"
+  "icu:Preferences--local-backups-recovery-key--title": {
+    "messageformat": "Ufunguo wako wa kurejesha akaunti"
   },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Ufunguo huu unahitajika kurejesha akaunti na data yako. Hifadhi ufunguo huu mahali salama. Ukiipoteza, hutaweza kurejesha akaunti yako. <learnMoreLink>Pata maelezo zaidi.</learnMoreLink>"
+  "icu:Preferences--local-backups-recovery-key--description": {
+    "messageformat": "Ufunguo huu unahitajika kurejesha akaunti na data yako. Uhifadhi mahali ambapo ni salama na usimpe mtu yeyote idhini ya kuufikia. Signal haiwezi kukutumia ujumbe kuhusu ufunguo wako wa kurejesha akaunti. <learnMoreLink>Pata maelezo zaidi.</learnMoreLink>"
   },
-  "icu:Preferences--local-backups-confirm-backup-key": {
-    "messageformat": "Thbitisha ufunguo wako mbadala"
+  "icu:Preferences__recovery-key__do-not-share-title": {
+    "messageformat": "Usiruhusu ufunguo wa kurejesha akaunti ufikiwe"
   },
-  "icu:Preferences--local-backups-confirm-backup-key-description": {
-    "messageformat": "Weka ufunguo wako mbadala uliorekodi"
+  "icu:Preferences__recovery-key__do-not-share-confirm": {
+    "messageformat": "Nimeelewa"
+  },
+  "icu:CompositionInput__recovery-key-paste__share-key": {
+    "messageformat": "Shiriki ufunguo"
+  },
+  "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
+    "messageformat": "Usishiriki ufunguo"
+  },
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Usishiriki ufunguo wa kurejesha akaunti na mtu yeyote. Hii itawawezesha waidhibiti akaunti yako. <strong>Signal haiwezi kukutumia ujumbe</strong>kuhusu ufunguo wako wa kurejesha akaunti. Usijibu gumzo linaloiga kuwa Signal. <learnMoreLink>Pata maelezo zaidi.</learnMoreLink>"
+  },
+  "icu:Preferences--local-backups-confirm-recovery-key": {
+    "messageformat": "Thibitisha ufunguo wako wa kurejesha akaunti"
+  },
+  "icu:Preferences--local-backups-confirm-recovery-key-description": {
+    "messageformat": "Weka ufunguo wako wa kurejesha akaunti ambao umetoka kurekodi hivi punde"
   },
   "icu:Preferences__local-backups-confirm-key-modal-title": {
     "messageformat": "Ulinde salama ufunguo wako"
@@ -5951,17 +7204,35 @@
   "icu:Preferences--local-backups-see-backup-key-again": {
     "messageformat": "Angalia ufunguo tena"
   },
+  "icu:Preferences__local-backups-last-backup": {
+    "messageformat": "Nakala ya mwisho"
+  },
+  "icu:Preferences__local-backups-last-backup-never": {
+    "messageformat": "Kamwe"
+  },
+  "icu:Preferences__local-backups-backup-now": {
+    "messageformat": "Hifadhi nakala rudufu Sasa"
+  },
   "icu:Preferences__local-backups-folder": {
     "messageformat": "Folda ya nakala hifadhi"
   },
-  "icu:Preferences__local-backups-folder__change": {
-    "messageformat": "Badili"
+  "icu:Preferences__local-backups-turn-off": {
+    "messageformat": "Zima uhifadhi nakala"
+  },
+  "icu:Preferences__local-backups-turn-off-action": {
+    "messageformat": "Zima"
+  },
+  "icu:Preferences__local-backups-turn-off-confirmation": {
+    "messageformat": "Hautaweza tena kutengeneza nakala za kuhifadhiwa kwenye kompyuta hii bila kuwasha tena."
+  },
+  "icu:Preferences__local-backups-turn-off-delete": {
+    "messageformat": "Futa nakala zangu zilizohifadhiwa kwenye kompyuta hii"
   },
   "icu:Preferences__local-backups-copy-key": {
     "messageformat": "Nakili kwenye clipbodi"
   },
-  "icu:Preferences__local-backups-copied-key": {
-    "messageformat": "Ufunguo mbadala umenakiliwa"
+  "icu:Preferences__local-backups-copied-recovery-key": {
+    "messageformat": "Ufunguo wa Kurejesha Akaunti umenakiliwa"
   },
   "icu:Preferences__local-backups--enable--os-prompt--mac": {
     "messageformat": "Wezesha nakalahifadhi"
@@ -5975,32 +7246,38 @@
   "icu:Preferences__local-backups--enable--os-prompt-message--linux": {
     "messageformat": "Uthibitishaji unahitajika ili uwezeshe uhifadhi nakala."
   },
+  "icu:Preferences__local-backups-auth-error--unauthorized": {
+    "messageformat": "Kitendo hiki hakikuweza kukamilishwa kwa sababu imeshindwa kuthibitisha mfumo. Tafadhali jaribu tena au fungua programu ya Signal kwenye kifaa chako cha mkononi kisha uende katika Mipangilio ya Nakala Zilizohifadhiwa kutazama ufunguo wako wa kurejesha akaunti."
+  },
+  "icu:Preferences__local-backups-auth-error--unknown-error": {
+    "messageformat": "Hitilafu imetokea wakati wa kuomba uthibitishaji wa mfumo kwa kitendo hiki."
+  },
   "icu:Preferences__view-key": {
     "messageformat": "Tazama ufunguo"
   },
-  "icu:Preferences__backup-key": {
-    "messageformat": "Ufunguo mbadala"
+  "icu:Preferences__recovery-key": {
+    "messageformat": "Ufunguo wa kurejesha akaunti"
   },
-  "icu:Preferences__backup-key-description": {
-    "messageformat": "Ufunguo wako mbadala ni msimbo wa tarakimu 64 unaotumiwa kurejesha hifadhi nakala yako"
+  "icu:Preferences__recovery-key-description": {
+    "messageformat": "Ufunguo wako wa kurejesha akaunti ni code ya tarakimu 64 inayotumiwa kurejesha nakala zako zilizohifadhiwa"
   },
   "icu:Preferences__backup-other-ways": {
     "messageformat": "Njia zingine za kuhifadhi nakala"
   },
-  "icu:Preferences--blocked-count": {
-    "messageformat": "{num, plural, one {Muwasiliani {num,number}} other {Wawasiliani {num,number}}}"
+  "icu:Preferences__recovery-key-updated__title": {
+    "messageformat": "Ufunguo wako wa kurejesha akaunti umebadilishwa"
   },
-  "icu:Preferences__privacy--description": {
-    "messageformat": "Ili kubadili mipangilio hii, fungua programu ya Signal kwenye kifaa chako cha mkononi nenda kwenye Mipangilio > Faragha"
+  "icu:Preferences__recovery-key-updated__description": {
+    "messageformat": "Ufunguo wako wa kurejesha akaunti umesasishwa. Nakala zozote mpya utakazohifadhi zitarejeshwa tu kwa kutumia ufunguo wako mpya wa kurejesha akaunti."
+  },
+  "icu:Preferences__recovery-key-updated__view-key": {
+    "messageformat": "Tazama ufunguo mpya"
   },
   "icu:Preferences__pnp__row--title": {
     "messageformat": "Nambari ya Simu"
   },
   "icu:Preferences__pnp__row--body": {
     "messageformat": "Chagua nani anayeweza kuona nambari yako ya simu na kuwasiliana nawe kwenye Signal."
-  },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "Badili…"
   },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "Nani anaweza kuona nambari yangu"
@@ -6052,6 +7329,9 @@
   },
   "icu:Preferences--typing-indicators": {
     "messageformat": "Viashiria vya kucharaza"
+  },
+  "icu:Preferences--messaging-help": {
+    "messageformat": "Angalia na uruhusu ufikiaji wakati ujumbe unasomwa na kuchapwa. Kama imezimwa, hutaweza kuona arifa kuwa ujumbe umesomwa au viashiria vya kuandika kutoka kwa wengine."
   },
   "icu:Preferences--updates": {
     "messageformat": "Masasisho"
@@ -6131,6 +7411,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Sasisho Limepakuliwa"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Bofya kuenda kwa App Store"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Bofya kuenda kwa App Store"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Fungua Signal kwenye simu yako"
   },
@@ -6149,11 +7435,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "Sasisho Linahitajika"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "Inatafuta masasisho"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "Inasasisha Signal"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "Inapakua {currentBytes} ya {totalBytes} ({percentage,number,percent})..."
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Ili kukamilisha kusawazisha ujumbe wako, sasisha Signal Desktop sasa."
+    "messageformat": "Ili uendelee, sasisha Signal Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Sasisha"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "Nenda kwenye App Store"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "Sasisho Linahitajika"
@@ -6169,6 +7467,459 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop imeshindwa kusasisha, lakini kuna toleo jipya linalopatikana. Nenda kwa {downloadUrl} usakinishe toleo jipya wewe mwenyewe, kisha uwasiliane na Msaada au utume ripoti ya hitilafu kuhusu tatizo hili."
+  },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Nembo ya Signal"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "Kuwa na faragha kila mahali."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "Jieleze katika kila ujumbe."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "Unganisha akaunti yako"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "Chaguzi zaidi"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal ni shirika lilisilo la faida"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "Sera ya Masharti na Usiri"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "Chaguzi zaidi"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "Fungua akaunti mpya"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "Fungua akaunti mpya ya Signal ukitumia namba yako ya simu."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Nembo ya Signal"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Rudi nyuma"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Nambari ya simu"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Weka namba yako ya simu ili uthibitishe akaunti yako."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Bei ya mtoa huduma inaweza ikatumiwa."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Tafadhali jaribu tena baada ya {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "Chagua Nambari ya Nchi"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Nambari ya simu"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Endelea"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Je, nambari yako ya simu hapo juu ni sahihi?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Hariri nambari"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Ndio"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Ili uendelee, thibitisha kuwa wewe ni binadamu"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Ili kusaidia kuzuia ujumbe taka kwenye Signal, tafadhali kamilisha uthibitishaji. Baada ya kuthibitisha, unaweza kuendelea na usajili."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Jaribu tena kuthibitisha"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Thibitisha kwenye kivinjari"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Thibitisha baada ya {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Uthibitishaji zaidi unahitajika"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Tafadhali kamilisha captcha nyingine ili uendelee na usajili."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Jaribu tena kuthibitisha"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Jaribu tena baadaye"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Imeshindwa kukamilisha uthibitishaji sasa hivi."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Jaribu tena baada ya {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Hitilafu ya uthibitishaji"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Jaribu kuthibitisha tena ili uendelee kusajili."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Jaribu tena"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Code ya uthibitishaji"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Weka code tulituma kwa {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Endelea"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Tuma Code upya"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Tuma code tena baada ya {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Nipigie"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Nipigie simu baada ya {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Sio namba sahihi?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Unasumbuka kujisajili?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Code isiyo sahihi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Code uliyoingiza si sahihi. Tafadhali kagua code hiyo ya tarakimu 6 kisha ujaribu tena."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Kodi si sahihi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Code uliyoingiza si sahihi. Tafadhali tuma tena code kisha ujaribu tena."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Tuma Code upya"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Hariri nambari"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "Imeshindwa kutuma SMS"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Tumeshindwa kukutumia msimbo wa kuthibitisha kupitia SMS. Badala yake, jaribu kupokea msimbo wako wa kuthibitisha kupitia simu ya kawaida."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Simu ya sauti"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Jaribu tena baadaye"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Umejaribu mara nyingi mno, huwezi kuweka code. Jaribu tena baada ya {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Majaribio mengi mno"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Umejaribu mara nyingi mno, huwezi kuweka code. Tafadhali tuma tena code kisha ujaribu tena."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Tuma Code upya"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Hariri nambari"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Imeshindwa kupiga simu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Tumeshindwa kupiga namba ya simu uliyoingiza. Hakikisha namba ya simu iko sahihi kisha ujaribu tena."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Imeshindwa kutuma code"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Code ya uthibitishaji imeshindwa kutumwa kwenye namba ya simu uliyoingiza. Hakikisha namba uliyoingiza ni sahihi au ujaribu namba tofauti."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Jaribu tena baadaye"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Hitilafu imetokea na code ya uthibitishaji haikuweza kutumwa. Jaribu tena baada ya {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "Unasumbuka kujisajili?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "Hakikisha simu yako ina ishara ya rununu ili kupokea Ujumbe wa ko Mfupi au mwito"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "Thibitisha kuwa unaweza kupokea simu kwenye namba hiyo"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "Angalia kama umeingiza namba yako ya simu kwa usahihi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "Ikiwa bado huwezi kusajili, fuata <troubleshootingLink>hatua hizi za utatuzi</troubleshootingLink> au <contactSupportLink>Wasiliana na Kitengo cha Huduma kwa Wateja</contactSupportLink>."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Anzisha wasifu wako"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Wasifu huonekana kwa watu unaowatumia jumbe, wawasiliani na vikundi."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Ongeza picha"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Jina la kwanza (linahitajika)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Jina la mwisho (la hiari)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Nani anaweza kunipata kwa kutumia namba ya simu"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Badili"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Imekamilika"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Endelea"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Avatar yako"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Ingiza Nenosiri lako"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Weka PIN uliyounda ya akaunti yako. Hii ni tofauti na code yako ya uthibitishaji kwa SMS. <needHelp>Unahitaji usaidizi?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Ingiza Nenosiri lako"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "Nenosiri sio sahihi"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {PINI si sahihi. Jaribio {triesRemaining,number} limebaki.} other {Nenosiri sio sahihi. Majaribio {triesRemaining,number} yamesalia}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {Jaribio {triesRemaining,number} lililobakia.} other {Majaribio {triesRemaining,number} yamesalia}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Unahitaji usaidizi?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PIN yako ni code ya tarakimu 4 uliyounda ambayo inaweza kuwa ya namba au ya namba na maandishi. Ikiwa hukumbuki PIN yako, unaweza ukaunda mpya. Unaweza kusajili na kutumia akaunti yako lakini utapoteza baadhi ya mipangilio uliyohifadhi kama vile maelezo ya wasifu wako. <learnMore>Pata maelezo zaidi</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PIN yako ni code ya tarakimu 4 uliyounda ambayo inaweza kuwa ya namba au ya namba na maandishi. Ikiwa hukumbuki PIN yako, itakubidi usubiri siku 7 ili usajili upya akaunti yako. <learnMore>Pata maelezo zaidi</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Ruka na uunde PIN mpya"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Wasiliana na Msaada"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "Nenosiri sio sahihi"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {Umebakisha jaribio {triesRemaining,number} . Ikiwa utaishiwa majaribio unaweza kuunda PIN mpya. Unaweza kujisajili na kutumia akaunti yako lakini utapoteza baadhi ya mipangilio iliyohifadhiwa kama vile taarifa za wasifu wako. <learnMore>Pata maelezo zaidi</learnMore>.} other {Umebakisha majaribio {triesRemaining,number} . Ikiwa utaishiwa majaribio unaweza kuunda PIN mpya. Unaweza kujisajili na kutumia akaunti yako lakini utapoteza baadhi ya mipangilio iliyohifadhiwa kama vile taarifa za wasifu wako. <learnMore>Pata maelezo zaidi</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {Umebakisha jaribio {triesRemaining,number}. Ikiwa utaishiwa majaribio, akaunti yako itafungwa kwa siku 7. Baada ya siku 7 za akaunti kutotumiwa, unaweza kusajili upya bila PIN. Picha na video zote zitafutwa. <learnMore>Pata maelezo zaidi</learnMore>.} other {Umebakisha majaribio {triesRemaining,number}. Ikiwa utaishiwa majaribio, akaunti yako itafungwa kwa siku 7. Baada ya siku 7 za akaunti kutotumiwa, unaweza kusajili upya bila PIN. Picha na video zote zitafutwa. <learnMore>Pata maelezo zaidi</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "Nenosiri sio sahihi"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "Fursa za kukisia PIN zimekwisha, lakini bado unaweza kufikia akaunti yako ya Signal kwa kuunda PIN mpya. Kwa ajili ya faragha na usalama wako, akaunti yako itarejeshwa bila maelezo au mipangilio ya wasifu iliyohifadhiwa."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Unda PIN mpya"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Jifunze zaidi kuhusu PINI"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Fungua menyu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Ruka PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Ungependa kuruka kuweka PIN?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "Ikiwa hukumbuki PIN yako, unaweza ukaunda mpya. Unaweza kusajili na kutumia akaunti yako lakini utapoteza baadhi ya mipangilio uliyohifadhi kama vile maelezo ya wasifu wako. <learnMore>Pata maelezo zaidi</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Ruka na uunde PIN mpya"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Ghairi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Unda Nenosiri lako"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "Nenosiri zinaweza kukusaidia kurejesha akaunti yako na kuhifadhi taarifa zako zikiwa zimesimbwa katika Signal. <learnMore>Jifunze Zaidi</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Unda Nenosiri lako"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN lazima iwe na angalau herufi 4"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Endelea"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Fungua menyu"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "Maelezo zaidi kuhusu PINs"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Lemaza PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Onyo"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "Ukilemaza PIN, utapoteza data yote ukisajili upya Signal. Huwezi kuwasha kipengele cha Lock ya Usajili wakati PIN imelemazwa."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Lemaza PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Kuhusu PINs za Signal"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN zinahifadhi maelezo yako kwenye Signal kwa kuyasimba fiche ili wewe pekee ndio uyafikie. Wasifu, mipangilio na wawasiliani wako watarejeshwa ukisakinisha upya."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Thibitisha PIN yako."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Ingiza tena Nenosiri uliyotoka kuunda."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Ingiza Nenosiri lako"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Akaunti imefungwa"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Akaunti yako imefungwa ili kulinda faragha na usalama wako. Baada ya siku 7 za akaunti yako kutotumiwa, utaweza kusajili upya namba hii ya simu bila kuhitaji PIN yako. Video na picha zote zitafutwa."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Tumia namba tofauti"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Pata maelezo kuhusu akaunti zilizofungwa"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Sasisho linahitajika"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Ili uendelee kusajili, tafadhali sasisha utumie toleo jipya kabisa la Signal."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Sasisha"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Kagua muunganisho wako"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Ili uendelee, kagua muunganisho wa intaneti wa kompyuta yako kisha ujaribu tena."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "Sawa"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Imeshindwa kukamilisha usajili"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Hitilafu fulani imetokea na imeshindwa kukamilisha usajili. Ikiwa tatizo hili litaendelea, tafadhali wasiliana na kituo cha usaidizi."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Jaribu tena"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Wasiliana Msaada"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal haiwezi kufungwa.",
@@ -6305,6 +8056,12 @@
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "Washa \"Signal\""
   },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "Washa idhini ya kufikia maikrofoni kwa Signal"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "Washa idhini ya kufikia kamera kwa Signal"
+  },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Nenda kwenye mipangilio"
   },
@@ -6337,6 +8094,9 @@
   },
   "icu:MyStories__delete": {
     "messageformat": "Futa stori hii? Pia itafutwa kwa kila mtu aliyeipata."
+  },
+  "icu:MyStories__delete-group-story-for-me": {
+    "messageformat": "Futa stori hii? Itafutwa kwako tu kwa sababu kikundi kimefungwa."
   },
   "icu:payment-event-notification-message-you-label": {
     "messageformat": "Umeanza kufanya malipo kwa {receiver}"
@@ -6371,6 +8131,9 @@
   "icu:MessageRequestResponseNotification__Message--Accepted": {
     "messageformat": "Umekubali ombi la ujumbe"
   },
+  "icu:MessageRequestResponseNotification__Message--Accepted-Contact-Title": {
+    "messageformat": "Umekubali ombi la ujumbe la {userProfileName}"
+  },
   "icu:MessageRequestResponseNotification__Message--Reported": {
     "messageformat": "Imeripotiwa kuwa spam"
   },
@@ -6386,8 +8149,8 @@
   "icu:MessageRequestResponseNotification__Message--Unblocked--Group": {
     "messageformat": "Umeacha kuzuia kikundi"
   },
-  "icu:MessageRequestResponseNotification__Button--Options": {
-    "messageformat": "Chaguzi"
+  "icu:MessageRequestResponseNotification__Button--block-or-report": {
+    "messageformat": "Zuia au Ripoti..."
   },
   "icu:MessageRequestResponseNotification__Button--LearnMore": {
     "messageformat": "Jifunze Zaidi"
@@ -6409,15 +8172,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Connections wako wanaweza kuona jina lako na picha, na wanaweza kuona \"Stori Yangu\" labda kama utawaficha"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Ufutaji umesawazishwa kwenye vifaa vyako vyote"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Unapofuta jumbe au gumzo, zitafutwa kabisa kwenye vifaa vyako vyote."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Nimeelewa"
   },
   "icu:Stories__title": {
     "messageformat": "Stori"
@@ -6560,8 +8314,8 @@
   "icu:StoriesSettings__view-receipts--label": {
     "messageformat": "View receipts"
   },
-  "icu:StoriesSettings__view-receipts--description": {
-    "messageformat": "Ili kubadili mpangilio huu, fungua programu ya Signal kwenye kifaa chako cha mkononi nenda kwenye Mipangilio -> Stori"
+  "icu:StoriesSettings__view-receipts--new-description": {
+    "messageformat": "Angalia na share pale stori zinapotazamwa. Kama ikisitishwa, hutaweza kuona pale wengine wanapotazama stori yako."
   },
   "icu:GroupStorySettingsModal__members_title": {
     "messageformat": "Nani anaweza kutazama stori hii"
@@ -6688,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Pakua Kiambatisho"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Vitendo zaidi"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Wezesha read receipts kuona nani ametazama stori zako. Fungua programu ya Signal kwenye kifaa chako cha mkononi nenda kwenye Mipangilio > Stori."
@@ -6848,11 +8605,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "Menu ya Muktadha"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "Jina la mtumiaji"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "Jina la mtumiaji"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "Majina ya watumiaji huwa yana seti ya tarakimu."
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "Tarakimu za jina la mtumiaji"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "Jifunze Zaidi"
@@ -6951,6 +8714,75 @@
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "Tupilia mbali"
   },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "Thibitisha PINI yako ya Signal"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "Mara kwa mara tutakuomba uthibitishe PIN yako ili uikumbuke."
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "Thibitisha"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "Sio sasa"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "Ingiza Nenosiri lako ya Signal"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "Ili kukusaidia kukumbuka PIN yako, tutakuomba uingize mara kwa mara. Na baada ya muda tutakuomba mara chache."
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "Ingiza Nenosiri lako"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "PIN sio sahihi. Jaribu tena"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "Umesahau PIN"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "Thibitisha"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "PIN ni sahihi. Tutakukumbusha tena baadae."
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "Badilisha PIN yako ya Signal"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "Unda PIN yako ya Signal"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "Unaweza kubadili PINI mradi tu kifaa hiki kimesajiliwa <learnMoreLink>Pata maelezo zaidi</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "PIN zinahifadhi maelezo kwenye Signal kwa kuyasimba kwa njia fiche ili wewe pekee ndio uyafikie. Wasifu, mipangilio na wawasiliani wako watarejeshwa ukisakinisha upya. Hutahitaji PIN yako ili ufungue programu. <learnMoreLink>Pata maelezo zaidi</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "Thibitisha PINI yako ya Signal"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "Weka PIN uliyotoka kuunda."
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "Weka PIN mpya"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "Thibitisha PIN"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "Endelea"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "Thibitisha"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "PIN mpya uliyounda."
+  },
   "icu:UnsupportedOSWarningDialog__body": {
     "messageformat": "Muda si mrefu Signal desktop haitaikubali tena toleo lako la {OS} mfumo wa uendeshaji wa kompyuta yako. Ili kuendelea kutumia Signal, sasisha mfumo wa uendeshaji wa kompyuta kabla ya {expirationDate}. <learnMoreLink>Jifunze zaidi</learnMoreLink>"
   },
@@ -6964,16 +8796,13 @@
     "messageformat": "Imehaririwa"
   },
   "icu:MessageMetadata__pinned": {
-    "messageformat": "Pinned"
+    "messageformat": "Imebandikwa"
   },
   "icu:DraftGifMessageSendModal__Title": {
     "messageformat": "Ongeza ujumbe"
   },
   "icu:DraftGifMessageSendModal__SendButtonLabel": {
     "messageformat": "Tuma"
-  },
-  "icu:DraftGifMessageSendModal__CancelButtonLabel": {
-    "messageformat": "Ghairi"
   },
   "icu:EditHistoryMessagesModal__title": {
     "messageformat": "Historia ya uhariri"
@@ -7143,9 +8972,6 @@
   "icu:CallLinkDetails__DeleteLinkModal__Body": {
     "messageformat": "Kiungo hiki hakitafanya tena kazi kwa yeyote alichonacho."
   },
-  "icu:CallLinkDetails__DeleteLinkModal__Cancel": {
-    "messageformat": "Ghairi"
-  },
   "icu:CallLinkDetails__DeleteLinkModal__Delete": {
     "messageformat": "Futa"
   },
@@ -7173,12 +8999,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "Kataa kuingia"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "Zima"
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "Washa"
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "Ongeza jina la simu"
   },
@@ -7200,13 +9020,16 @@
   "icu:ProfileNameWarningModal__description--direct": {
     "messageformat": "Majina ya wasifu kwenye Signal yanachaguliwa na mmiliki wa akaunti:"
   },
-  "icu:ProfileNameWarningModal__list--item1--direct": {
-    "messageformat": "Majina ya wasifu hayajathibitishwa"
+  "icu:ProfileNameWarningModal__warning--signal-cant-verify": {
+    "messageformat": "Signal haiwezi kuthibitisha majina na picha"
   },
-  "icu:ProfileNameWarningModal__list--item2--direct": {
+  "icu:ProfileNameWarningModal__warning--signal-wont-contact": {
+    "messageformat": "Signal haiwezi kuwasiliana nawe kwa ajili ya code yako ya usajili, Nenosiri au ufunguo wa kurejesha akaunti"
+  },
+  "icu:ProfileNameWarningModal__warning--be-cautious": {
     "messageformat": "Kuwa makini na akaunti zinazoiga wengine"
   },
-  "icu:ProfileNameWarningModal__list--item3--direct": {
+  "icu:ProfileNameWarningModal__warning--dont-share-info": {
     "messageformat": "Usiwape watu usiowafahamu taarifa zako binafsi"
   },
   "icu:ProfileNameWarningModal__description--group": {
@@ -7224,14 +9047,47 @@
   "icu:SaveMultiDialog__title": {
     "messageformat": "Hifadhi viambatisho"
   },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "Ujumbe"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "Ujumbe"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "Ongeza kwenye kikundi"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "Jina la utani"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "Maelezo"
+  },
+  "icu:email-v2": {
+    "messageformat": "Barua-pepe"
+  },
+  "icu:home-v2": {
+    "messageformat": "Nyumbani"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "Simu"
+  },
+  "icu:work-v2": {
+    "messageformat": "Kazi"
+  },
+  "icu:phone-v2": {
+    "messageformat": "simu"
+  },
+  "icu:address-v2": {
+    "messageformat": "Anwani"
+  },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Kuna Lipi Jipya?"
   },
-  "icu:PreferencesDonations__title": {
-    "messageformat": "Faragha ikilinganishwa na faida"
+  "icu:PreferencesDonations__title-v2": {
+    "messageformat": "Tunajivunia kuwa shirika lisilo la faida"
   },
-  "icu:PreferencesDonations__description": {
-    "messageformat": "Utumaji jumbe wa faragha, uliofadhiliwa nawe. Hakuna matangazo, hakuna kufuatilia, hakuna kuenda dhidi ya maelewano. Changia sasa kuiunga mkono Signal. <readMoreLink>Soma zaidi</readMoreLink>"
+  "icu:PreferencesDonations__description-v2": {
+    "messageformat": "Changia ili kuunga mkono utumaji ujumbe ulio na faragha. Saidia Signal iendelee kujitegemea bila matangazo. <readMoreLink>Soma zaidi</readMoreLink>"
   },
   "icu:PreferencesDonations__donate-button": {
     "messageformat": "Changia"
@@ -7254,8 +9110,20 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Taarifa zako ni za kibinafsi"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal haikusanyi wala kuhifadhi taarifa zako zozote binafsi unapotoa mchango.</paragraph><paragraph>Tunatumia Stripe kama kichakataji chetu cha malipo ili kupokea michango yako. Hatufikii, hatuweki au kuhifadhi maelezo yoyote unayowapa</paragraph><paragraph>Signal haina na haiwezi kuunganisha mchango wako kwenye akaunti yako ya Signal.</paragraph><paragraph>Asante kwa kutuunga mkono!</paragraph>"
+  "icu:PreferencesDonations__privacy-modal-intro": {
+    "messageformat": "Kama shirika lisilo la faida linalojitegemea, Signal imejikita katika kuhakikisha faragha ya ujumbe na simu. Hakuna matangazo, hakuna vifuatilizi, hakuna ufuatiliaji. Changia leo ili kuiunga mkono Signal."
+  },
+  "icu:PreferencesDonations__privacy-modal-list-1": {
+    "messageformat": "Pata beji ya hiari kwenye wasifu wako unapochanga"
+  },
+  "icu:PreferencesDonations__privacy-modal-list-2": {
+    "messageformat": "Faragha yako ni jukumu letu"
+  },
+  "icu:PreferencesDonations__privacy-modal-list-3": {
+    "messageformat": "Signal ni shirika lilisilo la faida. Michango inayotolewa Marekani hukatwa kodi."
+  },
+  "icu:PreferencesDonations__privacy-modal-icon-accessibility-label": {
+    "messageformat": "Aikoni ya moyo katika mtindo wa nembo ya Signal"
   },
   "icu:PreferencesDonations__privacy-modal-ok": {
     "messageformat": "Sawa"
@@ -7347,6 +9215,15 @@
   "icu:DonateFlow__discard-dialog-remove-info": {
     "messageformat": "Ondoa taarifa"
   },
+  "icu:DonateFlow__discard-paypal-dialog-body": {
+    "messageformat": "Kuondoka kutasitisha mchango wako."
+  },
+  "icu:DonateFlow__discard-paypal-dialog-discard": {
+    "messageformat": "Ondoka"
+  },
+  "icu:DonateFlow__discard-paypal-dialog-cancel": {
+    "messageformat": "Bakia kwenye ukurasa"
+  },
   "icu:DonateFlow__continue": {
     "messageformat": "Endelea"
   },
@@ -7365,8 +9242,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "Mara moja"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "Asante kwa kuiunga mkono Signal. Mchango wako husaidia kukuza dhamira ya kutengeneza teknolojia huria ya faragha ambayo hulinda uhuru wa kujieleza na kuwezesha mawasiliano salama ya kidunia kwa mamilioni ya watu duniani kote. Kama wewe ni mkazi wa Marekani, tafadhali hifadhi risiti hii kwa rekodi zako za kodi. Signal Technology Foundation ni shirika lisilo la kibiashara lisilotozwa kodi nchini Marekani chini ya kifungu cha 501c3 cha Kanuni ya Mapato ya Ndani. Kitambulisho chetu cha Ushuru wa Shirikisho ni 82-4506840."
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Asante kwa kuiunga mkono Signal. Mchango wako husaidia kuendelea dhamira ya kulinda uhuru wa kujieleza na kuwezesha mawasiliano salama ya kidunia kwa mamilioni ya watu duniani kote. Kama wewe ni mkazi wa Marekani, tafadhali hifadhi risiti hii kwa rekodi zako za kodi. Signal Technology Foundation ni shirika lisilo la kibiashara lisilotozwa kodi nchini Marekani chini ya kifungu cha 501c3 cha Kanuni ya Mapato ya Ndani. Kitambulisho chetu cha Ushuru wa Shirikisho ni 82-4506840. Signal haijatoa bidhaa wala huduma yoyote kwa kuzingatia mchango huu."
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "Changia sasa"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Haupo mtandaoni. Tafadhali jiunge na mtandao ili ukamilishe mchango."
@@ -7392,6 +9272,15 @@
   "icu:Donations__Toast__ConfirmationNeeded": {
     "messageformat": "Una mchango ambao haujakamilika unaohitaji uthibitishaji."
   },
+  "icu:Donations__Toast__PaypalConfirmationNeeded": {
+    "messageformat": "Una mchango ambao haujakamilika unaohitaji uthibitishaji."
+  },
+  "icu:Donations__Toast__PaypalCanceled": {
+    "messageformat": "Michango kupitia PayPal imesitishwa"
+  },
+  "icu:Donations__Toast__PaypalError": {
+    "messageformat": "Hitilafu imetokea wakati wa kuchakata michango kupitia PayPal. Hujatozwa."
+  },
   "icu:Donations__BadgeApplicationFailed__Title": {
     "messageformat": "Umefanikiwa kuchangia, lakini tumeshindwa kusasisha mipangilio ya beji yako"
   },
@@ -7407,11 +9296,41 @@
   "icu:Donations__DonationInterrupted__RetryButton": {
     "messageformat": "Jaribu tena"
   },
+  "icu:Donations__PaymentMethod": {
+    "messageformat": "Njia ya malipo"
+  },
   "icu:Donations__PaymentMethodDeclined": {
     "messageformat": "Njia ya malipo imekataliwa"
   },
   "icu:Donations__PaymentMethodDeclined__Description": {
     "messageformat": "Jaribu njia nyingine ya malipo au wasiliana na benki unayotumia kwa maelezo zaidi."
+  },
+  "icu:DonateFlow__PaymentCardIcon__AccessibilityLabel": {
+    "messageformat": "Aikoni ya kadi ya malipo"
+  },
+  "icu:DonateFlow__CreditOrDebitCard": {
+    "messageformat": "Kadi ya mkopo au fedha taslimu"
+  },
+  "icu:DonateFlow__Paypal__AccessibilityLabel": {
+    "messageformat": "PayPal"
+  },
+  "icu:DonateFlow__Paypal__Cancel": {
+    "messageformat": "Ghairi"
+  },
+  "icu:DonateFlow__Paypal__CompleteDonation": {
+    "messageformat": "Kamilisha Mchango"
+  },
+  "icu:Donations__PaypalCanceled": {
+    "messageformat": "Michango kupitia PayPal imesitishwa"
+  },
+  "icu:Donations__PaypalCanceled__Description": {
+    "messageformat": "Hujatozwa. Jaribu tena au utumie njia nyingine ya malipo."
+  },
+  "icu:Donations__PaypalError": {
+    "messageformat": "Hitilafu imetokea wakati wa kuchakata michango kupitia PayPal"
+  },
+  "icu:Donations__PaypalError__Description": {
+    "messageformat": "Hujatozwa. Jaribu tena au utumie njia nyingine ya malipo."
   },
   "icu:Donations__Failed3dsValidation": {
     "messageformat": "Imeshindwa Kuthibitisha"
@@ -7473,89 +9392,143 @@
   "icu:Donations__badge-modal--help-text": {
     "messageformat": "Unaweza kurekebisha hili kwenye kifaa chako cha mkononi katika Mipangilio → Changia Signal → Beji"
   },
-  "icu:CallQualitySurvey__CloseButton__AccessibilityLabel": {
-    "messageformat": "Close"
-  },
-  "icu:CallQualitySurvey__BackButton__AccessibilityLabel": {
-    "messageformat": "Back"
-  },
   "icu:CallQualitySurvey__HowWasYourCall__PageTitle": {
-    "messageformat": "How was your call?"
+    "messageformat": "Hali yako ya utumiaji simu ilikuwaje?"
   },
   "icu:CallQualitySurvey__HowWasYourCall__PageDescription": {
-    "messageformat": "This helps us improve calls in Signal. No personally identifiable information will be stored."
+    "messageformat": "Hii inatusaidia kuboresha simu katika Signal. Hakuna taarifa inayomtambulisha mtu binafsi itahifadhiwa."
   },
   "icu:CallQualitySurvey__HowWasYourCall__Response__HadIssues": {
-    "messageformat": "Had issues"
+    "messageformat": "Ilikuwa na tatizo"
   },
   "icu:CallQualitySurvey__HowWasYourCall__Response__Great": {
-    "messageformat": "Great"
+    "messageformat": "Poa"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__PageTitle": {
-    "messageformat": "What issues did you have?"
+    "messageformat": "Ulipata matatizo gani?"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__IssuesList__Heading": {
-    "messageformat": "Select all that apply"
+    "messageformat": "Chagua yote yanayohusika"
   },
   "icu:CallQualitySurvey__Issue--AUDIO": {
-    "messageformat": "Audio issue"
+    "messageformat": "Tatizo la sauti"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_STUTTERING": {
-    "messageformat": "Audio stuttering"
+    "messageformat": "Sauti kukwama kwama"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_LOCAL_ECHO": {
-    "messageformat": "I heard echo"
+    "messageformat": "Nimesikia mwangwi"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_REMOTE_ECHO": {
-    "messageformat": "Others heard echo"
+    "messageformat": "Wengine wamesikia mwangwi"
   },
   "icu:CallQualitySurvey__Issue--AUDIO_DROP": {
-    "messageformat": "Audio cut out"
+    "messageformat": "Sauti kukata"
   },
   "icu:CallQualitySurvey__Issue--VIDEO": {
-    "messageformat": "Video issue"
+    "messageformat": "Tatizo la video"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_NO_CAMERA": {
-    "messageformat": "Camera didn't work"
+    "messageformat": "Kamera haikufanya kazi"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_LOW_QUALITY": {
-    "messageformat": "Poor video quality"
+    "messageformat": "Video ya ubora wa chini"
   },
   "icu:CallQualitySurvey__Issue--VIDEO_LOW_RESOLUTION": {
-    "messageformat": "Low resolution"
+    "messageformat": "Ubora wa chini"
   },
   "icu:CallQualitySurvey__Issue--CALL_DROPPED": {
-    "messageformat": "Call dropped"
+    "messageformat": "Simu imekatika"
   },
   "icu:CallQualitySurvey__Issue--OTHER": {
-    "messageformat": "Something else"
+    "messageformat": "Kitu kingine"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__AccessibilityLabel": {
-    "messageformat": "Issues description"
+    "messageformat": "Maelezo ya hitilafu"
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__Placeholder": {
+    "messageformat": "Elezea tatizo lako"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__HelpText": {
-    "messageformat": "Please include any details relevant to the issue. Anything you share here will be kept private and will only be used to help improve calls in Signal."
+    "messageformat": "Tafadhali jumuisha maelezo yoyote yanayohusiana na tatizo. Chochote unachotuma hapa kitahifadhiwa kwa faragha na kitatumika tu kusaidia kuboresha simu katika Signal."
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__ErrorText": {
+    "messageformat": "Tafadhali elezea hitilafu inayokukumba"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__ContinueButton": {
-    "messageformat": "Continue"
+    "messageformat": "Endelea"
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__ContinueButton__DisabledTooltip": {
+    "messageformat": "Fanya uteuzi ili uendelee"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__PageTitle": {
-    "messageformat": "Help us improve"
+    "messageformat": "Tusaidie kuboresha"
   },
-  "icu:CallQualitySurvey__ConfirmSubmission__PageDescription": {
-    "messageformat": "This helps us learn more about calls and what is working or not working. You can view your debug log before submitting."
+  "icu:CallQualitySurvey__ConfirmSubmission__PageDescriptionWithDiagnosticLink": {
+    "messageformat": "Kuwasilisha kutatuma maoni yako pamoja na <diagnosticInfoLink>taarifa za uchunguzi kuhusu simu yako</diagnosticInfoLink>. Unaweza kututumia kwa hiari faili la rekebisho ili kutusaidia kuboresha ubora wa simu."
   },
   "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__Label": {
-    "messageformat": "Share debug log"
+    "messageformat": "Shiriki faili la rekebisho"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__ViewButton": {
-    "messageformat": "View"
+    "messageformat": "Tazama"
   },
-  "icu:CallQualitySurvey__ConfirmSubmission__ShareDebugLog__HelpText": {
-    "messageformat": "Debug logs contain low level app information and do not reveal any of your message contents."
+  "icu:CallQualitySurvey__ConfirmSubmission__PrivacyNote": {
+    "messageformat": "Taarifa unazotutumia zina kiwango cha chini cha taarifa za programu na hazijumuishi maudhui ya simu zako."
+  },
+  "icu:CallDiagnosticWindow__title": {
+    "messageformat": "Taarifa ya uchunguzi"
   },
   "icu:CallQualitySurvey__ConfirmSubmission__SubmitButton": {
-    "messageformat": "Submit"
+    "messageformat": "Tuma"
+  },
+  "icu:CallQualitySurvey__SubmissionFailed": {
+    "messageformat": "Imeshindwa kuwasilisha dodoso"
+  },
+  "icu:CallQualitySurvey__SubmissionFailed__Retry": {
+    "messageformat": "Jaribu Upya"
+  },
+  "icu:CallQualitySurvey__SubmissionSuccess": {
+    "messageformat": "Asante kwa maoni yako!"
+  },
+  "icu:Megaphone__ExpandNarrowSidebar": {
+    "messageformat": "Tanua utepe ili utumie megafoni"
+  },
+  "icu:Carousel--Role": {
+    "messageformat": "Carousel"
+  },
+  "icu:Carousel__Slide--Role": {
+    "messageformat": "Slaidi"
+  },
+  "icu:MaybeTransferModal__title": {
+    "messageformat": "Ungependa kuhamishia historia ya jumbe ya simu yako kwenye kompyuta hii?"
+  },
+  "icu:MaybeTransferModal__description": {
+    "messageformat": "Ukiunganisha upya kwenye kompyuta hii, unaweza kuhamisha historia ya jumbe ya simu yako kwenye kifaa hiki."
+  },
+  "icu:MaybeTransferModal__learnMore": {
+    "messageformat": "Jifunze zaidi"
+  },
+  "icu:MaybeTransferModal__replaceHistory": {
+    "messageformat": "Hatua hii <bold>itabadilisha</bold>historia ya jumbe kwenye kompyuta hii."
+  },
+  "icu:MaybeTransferModal__scanQrCode": {
+    "messageformat": "Itabidi uunganishe upya kwa kuchanganua QR code."
+  },
+  "icu:MaybeTransferModal__media": {
+    "messageformat": "Ikiwa una Nakala Salama Zilizohifadhiwa na Signal, maudhui yako yote yatahifadhiwa. La sivyo, siku 45 za mwisho za picha na video zako hazitajumuishwa."
+  },
+  "icu:MaybeTransferModal__transfer": {
+    "messageformat": "Hamisha"
+  },
+  "icu:MaybeTransferModal__dontTransfer": {
+    "messageformat": "Usihamishe"
+  },
+  "icu:DeleteDataAndRelinkConfirmationDialog__title": {
+    "messageformat": "Futa data yote?"
+  },
+  "icu:DeleteDataAndRelinkConfirmationDialog__body": {
+    "messageformat": "Data yote iliyo kwenye Signal Desktop itafutwa. Kisha unaweza kuchanganua QR code na kuhamisha historia ya jumbe zako kutoka kwenye simu yako."
   },
   "icu:WhatsNew__bugfixes": {
     "messageformat": "Toleo hili lina mabadiliko kidogo na maboresho ya program kuiwezesha Signal kufanya kazi vizuri.",
@@ -7585,16 +9558,16 @@
     "messageformat": "Mabadiliko madogo, marekebisho ya bugs na uboreshaji wa utendaji. Asante kwa kutumia Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__7.79-1": {
-    "messageformat": "Tumesasisha muonekano na mtindo unaofanana wa pau za kusogeza kote kwenye programu. Kwa kawaida ukisogeza haraka sana unaweza kukosa kitu, lakini katika hali hii, kusogeza ndiyo njia pekee ya kukiona."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "Signal Desktop sasa inaegemeza utumaji wa anwani pia, ili uweze kutazama skrini ya kompyuta yako bila kutazama simu mahiri yako moja kwa moja."
   },
-  "icu:WhatsNew__7.79-2": {
-    "messageformat": "Uboreshaji wa kunakili/kubandika unarahisisha kuchagua yote na kubadilisha maandishi yaliyopo bila kurithi uumbizaji wa awali. Asante, <brianHarder></brianHarder>!"
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "Ushughulikiaji na utendaji ulioboreshwa kwa vifaa vya sauti vilivyounganishwa."
   },
-  "icu:WhatsNew__7.80-1": {
-    "messageformat": "Hii hapa kura ya maoni ya Signal! Je, wewe na marafiki zako mko sawa au mpo mbali kabisa kimtazamo? Kura za maoni ni njia rahisi ya kujua vile gumzo lenu la kikundi hufikiri hasa. Unda kura ya maoni yenye chaguo za chakula cha usiku, maeneo ya likizo, mapendeleo ya muziki kwa safari yenu ya barabarani ijayo au maamuzi mengine yoyote muhimu. Kila mtu kwenye kikundi anaweza kupiga kura na kuona majibu ya wengine na mnaweza kuamua kama mtaruhusu mtu kupiga kura zaidi ya mara moja au la."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__7.81-1": {
-    "messageformat": "Matunzio ya picha na video sasa yanajumuisha vichupo vipya viwili kwa ujumbe wa sauti na matoleo hakikisho la viungo. Ikiwa kiungo kitatumwa kwenye gumzo la kundi, je, hutoa sauti?"
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "Vibandiko vyako maarufu sasa vina sehemu maalum. Weka kibandiko chochote kwenye orodha yako ya vipendwa ili iwe rahisi kuendelea vile unavyovipenda."
   }
 }

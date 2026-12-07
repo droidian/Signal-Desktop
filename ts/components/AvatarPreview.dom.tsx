@@ -1,18 +1,20 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { CSSProperties } from 'react';
-import React, { useEffect, useState } from 'react';
+import type { CSSProperties, JSX, KeyboardEvent } from 'react';
+import { useEffect, useState } from 'react';
 import lodash from 'lodash';
+import classNames from 'classnames';
 
-import { createLogger } from '../logging/log.std.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { Spinner } from './Spinner.dom.js';
-import type { AvatarColorType } from '../types/Colors.std.js';
-import { AvatarColors } from '../types/Colors.std.js';
-import { getInitials } from '../util/getInitials.std.js';
-import { imagePathToBytes } from '../util/imagePathToBytes.dom.js';
-import { type ConversationType } from '../state/ducks/conversations.preload.js';
+import { createLogger } from '../logging/log.std.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { Spinner } from './Spinner.dom.tsx';
+import type { AvatarColorType } from '../types/Avatar.std.ts';
+import { AvatarColors } from '../types/Avatar.std.ts';
+import { getInitials } from '../util/getInitials.std.ts';
+import { imagePathToBytes } from '../util/imagePathToBytes.dom.ts';
+import { type ConversationType } from '../state/ducks/conversations.preload.ts';
+import { AxoTokens } from '../axo/AxoTokens.std.ts';
 
 const { noop } = lodash;
 
@@ -21,13 +23,13 @@ const log = createLogger('AvatarPreview');
 export type PropsType = {
   avatarColor?: AvatarColorType;
   avatarUrl?: string;
-  avatarValue?: Uint8Array;
+  avatarValue?: Uint8Array<ArrayBuffer>;
   conversationTitle?: string;
   i18n: LocalizerType;
   isEditable?: boolean;
   isGroup?: boolean;
   noteToSelf?: boolean;
-  onAvatarLoaded?: (avatarBuffer: Uint8Array) => unknown;
+  onAvatarLoaded?: (avatarBuffer: Uint8Array<ArrayBuffer>) => unknown;
   onClear?: () => unknown;
   onClick?: () => unknown;
   showUploadButton?: boolean;
@@ -40,6 +42,13 @@ enum ImageStatus {
   HasImage = 'has-image',
   HasPlaceholder = 'has-placeholder',
 }
+
+const ImageStatusClassNames: Record<ImageStatus, string | null> = {
+  [ImageStatus.Nothing]: 'AvatarPreview__avatar--nothing',
+  [ImageStatus.Loading]: 'AvatarPreview__avatar--loading',
+  [ImageStatus.HasImage]: 'AvatarPreview__avatar--has-image',
+  [ImageStatus.HasPlaceholder]: null,
+};
 
 export function AvatarPreview({
   avatarPlaceholderGradient,
@@ -58,7 +67,9 @@ export function AvatarPreview({
   showUploadButton,
   style = {},
 }: PropsType): JSX.Element {
-  const [avatarPreview, setAvatarPreview] = useState<Uint8Array | undefined>();
+  const [avatarPreview, setAvatarPreview] = useState<
+    Uint8Array<ArrayBuffer> | undefined
+  >();
 
   // Loads the initial avatarUrl if one is provided, but only if we're in editable mode.
   //   If we're not editable, we assume that we either have an avatarUrl or we show a
@@ -102,6 +113,7 @@ export function AvatarPreview({
   // Ensures that when avatarValue changes we generate new URLs
   useEffect(() => {
     if (avatarValue) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setAvatarPreview(avatarValue);
     } else {
       setAvatarPreview(undefined);
@@ -113,6 +125,7 @@ export function AvatarPreview({
 
   useEffect(() => {
     if (!avatarPreview) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setObjectUrl(undefined);
       return noop;
     }
@@ -150,14 +163,26 @@ export function AvatarPreview({
         role: 'button',
         onClick,
         tabIndex: 0,
-        onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
+        onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
           if (event.key === 'Enter' || event.key === ' ') {
             onClick();
           }
         },
       }
     : {};
-  const componentStyle = {
+
+  const colorValues =
+    avatarColor != null ? AxoTokens.Avatar.getColorValues(avatarColor) : null;
+
+  const colorStyle =
+    colorValues != null
+      ? ({
+          '--AvatarPreview__avatar-bg': colorValues.bg,
+          '--AvatarPreview__avatar-fg': colorValues.fg,
+        } as CSSProperties)
+      : null;
+
+  const componentStyle: CSSProperties = {
     ...style,
   };
   if (onClick) {
@@ -166,28 +191,23 @@ export function AvatarPreview({
 
   if (imageStatus === ImageStatus.Nothing) {
     let content: JSX.Element | string | undefined;
+    const initials = getInitials(conversationTitle);
     if (isGroup) {
-      content = (
-        <div
-          className={`BetterAvatarBubble--${avatarColor}--icon AvatarPreview__group`}
-        />
-      );
+      content = <div className="AvatarPreview__group" />;
     } else if (noteToSelf) {
-      content = (
-        <div
-          className={`BetterAvatarBubble--${avatarColor}--icon AvatarPreview__note_to_self`}
-        />
-      );
+      content = <div className="AvatarPreview__note_to_self" />;
+    } else if (initials) {
+      content = initials;
     } else {
-      content = getInitials(conversationTitle);
+      content = <div className="AvatarPreview__contact" />;
     }
 
     return (
       <div className="AvatarPreview">
         <div
-          className={`AvatarPreview__avatar BetterAvatarBubble--${avatarColor}`}
+          className="AvatarPreview__avatar AvatarPreview__avatar--nothing"
           {...clickProps}
-          style={componentStyle}
+          style={{ ...componentStyle, ...colorStyle }}
         >
           {content}
           {showUploadButton && <div className="AvatarPreview__upload" />}
@@ -215,7 +235,10 @@ export function AvatarPreview({
   return (
     <div className="AvatarPreview">
       <div
-        className={`AvatarPreview__avatar AvatarPreview__avatar--${imageStatus}`}
+        className={classNames(
+          'AvatarPreview__avatar',
+          ImageStatusClassNames[imageStatus]
+        )}
         {...clickProps}
         style={
           imageStatus === ImageStatus.HasImage && encodedPath
@@ -234,7 +257,6 @@ export function AvatarPreview({
             aria-label={i18n('icu:delete')}
             className="AvatarPreview__clear"
             onClick={onClear}
-            tabIndex={-1}
             type="button"
           />
         )}

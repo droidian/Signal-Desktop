@@ -2,66 +2,84 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { CallSummary } from '@signalapp/ringrtc';
-import type { ThunkAction } from 'redux-thunk';
 import type { ReadonlyDeep } from 'type-fest';
-import OS from '../../util/os/osMain.node.js';
-import type { ExplodePromiseResultType } from '../../util/explodePromise.std.js';
+import { v7 as generateUuid } from 'uuid';
+import OS from '../../util/os/osMain.node.ts';
+import type { ExplodePromiseResultType } from '../../util/explodePromise.std.ts';
 import type {
   GroupV2PendingMemberType,
   ReadonlyMessageAttributesType,
-} from '../../model-types.d.ts';
+} from '../../model-types.std.ts';
 import type {
   MessageChangedActionType,
   MessageDeletedActionType,
-  MessageExpiredActionType,
-} from './conversations.preload.js';
-import type { MessagePropsType } from '../selectors/message.preload.js';
-import type { RecipientsByConversation } from './stories.preload.js';
-import type { SafetyNumberChangeSource } from '../../types/SafetyNumberChangeSource.std.js';
-import type { StateType as RootStateType } from '../reducer.preload.js';
-import * as SingleServePromise from '../../services/singleServePromise.std.js';
-import * as Stickers from '../../types/Stickers.preload.js';
-import { UsernameOnboardingState } from '../../types/globalModals.std.js';
-import { createLogger } from '../../logging/log.std.js';
+} from './conversations.preload.ts';
+import type { MessagePropsType } from '../selectors/message.preload.ts';
+import type { RecipientsByConversation } from './stories.preload.ts';
+import type { SafetyNumberChangeSource } from '../../types/SafetyNumberChangeSource.std.ts';
+import * as SingleServePromise from '../../services/singleServePromise.std.ts';
+import { isKeyTransparencyAvailable } from '../../services/keyTransparency.preload.ts';
+import * as Stickers from '../../types/Stickers.preload.ts';
+import {
+  type ContactModalStateType,
+  PinReminderState,
+} from '../../types/globalModals.std.ts';
+import { UsernameOnboardingState } from '../../types/globalModals.std.ts';
+import { createLogger } from '../../logging/log.std.ts';
 import {
   getMessagePropsSelector,
   getPropsForAttachment,
-} from '../selectors/message.preload.js';
-import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.js';
-import { longRunningTaskWrapper } from '../../util/longRunningTaskWrapper.dom.js';
-import { useBoundActions } from '../../hooks/useBoundActions.std.js';
-import { isGroupV1 } from '../../util/whatTypeOfConversation.dom.js';
-import { sleep } from '../../util/sleep.std.js';
-import { SECOND } from '../../util/durations/index.std.js';
-import { getGroupMigrationMembers } from '../../groups.preload.js';
+} from '../selectors/message.preload.ts';
+import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
+import { longRunningTaskWrapper } from '../../util/longRunningTaskWrapper.dom.tsx';
+import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
+import { isGroupV1 } from '../../util/whatTypeOfConversation.dom.ts';
+import { sleep } from '../../util/sleep.std.ts';
+import { SECOND } from '../../util/durations/index.std.ts';
+import { getGroupMigrationMembers } from '../../groups.preload.ts';
 import {
   MESSAGE_CHANGED,
   MESSAGE_DELETED,
-  MESSAGE_EXPIRED,
   actions as conversationsActions,
-} from './conversations.preload.js';
-import { isDownloaded } from '../../util/Attachment.std.js';
-import { isPermanentlyUndownloadable } from '../../jobs/AttachmentDownloadManager.preload.js';
-import type { ButtonVariant } from '../../components/Button.dom.js';
-import type { MessageRequestState } from '../../components/conversation/MessageRequestActionsConfirmation.dom.js';
-import type { MessageForwardDraft } from '../../types/ForwardDraft.std.js';
-import { hydrateRanges } from '../../util/BodyRange.node.js';
+} from './conversations.preload.ts';
+import { isDownloaded } from '../../util/Attachment.std.ts';
+import type { MessageRequestState } from '../../components/conversation/MessageRequestActionsConfirmation.dom.tsx';
+import type { MessageForwardDraft } from '../../types/ForwardDraft.std.ts';
+import { hydrateRanges } from '../../util/BodyRange.node.ts';
 import {
   getConversationSelector,
+  getHasMaxPinnedMessages,
   type GetConversationByIdType,
-} from '../selectors/conversations.dom.js';
-import { missingCaseError } from '../../util/missingCaseError.std.js';
-import { ForwardMessagesModalType } from '../../components/ForwardMessagesModal.dom.js';
-import type { CallLinkType } from '../../types/CallLink.std.js';
-import type { LocalizerType } from '../../types/I18N.std.js';
-import { linkCallRoute } from '../../util/signalRoutes.std.js';
-import type { StartCallData } from '../../components/ConfirmLeaveCallModal.dom.js';
-import type { CallQualitySurvey } from '../../types/CallQualitySurvey.std.js';
-import { getMessageById } from '../../messages/getMessageById.preload.js';
-import type { DataPropsType as TapToViewNotAvailablePropsType } from '../../components/TapToViewNotAvailableModal.dom.js';
-import type { DataPropsType as BackfillFailureModalPropsType } from '../../components/BackfillFailureModal.dom.js';
-import type { SmartDraftGifMessageSendModalProps } from '../smart/DraftGifMessageSendModal.preload.js';
-import { onCriticalIdlePrimaryDeviceModalDismissed } from '../../util/handleServerAlerts.preload.js';
+} from '../selectors/conversations.dom.ts';
+import { missingCaseError } from '../../util/missingCaseError.std.ts';
+import { ForwardMessagesModalType } from '../../components/ForwardMessagesModal.dom.tsx';
+import type { CallLinkType } from '../../types/CallLink.std.ts';
+import type { LocalizerType } from '../../types/I18N.std.ts';
+import { linkCallRoute } from '../../util/signalRoutes.std.ts';
+import type { StartCallData } from '../../components/ConfirmLeaveCallModal.dom.tsx';
+import type { CallQualitySurvey } from '../../types/CallQualitySurvey.std.ts';
+import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import type { TapToViewNotAvailableModalData } from '../../components/TapToViewNotAvailableModal.dom.tsx';
+import type { BackfillFailureModalKind } from '../../components/BackfillFailureModal.dom.tsx';
+import type { SmartDraftGifMessageSendModalProps } from '../smart/DraftGifMessageSendModal.preload.tsx';
+import { onCriticalIdlePrimaryDeviceModalDismissed } from '../../util/handleServerAlerts.preload.ts';
+import type { PinMessageDialogData } from '../smart/PinMessageDialog.preload.tsx';
+import type {
+  ActionCreator,
+  AsyncStateThunk,
+  SyncStateThunk,
+} from '../types.std.ts';
+import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import type { ErrorModalDataProps } from '../../components/ErrorModal.dom.tsx';
+import { isDownloadableOrBackfillable } from '../../util/downloadAttachment.preload.ts';
+import { backupsService } from '../../services/backups/index.preload.ts';
+import { getHasMediaBackups } from '../selectors/items.dom.ts';
+import { registrationJobQueue } from '../../jobs/registrationJobQueue.preload.ts';
+import { toLogFormat } from '../../types/errors.std.ts';
+import { pinReminderService } from '../../services/pinReminder.preload.ts';
+import { drop } from '../../util/drop.std.ts';
+import { showToast, type ToastActionType } from './toast.preload.ts';
+import { ToastType } from '../../types/Toast.dom.tsx';
 
 const log = createLogger('globalModals');
 
@@ -72,6 +90,10 @@ export type EditHistoryMessagesType = ReadonlyDeep<
 >;
 export type EditNicknameAndNoteModalPropsType = ReadonlyDeep<{
   conversationId: string;
+}>;
+export type DiscardDraftDialogPropsType = ReadonlyDeep<{
+  conversationId: string;
+  messageId: string;
 }>;
 export type DeleteMessagesPropsType = ReadonlyDeep<{
   conversationId: string;
@@ -109,10 +131,14 @@ export type CallQualitySurveyPropsType = ReadonlyDeep<{
   callType: CallQualitySurvey.CallType;
 }>;
 
+export type GroupMemberLabelInfoPropsType = ReadonlyDeep<{
+  conversationId: string;
+}>;
+
 export type GlobalModalsStateType = ReadonlyDeep<{
   addUserToAnotherGroupModalContactId?: string;
-  aboutContactModalContactId?: string;
-  backfillFailureModalProps: BackfillFailureModalPropsType | undefined;
+  aboutContactModalState: ContactModalStateType | null;
+  backfillFailureModalKind: BackfillFailureModalKind | null;
   callLinkAddNameModalRoomId: string | null;
   callLinkEditModalRoomId: string | null;
   callLinkPendingParticipantContactId: string | undefined;
@@ -121,41 +147,47 @@ export type GlobalModalsStateType = ReadonlyDeep<{
   contactModalState?: ContactModalStateType;
   criticalIdlePrimaryDeviceModal: boolean;
   deleteMessagesProps?: DeleteMessagesPropsType;
+  discardDraftDialogProps: DiscardDraftDialogPropsType | null;
   draftGifMessageSendModalProps: SmartDraftGifMessageSendModalProps | null;
   debugLogErrorModalProps?: {
     description?: string;
   };
   editHistoryMessages?: EditHistoryMessagesType;
   editNicknameAndNoteModalProps: EditNicknameAndNoteModalPropsType | null;
-  errorModalProps?: {
-    buttonVariant?: ButtonVariant;
-    description?: string;
-    title?: string | null;
-  };
+  errorModalProps: ErrorModalDataProps | null;
   forwardMessagesProps?: ForwardMessagesPropsType;
   gv2MigrationProps?: MigrateToGV2PropsType;
+  groupMemberLabelInfoModalState?: GroupMemberLabelInfoPropsType;
+  groupV2JoinDialogOpen: boolean;
   hasConfirmationModal: boolean;
+  isPinChangeModalVisible: boolean;
   isProfileNameWarningModalVisible: boolean;
   profileNameWarningModalConversationType?: string;
   isShortcutGuideModalVisible: boolean;
   isSignalConnectionsVisible: boolean;
   isStoriesSettingsVisible: boolean;
   isWhatsNewVisible: boolean;
+  isKeyTransparencyErrorVisible: boolean;
+  isKeyTransparencyOnboardingVisible: boolean;
   lowDiskSpaceBackupImportModal: {
     bytesNeeded: number;
   } | null;
   messageRequestActionsConfirmationProps: MessageRequestActionsConfirmationPropsType | null;
   notePreviewModalProps: NotePreviewModalPropsType | null;
+  pinMessageDialogData: PinMessageDialogData | null;
+  pinReminderState: PinReminderState;
   usernameOnboardingState: UsernameOnboardingState;
   mediaPermissionsModalProps?: {
     mediaType: 'camera' | 'microphone';
     requestor: 'call' | 'voiceNote';
+    osName: 'macos' | 'windows';
     abortController: AbortController;
   };
   safetyNumberChangedBlockingData?: SafetyNumberChangedBlockingDataType;
   safetyNumberModalContactId?: string;
   stickerPackPreviewId?: string;
-  tapToViewNotAvailableModalProps?: TapToViewNotAvailablePropsType;
+  tapToViewNotAvailableModalData: TapToViewNotAvailableModalData | null;
+  terminateGroupFailedModal: { conversationId: string } | null;
   userNotFoundModalState?: UserNotFoundModalStateType;
 }>;
 
@@ -171,6 +203,14 @@ const HIDE_CONTACT_MODAL = 'globalModals/HIDE_CONTACT_MODAL';
 const SHOW_CONTACT_MODAL = 'globalModals/SHOW_CONTACT_MODAL';
 const HIDE_WHATS_NEW_MODAL = 'globalModals/HIDE_WHATS_NEW_MODAL_MODAL';
 const SHOW_WHATS_NEW_MODAL = 'globalModals/SHOW_WHATS_NEW_MODAL_MODAL';
+const HIDE_KEY_TRANSPARENCY_ERROR_DIALOG =
+  'globalModals/HIDE_KEY_TRANSPARENCY_ERROR_DIALOG';
+const SHOW_KEY_TRANSPARENCY_ERROR_DIALOG =
+  'globalModals/SHOW_KEY_TRANSPARENCY_ERROR_DIALOG';
+const HIDE_KEY_TRANSPARENCY_ONBOARDING_DIALOG =
+  'globalModals/HIDE_KEY_TRANSPARENCY_ONBOARDING_DIALOG';
+const SHOW_KEY_TRANSPARENCY_ONBOARDING_DIALOG =
+  'globalModals/SHOW_KEY_TRANSPARENCY_ONBOARDING_DIALOG';
 const HIDE_SERVICE_ID_NOT_FOUND_MODAL =
   'globalModals/HIDE_SERVICE_ID_NOT_FOUND_MODAL';
 const SHOW_SERVICE_ID_NOT_FOUND_MODAL =
@@ -179,6 +219,8 @@ const SHOW_STORIES_SETTINGS = 'globalModals/SHOW_STORIES_SETTINGS';
 const HIDE_STORIES_SETTINGS = 'globalModals/HIDE_STORIES_SETTINGS';
 const TOGGLE_DELETE_MESSAGES_MODAL =
   'globalModals/TOGGLE_DELETE_MESSAGES_MODAL';
+export const TOGGLE_DISCARD_DRAFT_DIALOG =
+  'globalModals/TOGGLE_DISCARD_DRAFT_DIALOG';
 const TOGGLE_DRAFT_GIF_MESSAGE_SEND_MODAL =
   'globalModals/TOGGLE_DRAFT_GIF_MESSAGE_SEND_MODAL';
 const TOGGLE_FORWARD_MESSAGES_MODAL =
@@ -197,6 +239,9 @@ const TOGGLE_CALL_LINK_PENDING_PARTICIPANT_MODAL =
 export const SHOW_CALL_QUALITY_SURVEY = 'globalModals/SHOW_CALL_QUALITY_SURVEY';
 export const HIDE_CALL_QUALITY_SURVEY = 'globalModals/HIDE_CALL_QUALITY_SURVEY';
 const TOGGLE_ABOUT_MODAL = 'globalModals/TOGGLE_ABOUT_MODAL';
+const SHOW_PIN_CHANGE_MODAL = 'globalModals/SHOW_PIN_CHANGE_MODAL';
+const HIDE_PIN_CHANGE_MODAL = 'globalModals/HIDE_PIN_CHANGE_MODAL';
+const TOGGLE_PIN_REMINDER = 'globalModals/TOGGLE_PIN_REMINDER';
 const TOGGLE_SIGNAL_CONNECTIONS_MODAL =
   'globalModals/TOGGLE_SIGNAL_CONNECTIONS_MODAL';
 export const SHOW_SEND_ANYWAY_DIALOG = 'globalModals/SHOW_SEND_ANYWAY_DIALOG';
@@ -211,6 +256,8 @@ const CLOSE_DEBUG_LOG_ERROR_MODAL = 'globalModals/CLOSE_DEBUG_LOG_ERROR_MODAL';
 const SHOW_DEBUG_LOG_ERROR_MODAL = 'globalModals/SHOW_DEBUG_LOG_ERROR_MODAL';
 const TOGGLE_EDIT_NICKNAME_AND_NOTE_MODAL =
   'globalModals/TOGGLE_EDIT_NICKNAME_AND_NOTE_MODAL';
+const TOGGLE_GROUP_MEMBER_LABEL_INFO_MODAL =
+  'globalModals/TOGGLE_GROUP_MEMBER_LABEL_INFO_MODAL';
 const TOGGLE_MESSAGE_REQUEST_ACTIONS_CONFIRMATION =
   'globalModals/TOGGLE_MESSAGE_REQUEST_ACTIONS_CONFIRMATION';
 const CLOSE_SHORTCUT_GUIDE_MODAL = 'globalModals/CLOSE_SHORTCUT_GUIDE_MODAL';
@@ -233,11 +280,12 @@ const SHOW_LOW_DISK_SPACE_BACKUP_IMPORT_MODAL =
   'globalModals/SHOW_LOW_DISK_SPACE_BACKUP_IMPORT_MODAL';
 const HIDE_LOW_DISK_SPACE_BACKUP_IMPORT_MODAL =
   'globalModals/HIDE_LOW_DISK_SPACE_BACKUP_IMPORT_MODAL';
-
-export type ContactModalStateType = ReadonlyDeep<{
-  contactId: string;
-  conversationId?: string;
-}>;
+const TOGGLE_PIN_MESSAGE_DIALOG = 'globalModals/TOGGLE_PIN_MESSAGE_DIALOG';
+export const SHOW_TERMINATE_GROUP_FAILED_MODAL =
+  'globalModals/SHOW_TERMINATE_GROUP_FAILED_MODAL';
+const HIDE_TERMINATE_GROUP_FAILED_MODAL =
+  'globalModals/HIDE_TERMINATE_GROUP_FAILED_MODAL';
+const TOGGLE_GROUP_V2_JOIN_DIALOG = 'globalModals/TOGGLE_GROUP_V2_JOIN_DIALOG';
 
 export type UserNotFoundModalStateType = ReadonlyDeep<
   | {
@@ -256,7 +304,7 @@ type HideTapToViewNotAvailableModalActionType = ReadonlyDeep<{
 
 type ShowTapToViewNotAvailableModalActionType = ReadonlyDeep<{
   type: typeof SHOW_TAP_TO_VIEW_NOT_AVAILABLE_MODAL;
-  payload: TapToViewNotAvailablePropsType;
+  payload: TapToViewNotAvailableModalData;
 }>;
 
 type HideBackfillFailureModalActionType = ReadonlyDeep<{
@@ -265,7 +313,7 @@ type HideBackfillFailureModalActionType = ReadonlyDeep<{
 
 type ShowBackfillFailureModalActionType = ReadonlyDeep<{
   type: typeof SHOW_BACKFILL_FAILURE_MODAL;
-  payload: BackfillFailureModalPropsType;
+  payload: BackfillFailureModalKind;
 }>;
 
 type HideContactModalActionType = ReadonlyDeep<{
@@ -285,6 +333,22 @@ type ShowWhatsNewModalActionType = ReadonlyDeep<{
   type: typeof SHOW_WHATS_NEW_MODAL;
 }>;
 
+type HideKeyTransparencyErrorDialogActionType = ReadonlyDeep<{
+  type: typeof HIDE_KEY_TRANSPARENCY_ERROR_DIALOG;
+}>;
+
+type ShowKeyTransparencyErrorDialogActionType = ReadonlyDeep<{
+  type: typeof SHOW_KEY_TRANSPARENCY_ERROR_DIALOG;
+}>;
+
+type HideKeyTransparencyOnboardingDialogActionType = ReadonlyDeep<{
+  type: typeof HIDE_KEY_TRANSPARENCY_ONBOARDING_DIALOG;
+}>;
+
+type ShowKeyTransparencyOnboardingDialogActionType = ReadonlyDeep<{
+  type: typeof SHOW_KEY_TRANSPARENCY_ONBOARDING_DIALOG;
+}>;
+
 type HideUserNotFoundModalActionType = ReadonlyDeep<{
   type: typeof HIDE_SERVICE_ID_NOT_FOUND_MODAL;
 }>;
@@ -297,6 +361,11 @@ export type ShowUserNotFoundModalActionType = ReadonlyDeep<{
 type ToggleDeleteMessagesModalActionType = ReadonlyDeep<{
   type: typeof TOGGLE_DELETE_MESSAGES_MODAL;
   payload: DeleteMessagesPropsType | undefined;
+}>;
+
+export type ToggleDiscardDraftDialogActionType = ReadonlyDeep<{
+  type: typeof TOGGLE_DISCARD_DRAFT_DIALOG;
+  payload: DiscardDraftDialogPropsType | null;
 }>;
 
 type ToggleDraftGifMessageSendModalActionType = ReadonlyDeep<{
@@ -362,7 +431,7 @@ export type HideCallQualitySurveyActionType = ReadonlyDeep<{
 
 type ToggleAboutContactModalActionType = ReadonlyDeep<{
   type: typeof TOGGLE_ABOUT_MODAL;
-  payload: string | undefined;
+  payload: ContactModalStateType | null;
 }>;
 
 type ToggleSignalConnectionsModalActionType = ReadonlyDeep<{
@@ -421,11 +490,7 @@ type CloseErrorModalActionType = ReadonlyDeep<{
 
 export type ShowErrorModalActionType = ReadonlyDeep<{
   type: typeof SHOW_ERROR_MODAL;
-  payload: {
-    buttonVariant?: ButtonVariant;
-    description?: string;
-    title?: string | null;
-  };
+  payload: ErrorModalDataProps;
 }>;
 
 type CloseDebugLogErrorModalActionType = ReadonlyDeep<{
@@ -448,6 +513,7 @@ type ShowMediaPermissionsModalActionType = ReadonlyDeep<{
   payload: {
     mediaType: 'camera' | 'microphone';
     requestor: 'call' | 'voiceNote';
+    osName: 'macos' | 'windows';
     abortController: AbortController;
   };
 }>;
@@ -476,6 +542,11 @@ type ToggleEditNicknameAndNoteModalActionType = ReadonlyDeep<{
   payload: EditNicknameAndNoteModalPropsType | null;
 }>;
 
+type ToggleGroupMemberLabelInfoModalActionType = ReadonlyDeep<{
+  type: typeof TOGGLE_GROUP_MEMBER_LABEL_INFO_MODAL;
+  payload: GroupMemberLabelInfoPropsType | undefined;
+}>;
+
 type ToggleMessageRequestActionsConfirmationActionType = ReadonlyDeep<{
   type: typeof TOGGLE_MESSAGE_REQUEST_ACTIONS_CONFIRMATION;
   payload: MessageRequestActionsConfirmationPropsType | null;
@@ -500,6 +571,41 @@ type CloseEditHistoryModalActionType = ReadonlyDeep<{
   type: typeof CLOSE_EDIT_HISTORY_MODAL;
 }>;
 
+type TogglePinMessageDialogActionType = ReadonlyDeep<{
+  type: typeof TOGGLE_PIN_MESSAGE_DIALOG;
+  payload: PinMessageDialogData | null;
+}>;
+
+type HidePinChangeModalActionType = ReadonlyDeep<{
+  type: typeof HIDE_PIN_CHANGE_MODAL;
+}>;
+
+type ShowPinChangeModalActionType = ReadonlyDeep<{
+  type: typeof SHOW_PIN_CHANGE_MODAL;
+}>;
+
+// Not to be confused with pinned messages
+type TogglePinReminderActionType = ReadonlyDeep<{
+  type: typeof TOGGLE_PIN_REMINDER;
+  payload: PinReminderState;
+}>;
+
+export type ShowTerminateGroupFailedModalActionType = ReadonlyDeep<{
+  type: typeof SHOW_TERMINATE_GROUP_FAILED_MODAL;
+  payload: {
+    conversationId: string;
+  };
+}>;
+
+type HideTerminateGroupFailedModalActionType = ReadonlyDeep<{
+  type: typeof HIDE_TERMINATE_GROUP_FAILED_MODAL;
+}>;
+
+type ToggleGroupV2JoinDialogActionType = ReadonlyDeep<{
+  type: typeof TOGGLE_GROUP_V2_JOIN_DIALOG;
+  payload: boolean;
+}>;
+
 export type GlobalModalsActionType = ReadonlyDeep<
   | CloseEditHistoryModalActionType
   | CloseDebugLogErrorModalActionType
@@ -512,15 +618,18 @@ export type GlobalModalsActionType = ReadonlyDeep<
   | HideCallQualitySurveyActionType
   | HideContactModalActionType
   | HideCriticalIdlePrimaryDeviceModalActionType
+  | HideKeyTransparencyErrorDialogActionType
+  | HideKeyTransparencyOnboardingDialogActionType
   | HideLowDiskSpaceBackupImportModalActionType
+  | HidePinChangeModalActionType
   | HideSendAnywayDialogActiontype
   | HideStoriesSettingsActionType
   | HideTapToViewNotAvailableModalActionType
+  | HideTerminateGroupFailedModalActionType
   | HideUserNotFoundModalActionType
   | HideWhatsNewModalActionType
   | MessageChangedActionType
   | MessageDeletedActionType
-  | MessageExpiredActionType
   | ShowBackfillFailureModalActionType
   | ShowCallQualitySurveyActionType
   | ShowCriticalIdlePrimaryDeviceModalActionType
@@ -528,13 +637,17 @@ export type GlobalModalsActionType = ReadonlyDeep<
   | ShowDebugLogErrorModalActionType
   | ShowEditHistoryModalActionType
   | ShowErrorModalActionType
+  | ShowKeyTransparencyErrorDialogActionType
+  | ShowKeyTransparencyOnboardingDialogActionType
   | ShowLowDiskSpaceBackupImportModalActionType
   | ShowMediaPermissionsModalActionType
+  | ShowPinChangeModalActionType
   | ShowSendAnywayDialogActionType
   | ShowShortcutGuideModalActionType
   | ShowStickerPackPreviewActionType
   | ShowStoriesSettingsActionType
   | ShowTapToViewNotAvailableModalActionType
+  | ShowTerminateGroupFailedModalActionType
   | ShowUserNotFoundModalActionType
   | ShowWhatsNewModalActionType
   | StartMigrationToGV2ActionType
@@ -546,15 +659,20 @@ export type GlobalModalsActionType = ReadonlyDeep<
   | ToggleConfirmationModalActionType
   | ToggleConfirmLeaveCallModalActionType
   | ToggleDeleteMessagesModalActionType
+  | ToggleDiscardDraftDialogActionType
   | ToggleDraftGifMessageSendModalActionType
   | ToggleEditNicknameAndNoteModalActionType
   | ToggleForwardMessagesModalActionType
+  | ToggleGroupMemberLabelInfoModalActionType
+  | ToggleGroupV2JoinDialogActionType
   | ToggleMessageRequestActionsConfirmationActionType
   | ToggleNotePreviewModalActionType
+  | TogglePinReminderActionType
   | ToggleProfileNameWarningModalActionType
   | ToggleSafetyNumberModalActionType
   | ToggleSignalConnectionsModalActionType
   | ToggleUsernameOnboardingActionType
+  | TogglePinMessageDialogActionType
 >;
 
 // Action Creators
@@ -568,16 +686,22 @@ export const actions = {
   closeStickerPackPreview,
   closeMediaPermissionsModal,
   ensureSystemMediaPermissions,
+  finishKeyTransparencyOnboarding,
   hideBackfillFailureModal,
   hideBlockingSafetyNumberChangeDialog,
   hideCallQualitySurvey,
   hideContactModal,
   hideCriticalIdlePrimaryDeviceModal,
+  hideKeyTransparencyErrorDialog,
+  hideKeyTransparencyOnboardingDialog,
   hideLowDiskSpaceBackupImportModal,
+  hidePinChangeModal,
   hideStoriesSettings,
   hideTapToViewNotAvailableModal,
+  hideTerminateGroupFailedModal,
   hideUserNotFoundModal,
   hideWhatsNewModal,
+  maybeShowPinReminder,
   showBackfillFailureModal,
   showBlockingSafetyNumberChangeDialog,
   showCallQualitySurvey,
@@ -587,14 +711,19 @@ export const actions = {
   showEditHistoryModal,
   showErrorModal,
   showGV2MigrationDialog,
+  showKeyTransparencyErrorDialog,
+  showKeyTransparencyOnboardingDialog,
   showLowDiskSpaceBackupImportModal,
+  showPinChangeModal,
   showShareCallLinkViaSignal,
   showShortcutGuideModal,
   showStickerPackPreview,
   showStoriesSettings,
   showTapToViewNotAvailableModal,
+  showTerminateGroupFailedModal,
   showUserNotFoundModal,
   showWhatsNewModal,
+  submitPinChangeModal,
   toggleAboutContactModal,
   toggleAddUserToAnotherGroupModal,
   toggleCallLinkAddNameModal,
@@ -603,15 +732,21 @@ export const actions = {
   toggleConfirmationModal,
   toggleConfirmLeaveCallModal,
   toggleDeleteMessagesModal,
+  toggleDiscardDraftDialog,
   toggleDraftGifMessageSendModal,
   toggleEditNicknameAndNoteModal,
   toggleForwardMessagesModal,
+  toggleGroupMemberLabelInfoModal,
+  toggleGroupV2JoinDialog,
   toggleMessageRequestActionsConfirmation,
   toggleNotePreviewModal,
+  togglePinReminder,
   toggleProfileNameWarningModal,
   toggleSafetyNumberModal,
   toggleSignalConnectionsModal,
   toggleUsernameOnboarding,
+  showPinMessageDialog,
+  hidePinMessageDialog,
 };
 
 export const useGlobalModalActions = (): BoundActionCreatorsMapObject<
@@ -625,7 +760,7 @@ function hideTapToViewNotAvailableModal(): HideTapToViewNotAvailableModalActionT
 }
 
 function showTapToViewNotAvailableModal(
-  payload: TapToViewNotAvailablePropsType
+  payload: TapToViewNotAvailableModalData
 ): ShowTapToViewNotAvailableModalActionType {
   return {
     type: SHOW_TAP_TO_VIEW_NOT_AVAILABLE_MODAL,
@@ -634,7 +769,7 @@ function showTapToViewNotAvailableModal(
 }
 
 function showBackfillFailureModal(
-  payload: BackfillFailureModalPropsType
+  payload: BackfillFailureModalKind
 ): ShowBackfillFailureModalActionType {
   return {
     type: SHOW_BACKFILL_FAILURE_MODAL,
@@ -657,9 +792,11 @@ function showCallQualitySurvey(
   };
 }
 
-function hideCallQualitySurvey(): HideCallQualitySurveyActionType {
-  return {
-    type: HIDE_CALL_QUALITY_SURVEY,
+export function hideCallQualitySurvey(): SyncStateThunk<HideCallQualitySurveyActionType> {
+  return dispatch => {
+    window.IPC.closeDebugLog();
+    window.IPC.closeCallDiagnostic();
+    dispatch({ type: HIDE_CALL_QUALITY_SURVEY });
   };
 }
 
@@ -669,13 +806,19 @@ function hideContactModal(): HideContactModalActionType {
   };
 }
 
-function showContactModal(
-  contactId: string,
-  conversationId?: string
-): ShowContactModalActionType {
+function showContactModal({
+  activeCallDemuxId,
+  contactId,
+  conversationId,
+}: {
+  contactId: string;
+  conversationId?: string;
+  activeCallDemuxId?: number;
+}): ShowContactModalActionType {
   return {
     type: SHOW_CONTACT_MODAL,
     payload: {
+      activeCallDemuxId,
       contactId,
       conversationId,
     },
@@ -691,6 +834,30 @@ function hideWhatsNewModal(): HideWhatsNewModalActionType {
 function showWhatsNewModal(): ShowWhatsNewModalActionType {
   return {
     type: SHOW_WHATS_NEW_MODAL,
+  };
+}
+
+function hideKeyTransparencyErrorDialog(): HideKeyTransparencyErrorDialogActionType {
+  return {
+    type: HIDE_KEY_TRANSPARENCY_ERROR_DIALOG,
+  };
+}
+
+function showKeyTransparencyErrorDialog(): ShowKeyTransparencyErrorDialogActionType {
+  return {
+    type: SHOW_KEY_TRANSPARENCY_ERROR_DIALOG,
+  };
+}
+
+function hideKeyTransparencyOnboardingDialog(): HideKeyTransparencyOnboardingDialogActionType {
+  return {
+    type: HIDE_KEY_TRANSPARENCY_ONBOARDING_DIALOG,
+  };
+}
+
+function showKeyTransparencyOnboardingDialog(): ShowKeyTransparencyOnboardingDialogActionType {
+  return {
+    type: SHOW_KEY_TRANSPARENCY_ONBOARDING_DIALOG,
   };
 }
 
@@ -719,7 +886,7 @@ function showStoriesSettings(): ShowStoriesSettingsActionType {
 
 function showGV2MigrationDialog(
   conversationId: string
-): ThunkAction<void, RootStateType, unknown, StartMigrationToGV2ActionType> {
+): AsyncStateThunk<StartMigrationToGV2ActionType> {
   return async dispatch => {
     const conversation = window.ConversationController.get(conversationId);
     if (!conversation) {
@@ -777,6 +944,15 @@ function toggleDeleteMessagesModal(
   };
 }
 
+function toggleDiscardDraftDialog(
+  props: DiscardDraftDialogPropsType | null
+): ToggleDiscardDraftDialogActionType {
+  return {
+    type: TOGGLE_DISCARD_DRAFT_DIALOG,
+    payload: props,
+  };
+}
+
 function toggleDraftGifMessageSendModal(
   props: SmartDraftGifMessageSendModalProps | null
 ): ToggleDraftGifMessageSendModalActionType {
@@ -807,7 +983,9 @@ export type ForwardMessagesPayload = ReadonlyDeep<
       messageIds: ReadonlyArray<string>;
     }
   | {
-      type: ForwardMessagesModalType.ShareCallLink;
+      type:
+        | ForwardMessagesModalType.ForwardAttachment
+        | ForwardMessagesModalType.ShareCallLink;
       draft: MessageForwardDraft;
     }
 >;
@@ -815,12 +993,7 @@ export type ForwardMessagesPayload = ReadonlyDeep<
 function toggleForwardMessagesModal(
   payload: ForwardMessagesPayload | null,
   onForward?: () => void
-): ThunkAction<
-  void,
-  RootStateType,
-  unknown,
-  ToggleForwardMessagesModalActionType
-> {
+): AsyncStateThunk<ToggleForwardMessagesModalActionType> {
   return async (dispatch, getState) => {
     if (payload == null) {
       dispatch({
@@ -831,6 +1004,7 @@ function toggleForwardMessagesModal(
     }
 
     let messageDrafts: ReadonlyArray<MessageForwardDraft>;
+    const hasMediaBackups = getHasMediaBackups(getState());
 
     if (payload.type === ForwardMessagesModalType.Forward) {
       messageDrafts = await Promise.all(
@@ -847,14 +1021,15 @@ function toggleForwardMessagesModal(
             !attachments.every(
               attachment =>
                 isDownloaded(attachment) ||
-                isPermanentlyUndownloadable(
+                !isDownloadableOrBackfillable({
                   attachment,
-                  'attachment',
-                  message.attributes
-                )
+                  attachmentType: 'attachment',
+                  isStory: message.attributes.type === 'story',
+                  hasMediaBackups,
+                })
             )
           ) {
-            dispatch(
+            void dispatch(
               conversationsActions.kickOffAttachmentDownload({ messageId })
             );
           }
@@ -867,13 +1042,13 @@ function toggleForwardMessagesModal(
           const messageDraft = toMessageForwardDraft(
             {
               ...messageProps,
-              attachments: (messageProps.attachments ?? []).filter(
-                attachment =>
-                  !isPermanentlyUndownloadable(
-                    attachment,
-                    'attachment',
-                    message.attributes
-                  )
+              attachments: (messageProps.attachments ?? []).filter(attachment =>
+                isDownloadableOrBackfillable({
+                  attachment,
+                  attachmentType: 'attachment',
+                  isStory: message.attributes.type === 'story',
+                  hasMediaBackups,
+                })
               ),
             },
             conversationSelector
@@ -882,10 +1057,13 @@ function toggleForwardMessagesModal(
           return messageDraft;
         })
       );
-    } else if (payload.type === ForwardMessagesModalType.ShareCallLink) {
+    } else if (
+      payload.type === ForwardMessagesModalType.ForwardAttachment ||
+      payload.type === ForwardMessagesModalType.ShareCallLink
+    ) {
       messageDrafts = [payload.draft];
     } else {
-      throw missingCaseError(payload);
+      throw missingCaseError(payload.type);
     }
 
     dispatch({
@@ -898,20 +1076,14 @@ function toggleForwardMessagesModal(
 function showShareCallLinkViaSignal(
   callLink: CallLinkType,
   i18n: LocalizerType
-): ThunkAction<
-  void,
-  RootStateType,
-  unknown,
-  ToggleForwardMessagesModalActionType
-> {
+): SyncStateThunk<ToggleForwardMessagesModalActionType> {
   return dispatch => {
     const url = linkCallRoute
       .toWebUrl({
         key: callLink.rootKey,
-        epoch: callLink.epoch,
       })
       .toString();
-    dispatch(
+    void dispatch(
       toggleForwardMessagesModal({
         type: ForwardMessagesModalType.ShareCallLink,
         draft: {
@@ -965,10 +1137,22 @@ function toggleProfileNameWarningModal(
 
 function toggleSafetyNumberModal(
   safetyNumberModalContactId?: string
-): ToggleSafetyNumberModalActionType {
-  return {
-    type: TOGGLE_SAFETY_NUMBER_MODAL,
-    payload: safetyNumberModalContactId,
+): SyncStateThunk<
+  | ShowKeyTransparencyOnboardingDialogActionType
+  | ToggleSafetyNumberModalActionType
+> {
+  return dispatch => {
+    if (
+      isKeyTransparencyAvailable() &&
+      safetyNumberModalContactId != null &&
+      !itemStorage.get('hasSeenKeyTransparencyOnboarding')
+    ) {
+      dispatch(showKeyTransparencyOnboardingDialog());
+    }
+    dispatch({
+      type: TOGGLE_SAFETY_NUMBER_MODAL,
+      payload: safetyNumberModalContactId,
+    });
   };
 }
 
@@ -1009,11 +1193,11 @@ function toggleCallLinkPendingParticipantModal(
 }
 
 function toggleAboutContactModal(
-  contactId?: string
+  payload: ContactModalStateType | null
 ): ToggleAboutContactModalActionType {
   return {
     type: TOGGLE_ABOUT_MODAL,
-    payload: contactId,
+    payload,
   };
 }
 
@@ -1032,6 +1216,66 @@ function toggleConfirmationModal(
   };
 }
 
+function hidePinChangeModal(): HidePinChangeModalActionType {
+  return {
+    type: HIDE_PIN_CHANGE_MODAL,
+  };
+}
+
+function showPinChangeModal(): ShowPinChangeModalActionType {
+  return {
+    type: SHOW_PIN_CHANGE_MODAL,
+  };
+}
+
+function submitPinChangeModal(
+  pin: string
+): AsyncStateThunk<HidePinChangeModalActionType | ToastActionType> {
+  return async dispatch => {
+    try {
+      await itemStorage.put('svrPin', pin);
+      await registrationJobQueue.add({
+        type: 'StoreSVR',
+        id: generateUuid(),
+        reason: 'submitPinChangeModal',
+      });
+      drop(pinReminderService.resetPinReminderTimes());
+
+      dispatch(showToast({ toastType: ToastType.PinChangeCompleted }));
+    } catch (error) {
+      log.error(`submitPinChangeModal: error changing PIN`, toLogFormat(error));
+    }
+
+    dispatch({
+      type: HIDE_PIN_CHANGE_MODAL,
+    });
+  };
+}
+
+function maybeShowPinReminder(): AsyncStateThunk<TogglePinReminderActionType> {
+  return async (dispatch, getState) => {
+    // Ignore if pin reminder megaphone or dialog is visible
+    const existingState = getState().globalModals.pinReminderState;
+    if (existingState !== PinReminderState.None) {
+      return;
+    }
+
+    dispatch({
+      type: TOGGLE_PIN_REMINDER,
+      payload: PinReminderState.Megaphone,
+    });
+  };
+}
+
+function togglePinReminder(
+  payload: PinReminderState
+): TogglePinReminderActionType {
+  return {
+    type: TOGGLE_PIN_REMINDER,
+    payload,
+  };
+}
+
 function toggleUsernameOnboarding(): ToggleUsernameOnboardingActionType {
   return { type: TOGGLE_USERNAME_ONBOARDING };
 }
@@ -1040,7 +1284,7 @@ function showBlockingSafetyNumberChangeDialog(
   untrustedByConversation: RecipientsByConversation,
   explodedPromise: ExplodePromiseResultType<boolean>,
   source?: SafetyNumberChangeSource
-): ThunkAction<void, RootStateType, unknown, ShowSendAnywayDialogActionType> {
+): SyncStateThunk<ShowSendAnywayDialogActionType> {
   const promiseUuid = SingleServePromise.set<boolean>(explodedPromise);
 
   return dispatch => {
@@ -1061,12 +1305,7 @@ function hideBlockingSafetyNumberChangeDialog(): HideSendAnywayDialogActiontype 
   };
 }
 
-function closeStickerPackPreview(): ThunkAction<
-  void,
-  RootStateType,
-  unknown,
-  CloseStickerPackPreviewActionType
-> {
+function closeStickerPackPreview(): AsyncStateThunk<CloseStickerPackPreviewActionType> {
   return async (dispatch, getState) => {
     const packId = getState().globalModals.stickerPackPreviewId;
 
@@ -1100,22 +1339,12 @@ function closeErrorModal(): CloseErrorModalActionType {
   };
 }
 
-function showErrorModal({
-  buttonVariant,
-  description,
-  title,
-}: {
-  buttonVariant?: ButtonVariant;
-  description?: string;
-  title?: string;
-}): ShowErrorModalActionType {
+function showErrorModal(
+  payload: ErrorModalDataProps
+): ShowErrorModalActionType {
   return {
     type: SHOW_ERROR_MODAL,
-    payload: {
-      buttonVariant,
-      description,
-      title,
-    },
+    payload,
   };
 }
 
@@ -1146,18 +1375,15 @@ function closeMediaPermissionsModal(): CloseMediaPermissionsModalActionType {
 
 const MEDIA_PERMISSIONS_POLL_INTERVAL = SECOND;
 
-export function ensureSystemMediaPermissions(
+function ensureSystemMediaPermissions(
   mediaType: 'camera' | 'microphone',
   requestor: 'call' | 'voiceNote'
-): ThunkAction<
-  void,
-  RootStateType,
-  unknown,
+): AsyncStateThunk<
   ShowMediaPermissionsModalActionType | CloseMediaPermissionsModalActionType
 > {
   return async dispatch => {
-    // Only macOS supported at the moment
-    if (!OS.isMacOS()) {
+    // getMediaAccessStatus is only implemented on macOS and Windows
+    if (!OS.isMacOS() && !OS.isWindows()) {
       return;
     }
 
@@ -1172,15 +1398,20 @@ export function ensureSystemMediaPermissions(
     const abortController = new AbortController();
     dispatch({
       type: SHOW_MEDIA_PERMISSIONS_MODAL,
-      payload: { mediaType, requestor, abortController },
+      payload: {
+        mediaType,
+        requestor,
+        osName: OS.isWindows() ? 'windows' : 'macos',
+        abortController,
+      },
     });
 
     const { signal } = abortController;
     while (!signal.aborted) {
-      // eslint-disable-next-line no-await-in-loop
+      // oxlint-disable-next-line no-await-in-loop
       await sleep(MEDIA_PERMISSIONS_POLL_INTERVAL, signal);
 
-      // eslint-disable-next-line no-await-in-loop
+      // oxlint-disable-next-line no-await-in-loop
       const updatedStatus = await window.IPC.getMediaAccessStatus(mediaType);
       if (signal.aborted) {
         throw new Error('ensureSystemMediaPermissions: modal dismissed');
@@ -1195,18 +1426,20 @@ export function ensureSystemMediaPermissions(
   };
 }
 
+function finishKeyTransparencyOnboarding(): AsyncStateThunk<HideKeyTransparencyOnboardingDialogActionType> {
+  return async dispatch => {
+    await itemStorage.put('hasSeenKeyTransparencyOnboarding', true);
+    dispatch(hideKeyTransparencyOnboardingDialog());
+  };
+}
+
 function showCriticalIdlePrimaryDeviceModal(): ShowCriticalIdlePrimaryDeviceModalActionType {
   return {
     type: SHOW_CRITICAL_IDLE_PRIMARY_DEVICE_MODAL,
   };
 }
 
-function hideCriticalIdlePrimaryDeviceModal(): ThunkAction<
-  void,
-  RootStateType,
-  unknown,
-  HideCriticalIdlePrimaryDeviceModalActionType
-> {
+function hideCriticalIdlePrimaryDeviceModal(): AsyncStateThunk<HideCriticalIdlePrimaryDeviceModalActionType> {
   return async dispatch => {
     await onCriticalIdlePrimaryDeviceModalDismissed();
     dispatch({
@@ -1232,11 +1465,49 @@ function hideLowDiskSpaceBackupImportModal(): HideLowDiskSpaceBackupImportModalA
   };
 }
 
+function showTerminateGroupFailedModal(
+  conversationId: string
+): ShowTerminateGroupFailedModalActionType {
+  return {
+    type: SHOW_TERMINATE_GROUP_FAILED_MODAL,
+    payload: {
+      conversationId,
+    },
+  };
+}
+
+function hideTerminateGroupFailedModal(): HideTerminateGroupFailedModalActionType {
+  return {
+    type: HIDE_TERMINATE_GROUP_FAILED_MODAL,
+  };
+}
+
+function toggleGroupV2JoinDialog(
+  open: boolean
+): ToggleGroupV2JoinDialogActionType {
+  return {
+    type: TOGGLE_GROUP_V2_JOIN_DIALOG,
+    payload: open,
+  };
+}
+
 function toggleEditNicknameAndNoteModal(
   payload: EditNicknameAndNoteModalPropsType | null
 ): ToggleEditNicknameAndNoteModalActionType {
   return {
     type: TOGGLE_EDIT_NICKNAME_AND_NOTE_MODAL,
+    payload,
+  };
+}
+
+export type ToggleGroupMemberLabelInfoModalType = ReadonlyDeep<
+  ActionCreator<typeof toggleGroupMemberLabelInfoModal>
+>;
+function toggleGroupMemberLabelInfoModal(
+  payload: GroupMemberLabelInfoPropsType | undefined
+): ToggleGroupMemberLabelInfoModalActionType {
+  return {
+    type: TOGGLE_GROUP_MEMBER_LABEL_INFO_MODAL,
     payload,
   };
 }
@@ -1287,7 +1558,7 @@ function copyOverMessageAttributesIntoEditHistory(
 
 function showEditHistoryModal(
   messageId: string
-): ThunkAction<void, RootStateType, unknown, ShowEditHistoryModalActionType> {
+): AsyncStateThunk<ShowEditHistoryModalActionType> {
   return async dispatch => {
     const message = await getMessageById(messageId);
     if (!message) {
@@ -1322,6 +1593,7 @@ function copyOverMessageAttributesIntoForwardMessages(
   messageDrafts: ReadonlyArray<MessageForwardDraft>,
   attributes: ReadonlyDeep<ReadonlyMessageAttributesType>
 ): ReadonlyArray<MessageForwardDraft> {
+  const hasMediaBackups = backupsService.hasMediaBackups();
   return messageDrafts.map(messageDraft => {
     if (messageDraft.originalMessageId !== attributes.id) {
       return messageDraft;
@@ -1329,17 +1601,44 @@ function copyOverMessageAttributesIntoForwardMessages(
     return {
       ...messageDraft,
       attachments: attributes.attachments?.map(attachment =>
-        getPropsForAttachment(attachment, 'attachment', attributes)
+        getPropsForAttachment(attachment, 'attachment', attributes, {
+          hasMediaBackups,
+        })
       ),
     };
   });
+}
+
+function showPinMessageDialog(
+  messageId: string,
+  isPinningDisappearingMessage: boolean
+): AsyncStateThunk<TogglePinMessageDialogActionType> {
+  return async (dispatch, getState) => {
+    const hasMaxPinnedMessages = getHasMaxPinnedMessages(getState());
+    dispatch({
+      type: TOGGLE_PIN_MESSAGE_DIALOG,
+      payload: {
+        messageId,
+        hasMaxPinnedMessages,
+        isPinningDisappearingMessage,
+      },
+    });
+  };
+}
+
+function hidePinMessageDialog(): TogglePinMessageDialogActionType {
+  return {
+    type: TOGGLE_PIN_MESSAGE_DIALOG,
+    payload: null,
+  };
 }
 
 // Reducer
 
 export function getEmptyState(): GlobalModalsStateType {
   return {
-    backfillFailureModalProps: undefined,
+    aboutContactModalState: null,
+    backfillFailureModalKind: null,
     hasConfirmationModal: false,
     callLinkAddNameModalRoomId: null,
     callLinkEditModalRoomId: null,
@@ -1347,19 +1646,28 @@ export function getEmptyState(): GlobalModalsStateType {
     callQualitySurveyProps: null,
     confirmLeaveCallModalState: null,
     criticalIdlePrimaryDeviceModal: false,
+    discardDraftDialogProps: null,
     draftGifMessageSendModalProps: null,
     editNicknameAndNoteModalProps: null,
+    errorModalProps: null,
+    isPinChangeModalVisible: false,
     isProfileNameWarningModalVisible: false,
     profileNameWarningModalConversationType: undefined,
     isShortcutGuideModalVisible: false,
     isSignalConnectionsVisible: false,
     isStoriesSettingsVisible: false,
     isWhatsNewVisible: false,
+    isKeyTransparencyErrorVisible: false,
+    isKeyTransparencyOnboardingVisible: false,
     lowDiskSpaceBackupImportModal: null,
+    pinReminderState: PinReminderState.None,
     usernameOnboardingState: UsernameOnboardingState.NeverShown,
     messageRequestActionsConfirmationProps: null,
-    tapToViewNotAvailableModalProps: undefined,
+    tapToViewNotAvailableModalData: null,
     notePreviewModalProps: null,
+    pinMessageDialogData: null,
+    terminateGroupFailedModal: null,
+    groupV2JoinDialogOpen: false,
   };
 }
 
@@ -1370,7 +1678,7 @@ export function reducer(
   if (action.type === TOGGLE_ABOUT_MODAL) {
     return {
       ...state,
-      aboutContactModalContactId: action.payload,
+      aboutContactModalState: action.payload,
     };
   }
 
@@ -1427,6 +1735,34 @@ export function reducer(
     };
   }
 
+  if (action.type === SHOW_KEY_TRANSPARENCY_ERROR_DIALOG) {
+    return {
+      ...state,
+      isKeyTransparencyErrorVisible: true,
+    };
+  }
+
+  if (action.type === HIDE_KEY_TRANSPARENCY_ERROR_DIALOG) {
+    return {
+      ...state,
+      isKeyTransparencyErrorVisible: false,
+    };
+  }
+
+  if (action.type === SHOW_KEY_TRANSPARENCY_ONBOARDING_DIALOG) {
+    return {
+      ...state,
+      isKeyTransparencyOnboardingVisible: true,
+    };
+  }
+
+  if (action.type === HIDE_KEY_TRANSPARENCY_ONBOARDING_DIALOG) {
+    return {
+      ...state,
+      isKeyTransparencyOnboardingVisible: false,
+    };
+  }
+
   if (action.type === HIDE_SERVICE_ID_NOT_FOUND_MODAL) {
     return {
       ...state,
@@ -1446,28 +1782,28 @@ export function reducer(
   if (action.type === HIDE_TAP_TO_VIEW_NOT_AVAILABLE_MODAL) {
     return {
       ...state,
-      tapToViewNotAvailableModalProps: undefined,
+      tapToViewNotAvailableModalData: null,
     };
   }
 
   if (action.type === SHOW_TAP_TO_VIEW_NOT_AVAILABLE_MODAL) {
     return {
       ...state,
-      tapToViewNotAvailableModalProps: action.payload,
+      tapToViewNotAvailableModalData: action.payload,
     };
   }
 
   if (action.type === SHOW_BACKFILL_FAILURE_MODAL) {
     return {
       ...state,
-      backfillFailureModalProps: action.payload,
+      backfillFailureModalKind: action.payload,
     };
   }
 
   if (action.type === HIDE_BACKFILL_FAILURE_MODAL) {
     return {
       ...state,
-      backfillFailureModalProps: undefined,
+      backfillFailureModalKind: null,
     };
   }
 
@@ -1476,7 +1812,7 @@ export function reducer(
     if (action.payload.contactId === ourId) {
       return {
         ...state,
-        aboutContactModalContactId: ourId,
+        aboutContactModalState: action.payload,
       };
     }
 
@@ -1535,6 +1871,13 @@ export function reducer(
     };
   }
 
+  if (action.type === TOGGLE_DISCARD_DRAFT_DIALOG) {
+    return {
+      ...state,
+      discardDraftDialogProps: action.payload,
+    };
+  }
+
   if (action.type === TOGGLE_DRAFT_GIF_MESSAGE_SEND_MODAL) {
     return {
       ...state,
@@ -1560,6 +1903,27 @@ export function reducer(
     return {
       ...state,
       isStoriesSettingsVisible: true,
+    };
+  }
+
+  if (action.type === HIDE_PIN_CHANGE_MODAL) {
+    return {
+      ...state,
+      isPinChangeModalVisible: false,
+    };
+  }
+
+  if (action.type === SHOW_PIN_CHANGE_MODAL) {
+    return {
+      ...state,
+      isPinChangeModalVisible: true,
+    };
+  }
+
+  if (action.type === TOGGLE_PIN_REMINDER) {
+    return {
+      ...state,
+      pinReminderState: action.payload,
     };
   }
 
@@ -1623,7 +1987,7 @@ export function reducer(
   if (action.type === CLOSE_ERROR_MODAL) {
     return {
       ...state,
-      errorModalProps: undefined,
+      errorModalProps: null,
     };
   }
 
@@ -1652,6 +2016,13 @@ export function reducer(
     return {
       ...state,
       editNicknameAndNoteModalProps: action.payload,
+    };
+  }
+
+  if (action.type === TOGGLE_GROUP_MEMBER_LABEL_INFO_MODAL) {
+    return {
+      ...state,
+      groupMemberLabelInfoModalState: action.payload,
     };
   }
 
@@ -1714,12 +2085,8 @@ export function reducer(
   }
 
   if (state.editHistoryMessages != null) {
-    if (
-      action.type === MESSAGE_CHANGED ||
-      action.type === MESSAGE_DELETED ||
-      action.type === MESSAGE_EXPIRED
-    ) {
-      if (action.type === MESSAGE_DELETED || action.type === MESSAGE_EXPIRED) {
+    if (action.type === MESSAGE_CHANGED || action.type === MESSAGE_DELETED) {
+      if (action.type === MESSAGE_DELETED) {
         const hasMessageId = state.editHistoryMessages.some(
           edit => edit.id === action.payload.id
         );
@@ -1802,6 +2169,34 @@ export function reducer(
     return {
       ...state,
       lowDiskSpaceBackupImportModal: null,
+    };
+  }
+
+  if (action.type === SHOW_TERMINATE_GROUP_FAILED_MODAL) {
+    return {
+      ...state,
+      terminateGroupFailedModal: action.payload,
+    };
+  }
+
+  if (action.type === HIDE_TERMINATE_GROUP_FAILED_MODAL) {
+    return {
+      ...state,
+      terminateGroupFailedModal: null,
+    };
+  }
+
+  if (action.type === TOGGLE_GROUP_V2_JOIN_DIALOG) {
+    return {
+      ...state,
+      groupV2JoinDialogOpen: action.payload,
+    };
+  }
+
+  if (action.type === TOGGLE_PIN_MESSAGE_DIALOG) {
+    return {
+      ...state,
+      pinMessageDialogData: action.payload,
     };
   }
 

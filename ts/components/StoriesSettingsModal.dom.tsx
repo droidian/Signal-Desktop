@@ -1,52 +1,46 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { ReactNode } from 'react';
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import type { ReactNode, JSX } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import lodash from 'lodash';
 
-import type { ConversationType } from '../state/ducks/conversations.preload.js';
-import type { ConversationWithStoriesType } from '../state/selectors/conversations.dom.js';
-import type { LocalizerType, ThemeType } from '../types/Util.std.js';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.js';
-import type { Row } from './ConversationList.dom.js';
-import type { StoryDistributionListWithMembersDataType } from '../types/Stories.std.js';
-import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.js';
-import type { ServiceIdString } from '../types/ServiceId.std.js';
-import type { RenderModalPage, ModalPropsType } from './Modal.dom.js';
-import { Avatar, AvatarSize } from './Avatar.dom.js';
-import { Button, ButtonVariant } from './Button.dom.js';
-import { Checkbox } from './Checkbox.dom.js';
-import { ConfirmationDialog } from './ConfirmationDialog.dom.js';
-import { ContactPills } from './ContactPills.dom.js';
-import { ContactPill } from './ContactPill.dom.js';
-import { ConversationList, RowType } from './ConversationList.dom.js';
-import { Input } from './Input.dom.js';
-import { I18n } from './I18n.dom.js';
+import type { ConversationType } from '../state/ducks/conversations.preload.ts';
+import type { ConversationWithStoriesType } from '../state/selectors/conversations.dom.ts';
+import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { Row } from './ConversationList.dom.tsx';
+import type { StoryDistributionListWithMembersDataType } from '../types/Stories.std.ts';
+import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.ts';
+import type { ServiceIdString } from '../types/ServiceId.std.ts';
+import type { RenderModalPage, ModalPropsType } from './Modal.dom.tsx';
+import { Avatar, AvatarSize } from './Avatar.dom.tsx';
+import { Button, ButtonVariant } from './Button.dom.tsx';
+import { Checkbox } from './Checkbox.dom.tsx';
+import { ContactPills } from './ContactPills.dom.tsx';
+import { ContactPill } from './ContactPill.dom.tsx';
+import { ConversationList, RowType } from './ConversationList.dom.tsx';
+import { Input } from './Input.dom.tsx';
+import { I18n } from './I18n.dom.tsx';
 import {
   MY_STORY_ID,
   getStoryDistributionListName,
-} from '../types/Stories.std.js';
-import { PagedModal, ModalPage } from './Modal.dom.js';
-import { SearchInput } from './SearchInput.dom.js';
-import { StoryDistributionListName } from './StoryDistributionListName.dom.js';
-import { filterAndSortConversations } from '../util/filterAndSortConversations.std.js';
-import { isNotNil } from '../util/isNotNil.std.js';
+} from '../types/Stories.std.ts';
+import { PagedModal, ModalPage } from './Modal.dom.tsx';
+import { SearchInput } from './SearchInput.dom.tsx';
+import { StoryDistributionListName } from './StoryDistributionListName.dom.tsx';
+import { filterAndSortConversations } from '../util/filterAndSortConversations.std.ts';
+import { isNotNil } from '../util/isNotNil.std.ts';
 import {
   shouldNeverBeCalled,
   asyncShouldNeverBeCalled,
-} from '../util/shouldNeverBeCalled.std.js';
-import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.js';
-import { getGroupMemberships } from '../util/getGroupMemberships.dom.js';
-import { strictAssert } from '../util/assert.std.js';
-import { UserText } from './UserText.dom.js';
-import { SizeObserver } from '../hooks/useSizeObserver.dom.js';
+} from '../util/shouldNeverBeCalled.std.ts';
+import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
+import { getGroupMemberships } from '../util/getGroupMemberships.dom.ts';
+import { strictAssert } from '../util/assert.std.ts';
+import { UserText } from './UserText.dom.tsx';
+import { SizeObserver } from '../hooks/useSizeObserver.dom.tsx';
+import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
 
 const { noop } = lodash;
 
@@ -74,6 +68,7 @@ export type PropsType = {
     listId: string,
     allowsReplies: boolean
   ) => unknown;
+  onStoryViewReceiptsChange: (value: boolean) => unknown;
   onViewersUpdated: (
     listId: string,
     viewerServiceIds: Array<ServiceIdString>
@@ -107,11 +102,9 @@ function filterConversations(
   ).filter(conversation => conversation.serviceId);
 }
 
-const modalCommonProps: Pick<ModalPropsType, 'hasXButton' | 'moduleClassName'> =
-  {
-    hasXButton: true,
-    moduleClassName: 'StoriesSettingsModal__modal',
-  };
+const modalCommonProps: Pick<ModalPropsType, 'hasXButton'> = {
+  hasXButton: true,
+};
 
 export function getListViewers(
   list: StoryDistributionListWithMembersDataType,
@@ -149,7 +142,7 @@ type DistributionListItemProps = {
   distributionList: StoryDistributionListWithMembersDataType;
   me: ConversationType;
   signalConnections: Array<ConversationType>;
-  onSelectItemToEdit(id: StoryDistributionIdString): void;
+  onSelectItemToEdit: (id: StoryDistributionIdString) => void;
 };
 
 function DistributionListItem({
@@ -177,7 +170,6 @@ function DistributionListItem({
             color={me.color}
             conversationType={me.type}
             i18n={i18n}
-            sharedGroupNames={me.sharedGroupNames}
             size={AvatarSize.THIRTY_TWO}
             title={me.title}
           />
@@ -206,7 +198,7 @@ function DistributionListItem({
 type GroupStoryItemProps = {
   i18n: LocalizerType;
   groupStory: ConversationType;
-  onSelectGroupToView(id: string): void;
+  onSelectGroupToView: (id: string) => void;
 };
 
 function GroupStoryItem({
@@ -230,7 +222,6 @@ function GroupStoryItem({
           color={groupStory.color}
           conversationType={groupStory.type}
           i18n={i18n}
-          sharedGroupNames={[]}
           size={AvatarSize.THIRTY_TWO}
           title={groupStory.title}
         />
@@ -264,6 +255,7 @@ export function StoriesSettingsModal({
   onHideMyStoriesFrom,
   onRemoveMembers,
   onRepliesNReactionsChanged,
+  onStoryViewReceiptsChange,
   onViewersUpdated,
   setMyStoriesToAllSignalConnections,
   storyViewReceiptsEnabled,
@@ -272,11 +264,15 @@ export function StoriesSettingsModal({
   setStoriesDisabled,
   getConversationByServiceId,
 }: PropsType): JSX.Element {
-  const tryClose = useRef<() => void | undefined>();
+  const tryClose = useRef<(() => void) | null>(null);
   const [confirmDiscardModal, confirmDiscardIf] = useConfirmDiscard({
     i18n,
     name: 'StoriesSettingsModal',
     tryClose,
+    // @ts-expect-error ConfirmationDialog migration: Needs title
+    title: null,
+    // @ts-expect-error ConfirmationDialog migration: Needs description
+    description: null,
   });
 
   const [listToEditId, setListToEditId] = useState<string | undefined>(
@@ -303,6 +299,7 @@ export function StoriesSettingsModal({
   const onTryClose = useCallback(() => {
     confirmDiscardIf(selectedContacts.length > 0, hideStoriesSettings);
   }, [confirmDiscardIf, selectedContacts, hideStoriesSettings]);
+  // oxlint-disable-next-line react/refs
   tryClose.current = onTryClose;
 
   const resetChooseViewersScreen = useCallback(() => {
@@ -468,13 +465,14 @@ export function StoriesSettingsModal({
         <hr className="StoriesSettingsModal__divider" />
 
         <Checkbox
-          disabled
           checked={storyViewReceiptsEnabled}
-          description={i18n('icu:StoriesSettings__view-receipts--description')}
+          description={i18n(
+            'icu:StoriesSettings__view-receipts--new-description'
+          )}
           label={i18n('icu:StoriesSettings__view-receipts--label')}
-          moduleClassName="StoriesSettingsModal__checkbox"
+          className="StoriesSettingsModal__checkbox"
           name="view-receipts"
-          onChange={noop}
+          onChange={onStoryViewReceiptsChange}
         />
 
         <div className="StoriesSettingsModal__stories-off-container">
@@ -501,59 +499,63 @@ export function StoriesSettingsModal({
       {!confirmDiscardModal && (
         <PagedModal
           modalName="StoriesSettingsModal"
-          moduleClassName="StoriesSettingsModal"
+          className="StoriesSettingsModal"
           onClose={onTryClose}
         >
           {modal}
         </PagedModal>
       )}
-      {confirmDeleteList && (
-        <ConfirmationDialog
-          dialogName="StoriesSettings.deleteList"
-          actions={[
-            {
-              action: () => {
-                onDeleteList(confirmDeleteList.id);
-                setListToEditId(undefined);
-              },
-              style: 'negative',
-              text: i18n('icu:delete'),
-            },
-          ]}
-          i18n={i18n}
-          onClose={() => {
-            setConfirmDeleteList(undefined);
+
+      <AxoConfirmDialog.Root
+        open={confirmDeleteList != null}
+        onOpenChange={() => setConfirmDeleteList(undefined)}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:StoriesSettings__delete-list--confirm', {
+          name: confirmDeleteList?.name ?? '',
+        })}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={() => {
+            strictAssert(
+              confirmDeleteList != null,
+              'Missing confirmDeleteList'
+            );
+            onDeleteList(confirmDeleteList.id);
+            setListToEditId(undefined);
           }}
         >
-          {i18n('icu:StoriesSettings__delete-list--confirm', {
-            name: confirmDeleteList.name,
-          })}
-        </ConfirmationDialog>
-      )}
-      {confirmRemoveGroup != null && (
-        <ConfirmationDialog
-          dialogName="StoriesSettings.removeGroupStory"
-          actions={[
-            {
-              action: () => {
-                toggleGroupsForStorySend([confirmRemoveGroup.id]);
-                setConfirmRemoveGroup(null);
-                setGroupToViewId(null);
-              },
-              style: 'negative',
-              text: i18n('icu:delete'),
-            },
-          ]}
-          i18n={i18n}
-          onClose={() => {
+          {i18n('icu:delete')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
+
+      <AxoConfirmDialog.Root
+        open={confirmRemoveGroup != null}
+        onOpenChange={() => setConfirmRemoveGroup(null)}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:StoriesSettings__remove_group--confirm', {
+          groupTitle: confirmRemoveGroup?.title ?? '',
+        })}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={() => {
+            strictAssert(
+              confirmRemoveGroup != null,
+              'Missing confirmRemoveGroup'
+            );
+            toggleGroupsForStorySend([confirmRemoveGroup.id]);
             setConfirmRemoveGroup(null);
+            setGroupToViewId(null);
           }}
         >
-          {i18n('icu:StoriesSettings__remove_group--confirm', {
-            groupTitle: confirmRemoveGroup.title,
-          })}
-        </ConfirmationDialog>
-      )}
+          {i18n('icu:delete')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
       {confirmDiscardModal}
     </>
   );
@@ -697,7 +699,6 @@ export function DistributionListSettingsModal({
                   color={member.color}
                   conversationType={member.type}
                   i18n={i18n}
-                  sharedGroupNames={member.sharedGroupNames}
                   size={AvatarSize.THIRTY_TWO}
                   theme={theme}
                   title={member.title}
@@ -742,7 +743,7 @@ export function DistributionListSettingsModal({
           'icu:StoriesSettings__replies-reactions--description'
         )}
         label={i18n('icu:StoriesSettings__replies-reactions--label')}
-        moduleClassName="StoriesSettingsModal__checkbox"
+        className="StoriesSettingsModal__checkbox"
         name="replies-reactions"
         onChange={value => onRepliesNReactionsChanged(listToEdit.id, value)}
       />
@@ -761,30 +762,30 @@ export function DistributionListSettingsModal({
         </>
       )}
 
-      {confirmRemoveMember && (
-        <ConfirmationDialog
-          dialogName="StoriesSettings.confirmRemoveMember"
-          actions={[
-            {
-              action: () =>
-                onRemoveMembers(confirmRemoveMember.listId, [
-                  confirmRemoveMember.serviceId,
-                ]),
-              style: 'negative',
-              text: i18n('icu:StoriesSettings__remove--action'),
-            },
-          ]}
-          i18n={i18n}
-          onClose={() => {
-            setConfirmRemoveMember(undefined);
+      <AxoConfirmDialog.Root
+        open={confirmRemoveMember != null}
+        onOpenChange={() => setConfirmRemoveMember(undefined)}
+        title={i18n('icu:StoriesSettings__remove--title', {
+          title: confirmRemoveMember?.title ?? '',
+        })}
+        description={i18n('icu:StoriesSettings__remove--body')}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={() => {
+            strictAssert(
+              confirmRemoveMember != null,
+              'Missing confirmRemoveMember'
+            );
+            onRemoveMembers(confirmRemoveMember.listId, [
+              confirmRemoveMember.serviceId,
+            ]);
           }}
-          title={i18n('icu:StoriesSettings__remove--title', {
-            title: confirmRemoveMember.title,
-          })}
         >
-          {i18n('icu:StoriesSettings__remove--body')}
-        </ConfirmationDialog>
-      )}
+          {i18n('icu:StoriesSettings__remove--action')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
     </ModalPage>
   );
 }
@@ -874,7 +875,7 @@ export function EditMyStoryPrivacy({
         checked={myStories.isBlockList && !myStories.members.length}
         isRadio
         label={i18n('icu:StoriesSettings__mine__all--label')}
-        moduleClassName="StoriesSettingsModal__checkbox"
+        className="StoriesSettingsModal__checkbox"
         name="share"
         onChange={() => {
           setMyStoriesToAllSignalConnections();
@@ -903,7 +904,7 @@ export function EditMyStoryPrivacy({
         checked={myStories.isBlockList && myStories.members.length > 0}
         isRadio
         label={i18n('icu:StoriesSettings__mine__exclude--label')}
-        moduleClassName="StoriesSettingsModal__checkbox"
+        className="StoriesSettingsModal__checkbox"
         name="share"
         onChange={noop}
         onClick={() => {
@@ -936,7 +937,7 @@ export function EditMyStoryPrivacy({
         checked={!myStories.isBlockList && myStories.members.length > 0}
         isRadio
         label={i18n('icu:StoriesSettings__mine__only--label')}
-        moduleClassName="StoriesSettingsModal__checkbox"
+        className="StoriesSettingsModal__checkbox"
         name="share"
         onChange={noop}
         onClick={() => {
@@ -1090,7 +1091,7 @@ export function EditDistributionListModal({
           i18n={i18n}
           onChange={setStoryName}
           placeholder={i18n('icu:StoriesSettings__name-placeholder')}
-          moduleClassName="StoriesSettingsModal__input"
+          className="StoriesSettingsModal__input"
           value={storyName}
         />
 
@@ -1115,7 +1116,6 @@ export function EditDistributionListModal({
                 color={contact.color}
                 conversationType={contact.type}
                 i18n={i18n}
-                sharedGroupNames={contact.sharedGroupNames}
                 size={AvatarSize.THIRTY_TWO}
                 theme={theme}
                 title={contact.title}
@@ -1192,7 +1192,6 @@ export function EditDistributionListModal({
         disabled={candidateConversations.length === 0}
         i18n={i18n}
         placeholder={i18n('icu:contactSearchPlaceholder')}
-        moduleClassName="StoriesSettingsModal__search"
         onChange={event => {
           setSearchTerm(event.target.value);
         }}
@@ -1200,7 +1199,7 @@ export function EditDistributionListModal({
       />
 
       {selectedContacts.length ? (
-        <ContactPills moduleClassName="StoriesSettingsModal__tags">
+        <ContactPills>
           {selectedContacts.map(contact => (
             <ContactPill
               key={contact.id}
@@ -1213,7 +1212,6 @@ export function EditDistributionListModal({
               isMe={contact.isMe}
               phoneNumber={contact.phoneNumber}
               profileName={contact.profileName}
-              sharedGroupNames={contact.sharedGroupNames}
               title={contact.title}
               onClickRemove={() => toggleSelectedConversation(contact.id)}
             />
@@ -1225,7 +1223,7 @@ export function EditDistributionListModal({
           {(ref, size) => (
             <div className="StoriesSettingsModal__conversation-list" ref={ref}>
               <ConversationList
-                dimensions={size ?? undefined}
+                dimensions={size?.hidden === false ? size : undefined}
                 getPreferredBadge={getPreferredBadge}
                 getRow={getRow}
                 i18n={i18n}
@@ -1243,11 +1241,11 @@ export function EditDistributionListModal({
                 onOutgoingVideoCallInConversation={shouldNeverBeCalled}
                 renderMessageSearchResult={() => {
                   shouldNeverBeCalled();
-                  return <div />;
                 }}
                 rowCount={rowCount}
                 setIsFetchingUUID={shouldNeverBeCalled}
                 shouldRecomputeRowHeights={false}
+                resetShouldRecomputeRowHeights={shouldNeverBeCalled}
                 showChooseGroupMembers={shouldNeverBeCalled}
                 showFindByUsername={shouldNeverBeCalled}
                 showFindByPhoneNumber={shouldNeverBeCalled}
@@ -1270,15 +1268,15 @@ export function EditDistributionListModal({
 type GroupStorySettingsModalProps = {
   i18n: LocalizerType;
   group: ConversationType;
-  onClose(): void;
-  onBackButtonClick(): void;
-  getConversationByServiceId(
+  onClose: () => void;
+  onBackButtonClick: () => void;
+  getConversationByServiceId: (
     serviceId: ServiceIdString
-  ): ConversationType | undefined;
-  onRemoveGroup(group: ConversationType): void;
+  ) => ConversationType | undefined;
+  onRemoveGroup: (group: ConversationType) => void;
 };
 
-export function GroupStorySettingsModal({
+function GroupStorySettingsModal({
   i18n,
   group,
   onClose,
@@ -1307,13 +1305,10 @@ export function GroupStorySettingsModal({
           color={group.color}
           conversationType={group.type}
           i18n={i18n}
-          sharedGroupNames={[]}
           size={AvatarSize.THIRTY_TWO}
           title={group.title}
         />
-        <span className="GroupStorySettingsModal__title">
-          <UserText text={group.title} />
-        </span>
+        <UserText text={group.title} />
       </div>
 
       <hr className="StoriesSettingsModal__divider" />
@@ -1335,7 +1330,6 @@ export function GroupStorySettingsModal({
               color={member.color}
               conversationType={member.type}
               i18n={i18n}
-              sharedGroupNames={[]}
               size={AvatarSize.THIRTY_TWO}
               title={member.title}
             />

@@ -1,13 +1,14 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React from 'react';
+import type { JSX } from 'react';
+
 import lodash from 'lodash';
 import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
-import { Button } from './Button.dom.js';
-import type { ModalPropsType } from './Modal.dom.js';
-import { Modal } from './Modal.dom.js';
+import { Button } from './Button.dom.tsx';
+import type { ModalPropsType } from './Modal.dom.tsx';
+import { Modal } from './Modal.dom.tsx';
 
 const { noop } = lodash;
 
@@ -46,7 +47,7 @@ export function BareBonesLongWithButton(): JSX.Element {
     <Modal
       modalName="test"
       i18n={i18n}
-      modalFooter={<Button onClick={noop}>Okay</Button>}
+      modalFooter={<Button onClick={noop}>OK</Button>}
     >
       <p>{LOREM_IPSUM}</p>
       <p>{LOREM_IPSUM}</p>
@@ -64,7 +65,7 @@ export function TitleXButtonBodyAndButtonFooter(): JSX.Element {
       title="Hello world"
       onClose={onClose}
       hasXButton
-      modalFooter={<Button onClick={noop}>Okay</Button>}
+      modalFooter={<Button onClick={noop}>OK</Button>}
     >
       {LOREM_IPSUM}
     </Modal>
@@ -79,17 +80,17 @@ export function LotsOfButtonsInTheFooter(): JSX.Element {
       onClose={onClose}
       modalFooter={
         <>
-          <Button onClick={noop}>Okay X</Button>
-          <Button onClick={noop}>Okay</Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK X</Button>
+          <Button onClick={noop}>OK</Button>
+          <Button onClick={noop}>OK</Button>
           <Button onClick={noop}>
             This is a button with a fairly large amount of text
           </Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK</Button>
           <Button onClick={noop}>
             This is a button with a fairly large amount of text
           </Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK</Button>
         </>
       }
     >
@@ -116,7 +117,7 @@ export function LongBodyWithTitleAndButton(): JSX.Element {
       i18n={i18n}
       title="Hello world"
       onClose={onClose}
-      modalFooter={<Button onClick={noop}>Okay</Button>}
+      modalFooter={<Button onClick={noop}>OK</Button>}
     >
       <p>{LOREM_IPSUM}</p>
       <p>{LOREM_IPSUM}</p>
@@ -152,8 +153,8 @@ export function WithStickyButtonsLongBody(): JSX.Element {
       onClose={onClose}
       modalFooter={
         <>
-          <Button onClick={noop}>Okay</Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK</Button>
+          <Button onClick={noop}>OK</Button>
         </>
       }
     >
@@ -174,8 +175,8 @@ export function WithStickyButtonsShortBody(): JSX.Element {
       onClose={onClose}
       modalFooter={
         <>
-          <Button onClick={noop}>Okay</Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK</Button>
+          <Button onClick={noop}>OK</Button>
         </>
       }
     >
@@ -193,17 +194,17 @@ export function StickyFooterLotsOfButtons(): JSX.Element {
       title="OK"
       modalFooter={
         <>
-          <Button onClick={noop}>Okay</Button>
-          <Button onClick={noop}>Okay</Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK</Button>
+          <Button onClick={noop}>OK</Button>
+          <Button onClick={noop}>OK</Button>
           <Button onClick={noop}>
             This is a button with a fairly large amount of text
           </Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK</Button>
           <Button onClick={noop}>
             This is a button with a fairly large amount of text
           </Button>
-          <Button onClick={noop}>Okay</Button>
+          <Button onClick={noop}>OK</Button>
         </>
       }
     >

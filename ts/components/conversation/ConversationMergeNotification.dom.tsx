@@ -1,15 +1,13 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-
-import React from 'react';
-
-import type { LocalizerType } from '../../types/Util.std.js';
-import { getStringForConversationMerge } from '../../util/getStringForConversationMerge.std.js';
-import { Button, ButtonSize, ButtonVariant } from '../Button.dom.js';
-import { SystemMessage } from './SystemMessage.dom.js';
-import { Emojify } from './Emojify.dom.js';
-import { Modal } from '../Modal.dom.js';
-import { I18n } from '../I18n.dom.js';
+import type { ReactNode } from 'react';
+import type { LocalizerType } from '../../types/Util.std.ts';
+import { getStringForConversationMerge } from '../../util/getStringForConversationMerge.std.ts';
+import { Emojify } from './Emojify.dom.tsx';
+import { I18n } from '../I18n.dom.tsx';
+import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoChatEvent } from '../../axo/chat/AxoChatEvent.dom.tsx';
+import { tw } from '../../axo/tw.dom.tsx';
 
 export type PropsDataType = {
   conversationTitle: string;
@@ -20,7 +18,7 @@ export type PropsType = PropsDataType & {
   i18n: LocalizerType;
 };
 
-export function ConversationMergeNotification(props: PropsType): JSX.Element {
+export function ConversationMergeNotification(props: PropsType): ReactNode {
   const {
     conversationTitle,
     obsoleteConversationTitle,
@@ -34,61 +32,77 @@ export function ConversationMergeNotification(props: PropsType): JSX.Element {
     i18n,
   });
 
-  const [showingDialog, setShowingDialog] = React.useState(false);
-
-  const showDialog = React.useCallback(() => {
-    setShowingDialog(true);
-  }, [setShowingDialog]);
-
-  const dismissDialog = React.useCallback(() => {
-    setShowingDialog(false);
-  }, [setShowingDialog]);
+  const hasObsoleteConversationTitle =
+    obsoleteConversationTitle != null && obsoleteConversationTitle !== '';
 
   return (
-    <>
-      <SystemMessage
-        icon="merge"
-        contents={<Emojify text={message} />}
-        button={
-          obsoleteConversationTitle ? (
-            <Button
-              onClick={showDialog}
-              size={ButtonSize.Small}
-              variant={ButtonVariant.SystemMessage}
-            >
-              {i18n('icu:ConversationMerge--learn-more')}
-            </Button>
-          ) : undefined
-        }
-      />
-      {showingDialog && obsoleteConversationTitle ? (
-        <Modal
-          hasXButton
-          modalName="ConversationMergeExplainer"
-          onClose={dismissDialog}
+    <AxoChatEvent.Root variant="secondary">
+      <AxoChatEvent.Body symbol="merge">
+        <Emojify text={message} />
+      </AxoChatEvent.Body>
+      {hasObsoleteConversationTitle && (
+        <ConversationMergeNotificationDialog
           i18n={i18n}
+          conversationTitle={conversationTitle}
+          obsoleteConversationTitle={obsoleteConversationTitle}
         >
-          <div className="module-conversation-merge-notification__dialog__image">
-            <img src="images/merged-chat.svg" alt="" />
-            <div className="module-conversation-merge-notification__dialog__text-1">
+          <AxoChatEvent.Action>
+            {i18n('icu:ConversationMerge--learn-more')}
+          </AxoChatEvent.Action>
+        </ConversationMergeNotificationDialog>
+      )}
+    </AxoChatEvent.Root>
+  );
+}
+
+type ConversationMergeNotificationDialogProps = Readonly<{
+  i18n: LocalizerType;
+  children: ReactNode;
+  conversationTitle: string;
+  obsoleteConversationTitle: string;
+}>;
+
+function ConversationMergeNotificationDialog(
+  props: ConversationMergeNotificationDialogProps
+): ReactNode {
+  const { i18n } = props;
+
+  return (
+    <AxoDialog.Root>
+      <AxoDialog.Trigger asChild>{props.children}</AxoDialog.Trigger>
+      <AxoDialog.Content size="sm" escape="cancel-is-noop">
+        <AxoDialog.Header floating>
+          <AxoDialog.Title>
+            {i18n('icu:ConversationMerge--explainer-dialog--label')}
+          </AxoDialog.Title>
+          <AxoDialog.Close />
+        </AxoDialog.Header>
+        <AxoDialog.Body>
+          <div className={tw('mb-2.5 flex justify-center')}>
+            <img
+              role="none"
+              src="images/merged-chat.svg"
+              alt=""
+              width={44}
+              height={88}
+            />
+          </div>
+
+          <AxoDialog.Description>
+            <p className={tw('mb-2')}>
               <I18n
                 i18n={i18n}
                 id="icu:ConversationMerge--explainer-dialog--line-1"
                 components={{
-                  conversationTitle,
-                  obsoleteConversationTitle,
+                  conversationTitle: props.conversationTitle,
+                  obsoleteConversationTitle: props.obsoleteConversationTitle,
                 }}
               />
-            </div>
-            <div className="module-conversation-merge-notification__dialog__text-2">
-              <I18n
-                i18n={i18n}
-                id="icu:ConversationMerge--explainer-dialog--line-2"
-              />
-            </div>
-          </div>
-        </Modal>
-      ) : null}
-    </>
+            </p>
+            <p>{i18n('icu:ConversationMerge--explainer-dialog--line-2')}</p>
+          </AxoDialog.Description>
+        </AxoDialog.Body>
+      </AxoDialog.Content>
+    </AxoDialog.Root>
   );
 }

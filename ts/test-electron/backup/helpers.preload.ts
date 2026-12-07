@@ -9,26 +9,32 @@ import { createReadStream } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import * as sinon from 'sinon';
 import { BackupLevel } from '@signalapp/libsignal-client/zkgroup.js';
-import { AccountEntropyPool } from '@signalapp/libsignal-client/dist/AccountKeys.js';
+import {
+  AccountEntropyPool,
+  BackupKey,
+} from '@signalapp/libsignal-client/dist/AccountKeys.js';
 
 import type {
   EditHistoryType,
   MessageAttributesType,
   MessageReactionType,
-} from '../../model-types.d.ts';
+} from '../../model-types.std.ts';
 import type {
   SendStateByConversationId,
   SendState,
-} from '../../messages/MessageSendState.std.js';
+} from '../../messages/MessageSendState.std.ts';
 
-import { backupsService } from '../../services/backups/index.preload.js';
-import { isUnsupportedMessage } from '../../state/selectors/message.preload.js';
-import { generateAci, generatePni } from '../../types/ServiceId.std.js';
-import { DataReader, DataWriter } from '../../sql/Client.preload.js';
-import { getRandomBytes } from '../../Crypto.node.js';
-import * as Bytes from '../../Bytes.std.js';
-import { postSaveUpdates } from '../../util/cleanup.preload.js';
-import { itemStorage } from '../../textsecure/Storage.preload.js';
+import { backupsService } from '../../services/backups/index.preload.ts';
+import { isUnsupportedMessage } from '../../state/selectors/message.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { getRandomBytes } from '../../Crypto.node.ts';
+import * as Bytes from '../../Bytes.std.ts';
+import { postSaveUpdates } from '../../util/cleanup.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import {
+  generateAci,
+  generatePni,
+} from '../../test-helpers/serviceIdUtils.std.ts';
 
 const { omit, sortBy } = lodash;
 
@@ -82,15 +88,15 @@ function sortAndNormalize(
       poll,
 
       // This is not in the backup
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line typescript/no-unused-vars
       id: _id,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line typescript/no-unused-vars
       received_at: _receivedAt,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line typescript/no-unused-vars
       sourceDevice: _sourceDevice,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line typescript/no-unused-vars
       editMessageReceivedAt: _editMessageReceivedAt,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line typescript/no-unused-vars
       schemaVersion: _schemaVersion,
 
       ...rest
@@ -137,7 +143,7 @@ function sortAndNormalize(
         editHistory: editHistory?.map(history => {
           const {
             sendStateByConversationId: historySendState,
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            // oxlint-disable-next-line typescript/no-unused-vars
             received_at: _receivedAtHistory,
             ...restOfHistory
           } = history;
@@ -199,6 +205,7 @@ function sortAndNormalize(
 
 type HarnessOptionsType = {
   backupLevel: BackupLevel;
+  exportType?: 'remote' | 'link-and-sync';
   comparator?: (
     msgBefore: MessageAttributesForComparisonType,
     msgAfter: MessageAttributesForComparisonType
@@ -242,10 +249,20 @@ export async function asymmetricRoundtripHarness(
     });
     await itemStorage.put('backupTier', options.backupLevel);
 
-    await backupsService.exportToDisk(targetOutputFile, {
-      type: 'remote',
-      level: options.backupLevel,
-    });
+    const ephemeralBackupKey = BackupKey.generateRandom();
+    if (options.exportType === 'link-and-sync') {
+      await backupsService.exportForLinkAndSync({
+        path: targetOutputFile,
+        ephemeralBackupKey,
+        abortSignal: new AbortController().signal,
+      });
+    } else {
+      await backupsService.exportForRemote({
+        path: targetOutputFile,
+        level: options.backupLevel,
+        abortSignal: new AbortController().signal,
+      });
+    }
 
     await updateConvoIdToTitle();
 
@@ -253,7 +270,9 @@ export async function asymmetricRoundtripHarness(
 
     await backupsService.importBackup(
       () => createReadStream(targetOutputFile),
-      { type: 'remote' }
+      options.exportType === 'link-and-sync'
+        ? { type: 'link-and-sync', ephemeralBackupKey }
+        : { type: 'remote' }
     );
 
     const messagesFromDatabase = await DataReader._getAllMessages();
@@ -266,7 +285,8 @@ export async function asymmetricRoundtripHarness(
     if (options.comparator) {
       assert.strictEqual(actual.length, expected.length);
       for (let i = 0; i < actual.length; i += 1) {
-        options.comparator(expected[i], actual[i]);
+        // oxlint-disable-next-line typescript/no-non-null-assertion
+        options.comparator(expected[i]!, actual[i]!);
       }
     } else {
       assert.deepEqual(actual, expected);

@@ -1,29 +1,31 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { memo } from 'react';
+import { memo, useCallback } from 'react';
 import type { MutableRefObject } from 'react';
 import { useSelector } from 'react-redux';
 
-import { getIntl, getTheme } from '../selectors/user.std.js';
+import { getIntl, getTheme } from '../selectors/user.std.ts';
 import {
   NotificationProfilesCreateFlow,
   NotificationProfilesHome,
-} from '../../components/PreferencesNotificationProfiles.dom.js';
+} from '../../components/PreferencesNotificationProfiles.dom.tsx';
 import {
-  getAllComposableConversations,
+  getAllConversationsForNotificationProfiles,
   getConversationSelector,
-} from '../selectors/conversations.dom.js';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.js';
-import { useNotificationProfilesActions } from '../ducks/notificationProfiles.preload.js';
+} from '../selectors/conversations.dom.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { useNotificationProfilesActions } from '../ducks/notificationProfiles.preload.ts';
 import {
   getActiveProfile,
   getLoading,
   getProfiles,
-} from '../selectors/notificationProfiles.dom.js';
-import type { SettingsLocation } from '../../types/Nav.std.js';
-import { getItems } from '../selectors/items.dom.js';
-import { useItemsActions } from '../ducks/items.preload.js';
+} from '../selectors/notificationProfiles.dom.ts';
+import { getItems } from '../selectors/items.dom.ts';
+import { useItemsActions } from '../ducks/items.preload.ts';
+import { getDoWeHaveOtherDevices } from '../selectors/linkedDevices.std.ts';
+
+import type { SettingsLocation } from '../../types/Nav.std.ts';
 
 export type ExternalProps = {
   contentsRef: MutableRefObject<HTMLDivElement | null>;
@@ -42,8 +44,11 @@ export const SmartNotificationProfilesHome = memo(
     const allProfiles = useSelector(getProfiles);
     const activeProfile = useSelector(getActiveProfile);
     const loading = useSelector(getLoading);
+    const doWeHaveOtherDevices = useSelector(getDoWeHaveOtherDevices);
 
-    const conversations = useSelector(getAllComposableConversations);
+    const conversations = useSelector(
+      getAllConversationsForNotificationProfiles
+    );
     const conversationSelector = useSelector(getConversationSelector);
     const preferredBadgeSelector = useSelector(getPreferredBadgeSelector);
 
@@ -60,15 +65,15 @@ export const SmartNotificationProfilesHome = memo(
     } = useNotificationProfilesActions();
     const { putItem } = useItemsActions();
 
-    const setIsSyncEnabled = React.useCallback(
+    const setIsSyncEnabled = useCallback(
       (value: boolean) => {
-        originalSetIsSyncEnabled(value, { fromStorageService: false });
+        void originalSetIsSyncEnabled(value, { fromStorageService: false });
       },
       [originalSetIsSyncEnabled]
     );
-    const setHasOnboardingBeenSeen = React.useCallback(
+    const setHasOnboardingBeenSeen = useCallback(
       (value: boolean) => {
-        putItem('hasSeenNotificationProfileOnboarding', value);
+        void putItem('hasSeenNotificationProfileOnboarding', value);
       },
       [putItem]
     );
@@ -80,6 +85,7 @@ export const SmartNotificationProfilesHome = memo(
         contentsRef={contentsRef}
         conversations={conversations}
         conversationSelector={conversationSelector}
+        doWeHaveOtherDevices={doWeHaveOtherDevices}
         i18n={i18n}
         isSyncEnabled={isSyncEnabled}
         hasOnboardingBeenSeen={hasOnboardingBeenSeen}
@@ -105,7 +111,9 @@ export const SmartNotificationProfilesCreateFlow = memo(
     const i18n = useSelector(getIntl);
     const theme = useSelector(getTheme);
 
-    const conversations = useSelector(getAllComposableConversations);
+    const conversations = useSelector(
+      getAllConversationsForNotificationProfiles
+    );
     const conversationSelector = useSelector(getConversationSelector);
     const preferredBadgeSelector = useSelector(getPreferredBadgeSelector);
 

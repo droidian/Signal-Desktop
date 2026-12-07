@@ -1,15 +1,16 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useState } from 'react';
+import { useState, type JSX } from 'react';
 
-import type { LocalizerType } from '../types/Util.std.js';
-import { formatFileSize } from '../util/formatFileSize.std.js';
-import { SpinnerV2 } from './SpinnerV2.dom.js';
-import { ContextMenu } from './ContextMenu.dom.js';
-import { BackupMediaDownloadCancelConfirmationDialog } from './BackupMediaDownloadCancelConfirmationDialog.dom.js';
-import { LeftPaneDialog } from './LeftPaneDialog.dom.js';
-import { WidthBreakpoint } from './_util.std.js';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { formatFileSize } from '../util/formatFileSize.std.ts';
+import { SpinnerV2 } from './SpinnerV2.dom.tsx';
+import { BackupMediaDownloadCancelConfirmationDialog } from './BackupMediaDownloadCancelConfirmationDialog.dom.tsx';
+import { LeftPaneDialog } from './LeftPaneDialog.dom.tsx';
+import { WidthBreakpoint } from './_util.std.ts';
+import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
 
 export type PropsType = Readonly<{
   i18n: LocalizerType;
@@ -63,46 +64,38 @@ export function BackupMediaDownloadProgress({
         aria-label={i18n('icu:close')}
       />
     ) : (
-      <ContextMenu
-        i18n={i18n}
-        menuOptions={[
-          isPaused
-            ? {
-                label: i18n('icu:BackupMediaDownloadProgress__button-resume'),
-                onClick: handleResume,
-              }
-            : {
-                label: i18n('icu:BackupMediaDownloadProgress__button-pause'),
-                onClick: handlePause,
-              },
-          {
-            label: i18n('icu:BackupMediaDownloadProgress__button-cancel'),
-            onClick: handleCancel,
-          },
-        ]}
-        popperOptions={{
-          placement: 'bottom-end',
-          strategy: 'absolute',
-        }}
-        portalToRoot
-      >
-        {({ onClick }) => {
-          return (
-            <button
-              type="button"
-              onClick={onClick}
-              className="BackupMediaDownloadProgress__button-more"
-              aria-label={i18n('icu:BackupMediaDownloadProgress__button-more')}
+      <div className="BackupMediaDownloadProgress__more">
+        <AxoDropdownMenu.Root>
+          <AxoDropdownMenu.Trigger>
+            <AxoIconButton.Root
+              variant="implied-secondary"
+              size="sm"
+              symbol="more"
+              label={i18n('icu:BackupMediaDownloadProgress__button-more')}
             />
-          );
-        }}
-      </ContextMenu>
+          </AxoDropdownMenu.Trigger>
+          <AxoDropdownMenu.Content align="end">
+            {isPaused ? (
+              <AxoDropdownMenu.Item onSelect={handleResume}>
+                {i18n('icu:BackupMediaDownloadProgress__button-resume')}
+              </AxoDropdownMenu.Item>
+            ) : (
+              <AxoDropdownMenu.Item onSelect={handlePause}>
+                {i18n('icu:BackupMediaDownloadProgress__button-pause')}
+              </AxoDropdownMenu.Item>
+            )}
+            <AxoDropdownMenu.Item onSelect={handleCancel}>
+              {i18n('icu:BackupMediaDownloadProgress__button-cancel')}
+            </AxoDropdownMenu.Item>
+          </AxoDropdownMenu.Content>
+        </AxoDropdownMenu.Root>
+      </div>
     );
 
   if (isCompleted) {
     icon = (
       <div
-        className="BackupMediaDownloadProgress__icon BackupMediaDownloadProgress__icon--complete"
+        className="BackupMediaDownloadProgress__icon--complete"
         aria-label={i18n('icu:BackupMediaDownloadProgress__title-complete')}
       />
     );
@@ -135,7 +128,7 @@ export function BackupMediaDownloadProgress({
       </>
     );
     icon = (
-      <div className="BackupMediaDownloadProgress__icon">
+      <div>
         <SpinnerV2
           size={24}
           strokeWidth={3}
@@ -151,7 +144,7 @@ export function BackupMediaDownloadProgress({
   } else if (isIdle) {
     icon = (
       <div
-        className="BackupMediaDownloadProgress__icon BackupMediaDownloadProgress__icon--idle"
+        className="BackupMediaDownloadProgress__icon--idle"
         aria-label={i18n('icu:BackupMediaDownloadProgress__description-idle')}
       />
     );
@@ -181,7 +174,7 @@ export function BackupMediaDownloadProgress({
       </>
     );
     icon = (
-      <div className="BackupMediaDownloadProgress__icon">
+      <div>
         <SpinnerV2
           size={24}
           strokeWidth={3}
@@ -210,7 +203,7 @@ export function BackupMediaDownloadProgress({
       </>
     );
     icon = (
-      <div className="BackupMediaDownloadProgress__icon">
+      <div>
         <SpinnerV2
           size={24}
           strokeWidth={3}

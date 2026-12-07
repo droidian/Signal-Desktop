@@ -6,43 +6,38 @@ import lodash from 'lodash';
 
 import type {
   AttachmentType,
-  AddressableAttachmentType,
   AttachmentForUIType,
-  AttachmentWithHydratedData,
   BackupableAttachmentType,
   AttachmentDownloadableFromTransitTier,
-  LocallySavedAttachment,
   AttachmentReadyForLocalBackup,
-} from '../types/Attachment.std.js';
-import type { LoggerType } from '../types/Logging.std.js';
-import { createLogger } from '../logging/log.std.js';
-import * as MIME from '../types/MIME.std.js';
-import { SignalService } from '../protobuf/index.std.js';
+} from '../types/Attachment.std.ts';
+import type { LoggerType } from '../types/Logging.std.ts';
+import { createLogger } from '../logging/log.std.ts';
+import * as MIME from '../types/MIME.std.ts';
+import { SignalService } from '../protobuf/index.std.ts';
 import {
   isImageTypeSupported,
-  isVideoTypeSupported,
-} from './GoogleChrome.std.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { ThemeType } from '../types/Util.std.js';
-import { isMoreRecentThan } from './timestamp.std.js';
-import { DAY } from './durations/index.std.js';
+  isVideoTypePlayable,
+  isVideoTypeTranscodable,
+} from './GoogleChrome.std.ts';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { ThemeType } from '../types/Util.std.ts';
 import {
   isValidAttachmentKey,
   isValidDigest,
   isValidPlaintextHash,
-} from '../types/Crypto.std.js';
-import { missingCaseError } from './missingCaseError.std.js';
-import type { MessageAttachmentType } from '../types/AttachmentDownload.std.js';
-import { getFilePathsOwnedByAttachment } from './messageFilePaths.std.js';
+} from '../types/Crypto.std.ts';
+import { missingCaseError } from './missingCaseError.std.ts';
+import type { MessageAttachmentType } from '../types/AttachmentDownload.std.ts';
 
 const {
   isNumber,
   padStart,
-  isFunction,
   isUndefined,
   isString,
   omit,
   partition,
+  takeWhile,
 } = lodash;
 
 const logging = createLogger('Attachment');
@@ -55,13 +50,12 @@ const MIN_TIMELINE_IMAGE_HEIGHT = 50;
 const MAX_DISPLAYABLE_IMAGE_WIDTH = 8192;
 const MAX_DISPLAYABLE_IMAGE_HEIGHT = 8192;
 
-const MAX_DURATION_TO_REUSE_ATTACHMENT_CDN_POINTER = 3 * DAY;
+type SupportLevelType = 'playable' | 'transcodable';
 
 // // Incoming message attachment fields
 // {
 //   id: string
 //   contentType: MIMEType
-//   data: Uint8Array
 //   digest: Uint8Array
 //   fileName?: string
 //   flags: null
@@ -73,7 +67,6 @@ const MAX_DURATION_TO_REUSE_ATTACHMENT_CDN_POINTER = 3 * DAY;
 // // Outgoing message attachment fields
 // {
 //   contentType: MIMEType
-//   data: Uint8Array
 //   fileName: string
 //   size: integer
 // }
@@ -81,8 +74,8 @@ const MAX_DURATION_TO_REUSE_ATTACHMENT_CDN_POINTER = 3 * DAY;
 // Returns true if `rawAttachment` is a valid attachment based on our current schema.
 // Over time, we can expand this definition to become more narrow, e.g. require certain
 // fields, etc.
-export function isValid(
-  rawAttachment?: Pick<AttachmentType, 'data' | 'path'>
+function isValid(
+  rawAttachment?: Pick<AttachmentType, 'path'>
 ): rawAttachment is AttachmentType {
   // NOTE: We cannot use `_.isPlainObject` because `rawAttachment` is
   // deserialized by protobuf:
@@ -169,66 +162,6 @@ export function removeSchemaVersion({
   return omit(attachment, 'schemaVersion');
 }
 
-export function hasData(attachment: AttachmentType): boolean {
-  return attachment.data instanceof Uint8Array;
-}
-
-export function loadData(
-  readAttachmentV2Data: (
-    attachment: Partial<AddressableAttachmentType>
-  ) => Promise<Uint8Array>
-): (
-  attachment: Partial<AttachmentType>
-) => Promise<AttachmentWithHydratedData> {
-  if (!isFunction(readAttachmentV2Data)) {
-    throw new TypeError("'readAttachmentData' must be a function");
-  }
-
-  return async attachment => {
-    if (!isValid(attachment)) {
-      throw new TypeError("'attachment' is not valid");
-    }
-
-    const isAlreadyLoaded = Boolean(attachment.data);
-    if (isAlreadyLoaded) {
-      return attachment as AttachmentWithHydratedData;
-    }
-
-    if (!isString(attachment.path)) {
-      throw new TypeError("'attachment.path' is required");
-    }
-
-    const data = await readAttachmentV2Data(attachment);
-    return { ...attachment, data, size: data.byteLength };
-  };
-}
-
-export function deleteAllAttachmentFilesOnDisk({
-  deleteAttachmentOnDisk,
-  deleteDownloadOnDisk,
-}: {
-  deleteAttachmentOnDisk: (path: string) => Promise<void>;
-  deleteDownloadOnDisk: (path: string) => Promise<void>;
-}): (attachment?: AttachmentType) => Promise<void> {
-  if (!isFunction(deleteAttachmentOnDisk)) {
-    throw new TypeError(
-      'deleteAttachmentOnDisk: deleteAttachmentOnDisk must be a function'
-    );
-  }
-
-  return async (attachment?: AttachmentType): Promise<void> => {
-    if (!isValid(attachment)) {
-      throw new TypeError('deleteData: attachment is not valid');
-    }
-
-    const result = getFilePathsOwnedByAttachment(attachment);
-    await Promise.all(
-      [...result.externalAttachments].map(deleteAttachmentOnDisk)
-    );
-    await Promise.all([...result.externalDownloads].map(deleteDownloadOnDisk));
-  };
-}
-
 // UI-focused functions
 
 export function getExtensionForDisplay({
@@ -238,7 +171,7 @@ export function getExtensionForDisplay({
   fileName?: string;
   contentType: MIME.MIMEType;
 }): string | undefined {
-  if (fileName && fileName.indexOf('.') >= 0) {
+  if (fileName && fileName.includes('.')) {
     const lastPeriod = fileName.lastIndexOf('.');
     const extension = fileName.slice(lastPeriod + 1);
     if (extension.length) {
@@ -261,40 +194,19 @@ export function getExtensionForDisplay({
 export function isAudio(attachments?: ReadonlyArray<AttachmentType>): boolean {
   return Boolean(
     attachments &&
-      attachments[0] &&
-      attachments[0].contentType &&
-      !attachments[0].isCorrupted &&
-      MIME.isAudio(attachments[0].contentType)
+    attachments[0] &&
+    attachments[0].contentType &&
+    !attachments[0].isCorrupted &&
+    MIME.isAudio(attachments[0].contentType)
   );
 }
 
-export function canRenderAudio(
-  attachments?: ReadonlyArray<AttachmentType>
-): boolean {
-  const firstAttachment = attachments && attachments[0];
-  if (!firstAttachment) {
-    return false;
-  }
+export function areDimensionsDisplayable(attachment: AttachmentType): boolean {
+  const { height, width } = attachment;
 
   return (
-    isAudio(attachments) &&
-    (isDownloaded(firstAttachment) || isDownloadable(firstAttachment))
-  );
-}
-
-export function canDisplayImage(
-  attachments?: ReadonlyArray<AttachmentType>
-): boolean {
-  const { height, width } =
-    attachments && attachments[0] ? attachments[0] : { height: 0, width: 0 };
-
-  return Boolean(
-    height &&
-      height > 0 &&
-      height <= MAX_DISPLAYABLE_IMAGE_HEIGHT &&
-      width &&
-      width > 0 &&
-      width <= MAX_DISPLAYABLE_IMAGE_WIDTH
+    (!height || height <= MAX_DISPLAYABLE_IMAGE_HEIGHT) &&
+    (!width || width <= MAX_DISPLAYABLE_IMAGE_WIDTH)
   );
 }
 
@@ -323,9 +235,9 @@ export function getUrl(attachment: AttachmentForUIType): string | undefined {
 export function isImage(attachments?: ReadonlyArray<AttachmentType>): boolean {
   return Boolean(
     attachments &&
-      attachments[0] &&
-      attachments[0].contentType &&
-      isImageTypeSupported(attachments[0].contentType)
+    attachments[0] &&
+    attachments[0].contentType &&
+    isImageTypeSupported(attachments[0].contentType)
   );
 }
 
@@ -334,8 +246,8 @@ export function isImageAttachment(
 ): boolean {
   return Boolean(
     attachment &&
-      attachment.contentType &&
-      isImageTypeSupported(attachment.contentType)
+    attachment.contentType &&
+    isImageTypeSupported(attachment.contentType)
   );
 }
 
@@ -344,48 +256,51 @@ export function canBeTranscoded(
 ): boolean {
   return Boolean(
     attachment &&
-      isImageAttachment(attachment) &&
-      !MIME.isGif(attachment.contentType)
+    isImageAttachment(attachment) &&
+    !MIME.isGif(attachment.contentType)
   );
 }
 
 export function hasImage(attachments?: ReadonlyArray<AttachmentType>): boolean {
   return Boolean(
     attachments &&
-      attachments[0] &&
-      (attachments[0].url || attachments[0].pending || attachments[0].blurHash)
+    attachments[0] &&
+    (attachments[0].url || attachments[0].pending || attachments[0].blurHash)
   );
 }
 
 export function isVideo(
-  attachments?: ReadonlyArray<Pick<AttachmentType, 'contentType'>>
+  attachments: ReadonlyArray<Pick<AttachmentType, 'contentType'>> | undefined,
+  supportLevel: SupportLevelType = 'playable'
 ): boolean {
   if (!attachments || attachments.length === 0) {
     return false;
   }
-  return isVideoAttachment(attachments[0]);
+  return isVideoAttachment(attachments[0], supportLevel);
 }
 
 export function isVideoAttachment(
-  attachment?: Pick<AttachmentType, 'contentType'>
+  attachment: Pick<AttachmentType, 'contentType'> | undefined,
+  supportLevel: SupportLevelType = 'playable'
 ): boolean {
   if (!attachment || !attachment.contentType) {
     return false;
   }
-  return isVideoTypeSupported(attachment.contentType);
+  if (supportLevel === 'playable') {
+    return isVideoTypePlayable(attachment.contentType);
+  }
+  return isVideoTypeTranscodable(attachment.contentType);
 }
 
-export function isGIF(attachments?: ReadonlyArray<AttachmentType>): boolean {
-  if (!attachments || attachments.length !== 1) {
+export function isGIF(attachment?: AttachmentType): boolean {
+  if (!attachment) {
     return false;
   }
 
-  const [attachment] = attachments;
-
   const flag = SignalService.AttachmentPointer.Flags.GIF;
   const hasFlag =
-    // eslint-disable-next-line no-bitwise
-    !isUndefined(attachment.flags) && (attachment.flags & flag) === flag;
+    // oxlint-disable-next-line no-bitwise
+    !isUndefined(attachment?.flags) && (attachment.flags & flag) === flag;
 
   return hasFlag && isVideoAttachment(attachment);
 }
@@ -426,7 +341,7 @@ export function isReadyToView(
   const resolved = resolveNestedAttachment(attachment);
   return Boolean(
     resolved &&
-      (resolved.path || resolved.textAttachment || isIncremental(resolved))
+    (resolved.path || resolved.textAttachment || isIncremental(resolved))
   );
 }
 
@@ -443,14 +358,6 @@ export function isDownloading(attachment?: AttachmentType): boolean {
 export function hasFailed(attachment?: AttachmentType): boolean {
   const resolved = resolveNestedAttachment(attachment);
   return Boolean(resolved && resolved.error);
-}
-
-export function hasVideoBlurHash(
-  attachments?: ReadonlyArray<AttachmentType>
-): boolean {
-  const firstAttachment = attachments ? attachments[0] : null;
-
-  return Boolean(firstAttachment && firstAttachment.blurHash);
 }
 
 export function hasVideoScreenshot(
@@ -501,7 +408,8 @@ export function getImageDimensionsForTimeline(
 }
 
 export function areAllAttachmentsVisual(
-  attachments?: ReadonlyArray<AttachmentType>
+  attachments: ReadonlyArray<AttachmentType> | undefined,
+  supportLevel: SupportLevelType = 'playable'
 ): boolean {
   if (!attachments) {
     return false;
@@ -510,7 +418,10 @@ export function areAllAttachmentsVisual(
   const max = attachments.length;
   for (let i = 0; i < max; i += 1) {
     const attachment = attachments[i];
-    if (!isImageAttachment(attachment) && !isVideoAttachment(attachment)) {
+    if (
+      !isImageAttachment(attachment) &&
+      !isVideoAttachment(attachment, supportLevel)
+    ) {
       return false;
     }
   }
@@ -530,7 +441,8 @@ export function getGridDimensions(
   }
 
   if (attachments.length === 1) {
-    return getImageDimensionsForTimeline(attachments[0]);
+    // oxlint-disable-next-line typescript/no-non-null-assertion
+    return getImageDimensionsForTimeline(attachments[0]!);
   }
 
   if (attachments.length === 2) {
@@ -599,10 +511,6 @@ export const isVisualMedia = (attachment: AttachmentType): boolean => {
 export const isFile = (attachment: AttachmentType): boolean => {
   const { contentType } = attachment;
 
-  if (isUndefined(contentType)) {
-    return false;
-  }
-
   if (isVisualMedia(attachment)) {
     return false;
   }
@@ -623,7 +531,7 @@ export const isVoiceMessage = (
 ): boolean => {
   const flag = SignalService.AttachmentPointer.Flags.VOICE_MESSAGE;
   const hasFlag =
-    // eslint-disable-next-line no-bitwise
+    // oxlint-disable-next-line no-bitwise
     !isUndefined(attachment.flags) && (attachment.flags & flag) === flag;
   if (hasFlag) {
     return true;
@@ -638,70 +546,6 @@ export const isVoiceMessage = (
   }
 
   return false;
-};
-
-export const save = async ({
-  attachment,
-  index,
-  getUnusedFilename,
-  readAttachmentData,
-  saveAttachmentToDisk,
-  timestamp,
-  baseDir,
-}: {
-  attachment: AttachmentType;
-  index?: number;
-  getUnusedFilename: (options: {
-    filename: string;
-    baseDir?: string;
-  }) => string;
-  readAttachmentData: (
-    attachment: Partial<AddressableAttachmentType>
-  ) => Promise<Uint8Array>;
-  saveAttachmentToDisk: (options: {
-    data: Uint8Array;
-    name: string;
-    baseDir?: string;
-  }) => Promise<{ name: string; fullPath: string } | null>;
-  timestamp?: number;
-  /**
-   * Base directory for saving the attachment.
-   * If omitted, a dialog will be opened to let the user choose a directory
-   */
-  baseDir?: string;
-}): Promise<string | null> => {
-  let data: Uint8Array;
-  if (attachment.path) {
-    data = await readAttachmentData(attachment);
-  } else if (attachment.data) {
-    data = attachment.data;
-  } else {
-    throw new Error('Attachment had neither path nor data');
-  }
-
-  const suggestedFilename = getSuggestedFilename({
-    attachment,
-    timestamp,
-    index,
-  });
-
-  /**
-   * When baseDir is provided, saveAttachmentToDisk() will save without prompting
-   * and may overwrite existing files, so we need to append a suffix
-   */
-  const name = getUnusedFilename({ filename: suggestedFilename, baseDir });
-
-  const result = await saveAttachmentToDisk({
-    data,
-    name,
-    baseDir,
-  });
-
-  if (!result) {
-    return null;
-  }
-
-  return result.fullPath;
 };
 
 export const getSuggestedFilename = ({
@@ -734,7 +578,7 @@ export const getSuggestedFilename = ({
   }
 
   const suffix = timestamp
-    ? moment(timestamp).format('-YYYY-MM-DD-HHmmss')
+    ? moment(timestamp).format('-YYYY-MM-DD-HH-mm-ss-SSS')
     : '';
   const fileType = getFileExtension(attachment);
   const extension = fileType ? `.${fileType}` : '';
@@ -758,6 +602,8 @@ export const getFileExtension = (
       return 'mov';
     case 'audio/mpeg':
       return 'mp3';
+    case 'image/jpeg':
+      return 'jpg';
     default:
       return attachment.contentType.split('/')[1];
   }
@@ -867,10 +713,10 @@ export function wasImportedFromLocalBackup(
 export function canAttachmentHaveThumbnail({
   contentType,
 }: Pick<AttachmentType, 'contentType'>): boolean {
-  return isVideoTypeSupported(contentType) || isImageTypeSupported(contentType);
+  return isVideoTypePlayable(contentType) || isImageTypeSupported(contentType);
 }
 
-export function hasRequiredInformationToDownloadFromTransitTier(
+export function isDownloadableFromTransitTier(
   attachment: AttachmentType
 ): attachment is AttachmentDownloadableFromTransitTier {
   const hasIntegrityCheck =
@@ -891,31 +737,26 @@ export function hasRequiredInformationToDownloadFromTransitTier(
   return true;
 }
 
-export function shouldAttachmentEndUpInRemoteBackup({
-  attachment,
-  hasMediaBackups,
-}: {
-  attachment: AttachmentType;
-  hasMediaBackups: boolean;
-}): boolean {
-  return hasMediaBackups && hasRequiredInformationForRemoteBackup(attachment);
-}
-
-export function isDownloadable(attachment: AttachmentType): boolean {
+export function isDownloadable(
+  attachment: AttachmentType,
+  { hasMediaBackups }: { hasMediaBackups: boolean }
+): boolean {
   return (
-    hasRequiredInformationToDownloadFromTransitTier(attachment) ||
-    shouldAttachmentEndUpInRemoteBackup({
-      attachment,
-      // TODO: DESKTOP-8905
-      hasMediaBackups: true,
-    })
+    hasRequiredInformationForLocalBackup(attachment) ||
+    isDownloadableFromTransitTier(attachment) ||
+    isDownloadableFromBackupTier(attachment, { hasMediaBackups })
   );
 }
 
-export function isAttachmentLocallySaved(
-  attachment: AttachmentType
-): attachment is LocallySavedAttachment {
-  return Boolean(attachment.path);
+export function isDownloadableFromBackupTier(
+  attachment: AttachmentType,
+  {
+    hasMediaBackups,
+  }: {
+    hasMediaBackups: boolean;
+  }
+): attachment is BackupableAttachmentType {
+  return hasMediaBackups && hasRequiredInformationForRemoteBackup(attachment);
 }
 
 // We now partition out the bodyAttachment on receipt, but older
@@ -963,25 +804,53 @@ export function partitionBodyAndNormalAttachments<
   };
 }
 
-export function canReuseExistingTransitCdnPointerForEditedMessage(
-  attachment: AttachmentType
-): attachment is AttachmentDownloadableFromTransitTier {
-  // In practice, this should always return true, since the timeframe for editing a
-  // message is less than MAX_DURATION_TO_REUSE_ATTACHMENT_CDN_POINTER
-  return (
-    isValidDigest(attachment.digest) &&
-    isValidAttachmentKey(attachment.key) &&
-    attachment.cdnKey != null &&
-    attachment.cdnNumber != null &&
-    isMoreRecentThan(
-      attachment.uploadTimestamp ?? 0,
-      MAX_DURATION_TO_REUSE_ATTACHMENT_CDN_POINTER
-    )
-  );
+export function getMessageAttachmentClass(
+  attachments: ReadonlyArray<AttachmentType>
+): 'file' | 'visual-media' | 'gif' | 'audio' | 'voice' | 'unknown' {
+  const first = attachments[0];
+  if (!first) {
+    return 'unknown';
+  }
+  if (isVoiceMessage(first)) {
+    return 'voice';
+  }
+  if (isGIF(first)) {
+    return 'gif';
+  }
+  if (isAudio(attachments)) {
+    return 'audio';
+  }
+  if (isImageAttachment(first) || isVideoAttachment(first)) {
+    return 'visual-media';
+  }
+  return 'file';
 }
 
-const MESSAGE_ATTACHMENT_TYPES_NEEDING_THUMBNAILS: Set<MessageAttachmentType> =
-  new Set(['attachment', 'sticker']);
+export function getValidMessageAttachments(
+  attachments: ReadonlyArray<AttachmentType>
+): ReadonlyArray<AttachmentType> {
+  if (attachments.length <= 1) {
+    return attachments;
+  }
+  const [first] = attachments;
+  if (first == null) {
+    return [];
+  }
+
+  if (getMessageAttachmentClass(attachments) === 'visual-media') {
+    return takeWhile(
+      attachments,
+      attachment =>
+        isImageAttachment(attachment) || isVideoAttachment(attachment)
+    );
+  }
+
+  // For all non-visual-media attachments, we only show the first attachment
+  return [first];
+}
+
+const MESSAGE_ATTACHMENT_TYPES_NEEDING_THUMBNAILS =
+  new Set<MessageAttachmentType>(['attachment', 'sticker']);
 
 export function shouldGenerateThumbnailForAttachmentType(
   type: MessageAttachmentType

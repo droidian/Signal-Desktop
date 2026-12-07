@@ -1,13 +1,16 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React, { useState } from 'react';
-import { ConfirmDiscardDialog } from './ConfirmDiscardDialog.dom.js';
-import type { LocalizerType } from '../types/Util.std.js';
-import { Modal } from './Modal.dom.js';
-import { AxoButton } from '../axo/AxoButton.dom.js';
+import { useCallback, useState, type JSX, type ReactNode } from 'react';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { strictAssert } from '../util/assert.std.ts';
+import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
 
 export type PropsType = {
+  isInsideDialog: boolean;
   hasChanges: boolean;
   i18n: LocalizerType;
   onCancel: () => unknown;
@@ -15,45 +18,92 @@ export type PropsType = {
 };
 
 export function AvatarModalButtons({
+  isInsideDialog,
   hasChanges,
   i18n,
   onCancel,
   onSave,
 }: PropsType): JSX.Element {
   const [confirmDiscardAction, setConfirmDiscardAction] = useState<
-    (() => unknown) | undefined
+    (() => void) | undefined
   >(undefined);
 
+  const handleCancel = useCallback(() => {
+    if (hasChanges) {
+      setConfirmDiscardAction(() => onCancel);
+    } else {
+      onCancel();
+    }
+  }, [hasChanges, onCancel]);
+
+  let actions: ReactNode;
+  if (isInsideDialog) {
+    actions = (
+      <AxoDialog.Actions>
+        <AxoDialog.Action variant="subtle-secondary" onClick={handleCancel}>
+          {i18n('icu:cancel')}
+        </AxoDialog.Action>
+        <AxoDialog.Action
+          variant="strong-primary"
+          disabled={!hasChanges}
+          onClick={onSave}
+        >
+          {i18n('icu:save')}
+        </AxoDialog.Action>
+      </AxoDialog.Actions>
+    );
+  } else {
+    actions = (
+      <div
+        className={tw(
+          'ms-auto flex w-fit max-w-full flex-wrap items-center gap-2 py-2.5'
+        )}
+      >
+        <AxoButton.Root
+          width="grow"
+          variant="strong-secondary"
+          size="lg"
+          onClick={handleCancel}
+        >
+          {i18n('icu:cancel')}
+        </AxoButton.Root>
+        <AxoButton.Root
+          width="grow"
+          variant="strong-primary"
+          size="lg"
+          disabled={!hasChanges}
+          onClick={onSave}
+        >
+          {i18n('icu:save')}
+        </AxoButton.Root>
+      </div>
+    );
+  }
+
   return (
-    <Modal.ButtonFooter>
-      <AxoButton.Root
-        variant="secondary"
-        size="lg"
-        onClick={() => {
-          if (hasChanges) {
-            setConfirmDiscardAction(() => onCancel);
-          } else {
-            onCancel();
-          }
-        }}
+    <>
+      {actions}
+      <AxoConfirmDialog.Root
+        open={confirmDiscardAction != null}
+        onOpenChange={() => setConfirmDiscardAction(undefined)}
+        // @ts-expect-error ConfirmationDialog migration: Needs title
+        title={null}
+        description={i18n('icu:ConfirmDiscardDialog--discard')}
       >
-        {i18n('icu:cancel')}
-      </AxoButton.Root>
-      <AxoButton.Root
-        variant="primary"
-        size="lg"
-        disabled={!hasChanges}
-        onClick={onSave}
-      >
-        {i18n('icu:save')}
-      </AxoButton.Root>
-      {confirmDiscardAction && (
-        <ConfirmDiscardDialog
-          i18n={i18n}
-          onDiscard={confirmDiscardAction}
-          onClose={() => setConfirmDiscardAction(undefined)}
-        />
-      )}
-    </Modal.ButtonFooter>
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="strong-destructive"
+          onClick={() => {
+            strictAssert(
+              confirmDiscardAction != null,
+              'Missing confirmDiscardAction'
+            );
+            confirmDiscardAction();
+          }}
+        >
+          {i18n('icu:discard')}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
+    </>
   );
 }

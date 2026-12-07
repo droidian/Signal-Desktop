@@ -7,13 +7,13 @@ import { v4 as generateUuid } from 'uuid';
 import lodash from 'lodash';
 import type { ReadonlyDeep } from 'type-fest';
 
-import { reducer as rootReducer } from '../../../state/reducer.preload.js';
-import { noopAction } from '../../../state/ducks/noop.std.js';
+import { reducer as rootReducer } from '../../../state/reducer.preload.ts';
+import { noopAction } from '../../../state/ducks/noop.std.ts';
 import {
   ComposerStep,
   ConversationVerificationState,
   OneTimeModalState,
-} from '../../../state/ducks/conversationsEnums.std.js';
+} from '../../../state/ducks/conversationsEnums.std.ts';
 import type {
   CancelVerificationDataByConversationActionType,
   ConversationMessageType,
@@ -24,52 +24,50 @@ import type {
   ToggleConversationInChooseMembersActionType,
   MessageChangedActionType,
   ConversationsUpdatedActionType,
-} from '../../../state/ducks/conversations.preload.js';
+} from '../../../state/ducks/conversations.preload.ts';
 import {
   TARGETED_CONVERSATION_CHANGED,
   actions,
   cancelConversationVerification,
   clearCanceledConversationVerification,
-  getConversationCallMode,
   getEmptyState,
   reducer,
   updateConversationLookups,
-} from '../../../state/ducks/conversations.preload.js';
-import { ReadStatus } from '../../../messages/MessageReadStatus.std.js';
-import type { SingleServePromiseIdString } from '../../../services/singleServePromise.std.js';
-import { CallMode } from '../../../types/CallDisposition.std.js';
-import {
-  type AciString,
-  type PniString,
-  generateAci,
-  getAciFromPrefix,
-} from '../../../types/ServiceId.std.js';
-import { generateStoryDistributionId } from '../../../types/StoryDistributionId.std.js';
+} from '../../../state/ducks/conversations.preload.ts';
+import { ReadStatus } from '../../../messages/MessageReadStatus.std.ts';
+import type { SingleServePromiseIdString } from '../../../services/singleServePromise.std.ts';
+import { CallMode } from '../../../types/CallDisposition.std.ts';
+import type { AciString, PniString } from '../../../types/ServiceId.std.ts';
+import { generateStoryDistributionId } from '../../../types/StoryDistributionId.std.ts';
 import {
   getDefaultConversation,
   getDefaultConversationWithServiceId,
   getDefaultGroup,
-} from '../../../test-helpers/getDefaultConversation.std.js';
-import { getDefaultAvatars } from '../../../types/Avatar.std.js';
+} from '../../../test-helpers/getDefaultConversation.std.ts';
+import { getDefaultAvatars } from '../../../types/Avatar.std.ts';
 import {
   defaultStartDirectConversationComposerState,
   defaultChooseGroupMembersComposerState,
   defaultSetGroupMetadataComposerState,
-} from '../../../test-helpers/defaultComposerStates.std.js';
-import { updateRemoteConfig } from '../../../test-helpers/RemoteConfigStub.dom.js';
-import type { ShowSendAnywayDialogActionType } from '../../../state/ducks/globalModals.preload.js';
-import { SHOW_SEND_ANYWAY_DIALOG } from '../../../state/ducks/globalModals.preload.js';
-import type { StoryDistributionListsActionType } from '../../../state/ducks/storyDistributionLists.preload.js';
+} from '../../../test-helpers/defaultComposerStates.std.ts';
+import { updateRemoteConfig } from '../../../test-helpers/RemoteConfigStub.dom.ts';
+import type { ShowSendAnywayDialogActionType } from '../../../state/ducks/globalModals.preload.ts';
+import { SHOW_SEND_ANYWAY_DIALOG } from '../../../state/ducks/globalModals.preload.ts';
+import type { StoryDistributionListsActionType } from '../../../state/ducks/storyDistributionLists.preload.ts';
 import {
-  DELETE_LIST,
   HIDE_MY_STORIES_FROM,
+  MARK_AS_DELETED,
   MODIFY_LIST,
   VIEWERS_CHANGED,
-} from '../../../state/ducks/storyDistributionLists.preload.js';
-import { MY_STORY_ID } from '../../../types/Stories.std.js';
-import type { ReadonlyMessageAttributesType } from '../../../model-types.d.ts';
-import { strictAssert } from '../../../util/assert.std.js';
-import { itemStorage } from '../../../textsecure/Storage.preload.js';
+} from '../../../state/ducks/storyDistributionLists.preload.ts';
+import { MY_STORY_ID } from '../../../types/Stories.std.ts';
+import type { ReadonlyMessageAttributesType } from '../../../model-types.std.ts';
+import { strictAssert } from '../../../util/assert.std.ts';
+import { getConversationCallMode } from '../../../util/getConversationCallMode.std.ts';
+import {
+  generateAci,
+  getAciFromPrefix,
+} from '../../../test-helpers/serviceIdUtils.std.ts';
 
 const { times } = lodash;
 
@@ -123,7 +121,8 @@ describe('both/state/ducks/conversations', () => {
   const SERVICE_ID_3 = generateAci();
   const SERVICE_ID_4 = generateAci();
 
-  const getEmptyRootState = () => rootReducer(undefined, noopAction());
+  const getEmptyRootState = () =>
+    rootReducer(undefined, noopAction('getEmptyRootState'));
 
   let sinonSandbox: sinon.SinonSandbox;
   let createGroupStub: sinon.SinonStub;
@@ -467,6 +466,7 @@ describe('both/state/ducks/conversations', () => {
       return {
         messageChangeCounter: 0,
         messageIds: [],
+        pinnedMessages: [],
         metrics: {
           totalUnseen: 0,
         },
@@ -475,52 +475,7 @@ describe('both/state/ducks/conversations', () => {
     }
 
     describe('showConversation', () => {
-      it('does not select a conversation if it does not exist', () => {
-        const state = {
-          ...getEmptyState(),
-        };
-        const dispatch = sinon.spy();
-        showConversation({ conversationId: 'abc123' })(
-          dispatch,
-          getEmptyRootState,
-          null
-        );
-        const action = dispatch.getCall(0).args[0];
-        const nextState = reducer(state, action);
-
-        assert.isUndefined(nextState.selectedConversationId);
-        assert.isUndefined(nextState.targetedMessage);
-      });
-
-      it('selects a conversation id', () => {
-        const conversation = getDefaultConversation({
-          id: 'abc123',
-        });
-        const state = {
-          ...getEmptyState(),
-          conversationLookup: {
-            [conversation.id]: conversation,
-          },
-        };
-        const dispatch = sinon.spy();
-        showConversation({ conversationId: 'abc123' })(
-          dispatch,
-          getEmptyRootState,
-          null
-        );
-        const action = dispatch
-          .getCalls()
-          .map(call => call.args[0])
-          .find(a => {
-            return a.type === TARGETED_CONVERSATION_CHANGED;
-          });
-        const nextState = reducer(state, action);
-
-        assert.equal(nextState.selectedConversationId, 'abc123');
-        assert.isUndefined(nextState.targetedMessage);
-      });
-
-      it('selects a conversation and a message', () => {
+      it('selects a conversation and a message', async () => {
         const conversation = getDefaultConversation({
           id: 'abc123',
         });
@@ -532,29 +487,28 @@ describe('both/state/ducks/conversations', () => {
         };
 
         const dispatch = sinon.spy();
-        showConversation({
+        await showConversation({
           conversationId: 'abc123',
           messageId: 'xyz987',
-        })(dispatch, getEmptyRootState, null);
+        })(dispatch, getEmptyRootState);
         const action = dispatch
           .getCalls()
           .map(call => call.args[0])
           .find(a => a.type === TARGETED_CONVERSATION_CHANGED);
         const nextState = reducer(state, action);
 
-        assert.equal(nextState.selectedConversationId, 'abc123');
         assert.equal(nextState.targetedMessage, 'xyz987');
       });
 
       describe('showConversation switchToAssociatedView=true', () => {
         let action: TargetedConversationChangedActionType;
 
-        beforeEach(() => {
+        beforeEach(async () => {
           const dispatch = sinon.spy();
-          showConversation({
+          await showConversation({
             conversationId: 'fake-conversation-id',
             switchToAssociatedView: true,
-          })(dispatch, getEmptyRootState, null);
+          })(dispatch, getEmptyRootState);
           action = dispatch
             .getCalls()
             .map(call => call.args[0])
@@ -612,6 +566,7 @@ describe('both/state/ducks/conversations', () => {
 
         assert(
           result.composer?.step === ComposerStep.SetGroupMetadata &&
+            // oxlint-disable-next-line typescript/no-unnecessary-boolean-literal-compare
             result.composer.hasError === false
         );
       });
@@ -757,14 +712,10 @@ describe('both/state/ducks/conversations', () => {
       it('immediately dispatches a CREATE_GROUP_PENDING action, which puts the composer in a loading state', () => {
         const dispatch = sinon.spy();
 
-        createGroup()(
-          dispatch,
-          () => ({
-            ...getEmptyRootState(),
-            conversations: conversationsState,
-          }),
-          null
-        );
+        void createGroup()(dispatch, () => ({
+          ...getEmptyRootState(),
+          conversations: conversationsState,
+        }));
 
         sinon.assert.calledOnce(dispatch);
         sinon.assert.calledWith(dispatch, { type: 'CREATE_GROUP_PENDING' });
@@ -781,14 +732,10 @@ describe('both/state/ducks/conversations', () => {
       });
 
       it('calls groups.createGroupV2', async () => {
-        await createGroup(createGroupStub)(
-          sinon.spy(),
-          () => ({
-            ...getEmptyRootState(),
-            conversations: conversationsState,
-          }),
-          null
-        );
+        await createGroup(createGroupStub)(sinon.spy(), () => ({
+          ...getEmptyRootState(),
+          conversations: conversationsState,
+        }));
 
         sinon.assert.calledOnce(createGroupStub);
         sinon.assert.calledWith(createGroupStub, {
@@ -801,20 +748,16 @@ describe('both/state/ducks/conversations', () => {
       });
 
       it("trims the group's title before calling groups.createGroupV2", async () => {
-        await createGroup(createGroupStub)(
-          sinon.spy(),
-          () => ({
-            ...getEmptyRootState(),
-            conversations: {
-              ...conversationsState,
-              composer: {
-                ...conversationsState.composer,
-                groupName: '  To  Trim \t',
-              },
+        await createGroup(createGroupStub)(sinon.spy(), () => ({
+          ...getEmptyRootState(),
+          conversations: {
+            ...conversationsState,
+            composer: {
+              ...conversationsState.composer,
+              groupName: '  To  Trim \t',
             },
-          }),
-          null
-        );
+          },
+        }));
 
         sinon.assert.calledWith(
           createGroupStub,
@@ -832,8 +775,7 @@ describe('both/state/ducks/conversations', () => {
           () => ({
             ...getEmptyRootState(),
             conversations: conversationsState,
-          }),
-          null
+          })
         );
 
         const pendingAction = dispatch.getCall(0).args[0];
@@ -864,8 +806,7 @@ describe('both/state/ducks/conversations', () => {
           () => ({
             ...getEmptyRootState(),
             conversations: conversationsState,
-          }),
-          null
+          })
         );
 
         await createGroupPromise;
@@ -891,28 +832,18 @@ describe('both/state/ducks/conversations', () => {
 
         const dispatch = sinon.spy();
 
-        await createGroup(createGroupStub)(
-          dispatch,
-          () => ({
-            ...getEmptyRootState(),
-            conversations: conversationsState,
-          }),
-          null
-        );
+        await createGroup(createGroupStub)(dispatch, () => ({
+          ...getEmptyRootState(),
+          conversations: conversationsState,
+        }));
 
         sinon.assert.calledWith(dispatch, {
           type: 'CREATE_GROUP_FULFILLED',
           payload: { invitedServiceIds: [abc] },
         });
 
-        sinon.assert.calledWith(dispatch, {
-          type: TARGETED_CONVERSATION_CHANGED,
-          payload: {
-            conversationId: '9876',
-            messageId: undefined,
-            switchToAssociatedView: true,
-          },
-        });
+        sinon.assert.calledThrice(dispatch);
+        assert.isFunction(dispatch.getCall(2).args[0]);
 
         const fulfilledAction = dispatch.getCall(1).args[0];
         const result = reducer(conversationsState, fulfilledAction);
@@ -1099,14 +1030,10 @@ describe('both/state/ducks/conversations', () => {
       ): CancelVerificationDataByConversationActionType {
         const dispatch = sinon.spy();
 
-        cancelConversationVerification(timestamp)(
-          dispatch,
-          () => ({
-            ...getEmptyRootState(),
-            conversations: conversationsState,
-          }),
-          null
-        );
+        cancelConversationVerification(timestamp)(dispatch, () => ({
+          ...getEmptyRootState(),
+          conversations: conversationsState,
+        }));
 
         return dispatch.getCall(0).args[0];
       }
@@ -1548,6 +1475,7 @@ describe('both/state/ducks/conversations', () => {
             },
             scrollToMessageCounter: 0,
             messageIds: [messageId, messageIdTwo, messageIdThree],
+            pinnedMessages: [],
           },
         },
       };
@@ -1593,6 +1521,14 @@ describe('both/state/ducks/conversations', () => {
           title: 'Pre-join group!',
           memberCount: 4,
           approvalRequired: false,
+          groupId: 'group-id',
+          masterKey: 'master-key',
+          secretParams: 'secret-params',
+          publicParams: 'public-params',
+          inviteLinkPassword: 'invite-link-password',
+          revision: null,
+          remoteAvatarUrl: null,
+          localAvatar: null,
         };
         const stateWithData = reducer(
           startState,
@@ -1628,6 +1564,7 @@ describe('both/state/ducks/conversations', () => {
           [conversationId]: {
             messageChangeCounter: 0,
             messageIds: [messageId, messageIdTwo, messageIdThree],
+            pinnedMessages: [],
             metrics: {
               totalUnseen: 0,
             },
@@ -1973,14 +1910,10 @@ describe('both/state/ducks/conversations', () => {
       ): ToggleConversationInChooseMembersActionType {
         const dispatch = sinon.spy();
 
-        toggleConversationInChooseMembers(id)(
-          dispatch,
-          () => ({
-            ...getEmptyRootState(),
-            conversations: conversationsState,
-          }),
-          null
-        );
+        toggleConversationInChooseMembers(id)(dispatch, () => ({
+          ...getEmptyRootState(),
+          conversations: conversationsState,
+        }));
 
         return dispatch.getCall(0).args[0];
       }
@@ -2071,7 +2004,7 @@ describe('both/state/ducks/conversations', () => {
 
       it('defaults the maximum recommended size to 151', async () => {
         for (const value of [null, 'xyz']) {
-          // eslint-disable-next-line no-await-in-loop
+          // oxlint-disable-next-line no-await-in-loop
           await updateRemoteConfig(
             [
               {
@@ -2164,7 +2097,7 @@ describe('both/state/ducks/conversations', () => {
 
       it('defaults the maximum group size to 1001 if the recommended maximum is smaller', async () => {
         for (const value of [null, 'xyz']) {
-          // eslint-disable-next-line no-await-in-loop
+          // oxlint-disable-next-line no-await-in-loop
           await updateRemoteConfig(
             [{ name: 'global.groupsv2.maxGroupSize', value: '2' }].concat(
               value
@@ -2213,21 +2146,21 @@ describe('both/state/ducks/conversations', () => {
     describe('COLORS_CHANGED', () => {
       const abc = getDefaultConversationWithServiceId({
         id: 'abc',
-        conversationColor: 'wintergreen',
+        bubbleColor: { bubbleColorPreset: 'wintergreen' },
       });
       const def = getDefaultConversationWithServiceId({
         id: 'def',
-        conversationColor: 'infrared',
+        bubbleColor: { bubbleColorPreset: 'infrared' },
       });
       const ghi = getDefaultConversation({
         id: 'ghi',
         e164: 'ghi',
-        conversationColor: 'ember',
+        bubbleColor: { bubbleColorPreset: 'ember' },
       });
       const jkl = getDefaultConversation({
         id: 'jkl',
         groupId: 'jkl',
-        conversationColor: 'plum',
+        bubbleColor: { bubbleColorPreset: 'plum' },
       });
       const getState = () => ({
         ...getEmptyRootState(),
@@ -2254,27 +2187,24 @@ describe('both/state/ducks/conversations', () => {
 
       it('resetAllChatColors', async () => {
         const dispatch = sinon.spy();
-        await resetAllChatColors()(dispatch, getState, null);
+        await resetAllChatColors()(dispatch, getState);
 
         const [action] = dispatch.getCall(0).args;
         const nextState = reducer(getState().conversations, action);
 
         sinon.assert.calledOnce(dispatch);
-        assert.isUndefined(nextState.conversationLookup.abc.conversationColor);
-        assert.isUndefined(nextState.conversationLookup.def.conversationColor);
-        assert.isUndefined(nextState.conversationLookup.ghi.conversationColor);
-        assert.isUndefined(nextState.conversationLookup.jkl.conversationColor);
+        assert.isUndefined(nextState.conversationLookup.abc?.bubbleColor);
+        assert.isUndefined(nextState.conversationLookup.def?.bubbleColor);
+        assert.isUndefined(nextState.conversationLookup.ghi?.bubbleColor);
+        assert.isUndefined(nextState.conversationLookup.jkl?.bubbleColor);
         assert.isUndefined(
-          nextState.conversationsByServiceId[abc.serviceId].conversationColor
+          nextState.conversationsByServiceId[abc.serviceId]?.bubbleColor
         );
         assert.isUndefined(
-          nextState.conversationsByServiceId[def.serviceId].conversationColor
+          nextState.conversationsByServiceId[def.serviceId]?.bubbleColor
         );
-        assert.isUndefined(nextState.conversationsByE164.ghi.conversationColor);
-        assert.isUndefined(
-          nextState.conversationsByGroupId.jkl.conversationColor
-        );
-        await itemStorage.remove('defaultConversationColor');
+        assert.isUndefined(nextState.conversationsByE164.ghi?.bubbleColor);
+        assert.isUndefined(nextState.conversationsByGroupId.jkl?.bubbleColor);
       });
     });
 
@@ -2416,7 +2346,7 @@ describe('both/state/ducks/conversations', () => {
         });
       });
     });
-    describe('DELETE_LIST', () => {
+    describe('MARK_AS_DELETED', () => {
       const state: ConversationsStateType = {
         ...getEmptyState(),
         verificationDataByConversation: {
@@ -2441,7 +2371,7 @@ describe('both/state/ducks/conversations', () => {
 
       it('eliminates deleted list entirely', async () => {
         const action: StoryDistributionListsActionType = {
-          type: DELETE_LIST,
+          type: MARK_AS_DELETED,
           payload: {
             deletedAtTimestamp: Date.now(),
             listId: LIST_ID_1,
@@ -2483,7 +2413,7 @@ describe('both/state/ducks/conversations', () => {
         };
 
         const action: StoryDistributionListsActionType = {
-          type: DELETE_LIST,
+          type: MARK_AS_DELETED,
           payload: {
             deletedAtTimestamp: Date.now(),
             listId: LIST_ID_1,
@@ -2515,7 +2445,7 @@ describe('both/state/ducks/conversations', () => {
         };
 
         const action: StoryDistributionListsActionType = {
-          type: DELETE_LIST,
+          type: MARK_AS_DELETED,
           payload: {
             deletedAtTimestamp: Date.now(),
             listId: LIST_ID_1,
@@ -2685,68 +2615,6 @@ describe('both/state/ducks/conversations', () => {
             [conversation1.serviceId]: updatedConversation1,
             [conversation2.serviceId]: updatedConversation2Again,
             [newConversation.serviceId]: newConversation,
-          },
-        };
-        assert.deepEqual(actual, expected);
-      });
-
-      it('updates root state if conversation is selected', () => {
-        const conversation1 = getDefaultConversation({ isArchived: true });
-        const conversation2 = getDefaultConversation();
-        strictAssert(conversation1.serviceId, 'must exist');
-        strictAssert(conversation1.e164, 'must exist');
-        strictAssert(conversation2.serviceId, 'must exist');
-        strictAssert(conversation2.e164, 'must exist');
-
-        const state: ConversationsStateType = {
-          ...getEmptyState(),
-          selectedConversationId: conversation1.id,
-          showArchived: true,
-          conversationLookup: {
-            [conversation1.id]: conversation1,
-            [conversation2.id]: conversation2,
-          },
-          conversationsByE164: {
-            [conversation1.e164]: conversation1,
-            [conversation2.e164]: conversation2,
-          },
-          conversationsByServiceId: {
-            [conversation1.serviceId]: conversation1,
-            [conversation2.serviceId]: conversation2,
-          },
-        };
-
-        const updatedConversation1 = {
-          ...conversation1,
-          isArchived: false,
-        };
-        const updatedConversation2 = {
-          ...conversation2,
-          active_at: 12345,
-        };
-
-        const action: ConversationsUpdatedActionType = {
-          type: 'CONVERSATIONS_UPDATED',
-          payload: {
-            data: [updatedConversation1, updatedConversation2],
-          },
-        };
-
-        const actual = reducer(state, action);
-        const expected: ConversationsStateType = {
-          ...state,
-          showArchived: false,
-          conversationLookup: {
-            [conversation1.id]: updatedConversation1,
-            [conversation2.id]: updatedConversation2,
-          },
-          conversationsByE164: {
-            [conversation1.e164]: updatedConversation1,
-            [conversation2.e164]: updatedConversation2,
-          },
-          conversationsByServiceId: {
-            [conversation1.serviceId]: updatedConversation1,
-            [conversation2.serviceId]: updatedConversation2,
           },
         };
         assert.deepEqual(actual, expected);

@@ -1,13 +1,13 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import classnames from 'classnames';
-import React, { useCallback } from 'react';
-import type { LocalizerType } from '../types/Util.std.js';
-import { durationToPlaybackText } from '../util/durationToPlaybackText.std.js';
-import { PlaybackButton } from './PlaybackButton.dom.js';
-import { PlaybackRateButton } from './PlaybackRateButton.dom.js';
-import { UserText } from './UserText.dom.js';
+import classNames from 'classnames';
+import { useCallback, type JSX } from 'react';
+import type { LocalizerType } from '../types/Util.std.ts';
+import { durationToPlaybackText } from '../util/durationToPlaybackText.std.ts';
+import { PlaybackButton } from './PlaybackButton.dom.tsx';
+import { PlaybackRateButton } from './PlaybackRateButton.dom.tsx';
+import { UserText } from './UserText.dom.tsx';
 
 export enum PlayerState {
   loading = 'loading',
@@ -84,7 +84,7 @@ export function MiniPlayer({
 
   return (
     <div
-      className={classnames(
+      className={classNames(
         'MiniPlayer',
         shouldFlow ? 'MiniPlayer--flow' : null
       )}

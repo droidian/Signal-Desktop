@@ -1,79 +1,128 @@
 // Copyright 2019 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import React from 'react';
+import type { JSX } from 'react';
+
 import classNames from 'classnames';
 import lodash from 'lodash';
 
-import { CurveType, Image } from './Image.dom.js';
-import { LinkPreviewDate } from './LinkPreviewDate.dom.js';
+import { CurveType, Image } from './Image.dom.tsx';
+import { LinkPreviewDate } from './LinkPreviewDate.dom.tsx';
 
-import type { LinkPreviewForUIType } from '../../types/message/LinkPreviews.std.js';
-import type { LocalizerType } from '../../types/Util.std.js';
-import { getClassNamesFor } from '../../util/getClassNamesFor.std.js';
-import { isImageAttachment } from '../../util/Attachment.std.js';
-import { isCallLink } from '../../types/LinkPreview.std.js';
-import { Avatar } from '../Avatar.dom.js';
-import { getColorForCallLink } from '../../util/getColorForCallLink.std.js';
-import { getKeyFromCallLink } from '../../util/callLinks.std.js';
+import type { LinkPreviewForUIType } from '../../types/message/LinkPreviews.std.ts';
+import type { LocalizerType } from '../../types/Util.std.ts';
+import { isImageAttachment } from '../../util/Attachment.std.ts';
+import { isCallLink } from '../../types/LinkPreview.std.ts';
+import { Avatar } from '../Avatar.dom.tsx';
+import { getColorForCallLink } from '../../util/getColorForCallLink.std.ts';
+import { getKeyFromCallLink } from '../../util/callLinks.std.ts';
+import { tw } from '../../axo/tw.dom.tsx';
+import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
 
 const { unescape } = lodash;
 
 export type Props = LinkPreviewForUIType & {
   i18n: LocalizerType;
   imageSize?: number;
-  moduleClassName?: string;
+  /** @deprecated */
+  className?: string;
   onClose?: () => void;
 };
 
 export function StagedLinkPreview(props: Props): JSX.Element {
-  const { date, description, domain, i18n, moduleClassName, onClose, title } =
-    props;
+  const {
+    date,
+    description,
+    domain,
+    i18n,
+    isStickerPack,
+    className,
+    onClose,
+    title,
+  } = props;
   const isLoaded = Boolean(domain);
-
-  const getClassName = getClassNamesFor(
-    'module-staged-link-preview',
-    moduleClassName
-  );
 
   let maybeContent: JSX.Element | undefined;
   if (isLoaded) {
-    // No title, no description - display only domain
-    if (!title && !description) {
+    if (isStickerPack) {
+      maybeContent = (
+        <div className={tw('ms-3 flex grow flex-col')}>
+          <div
+            className={tw(
+              'mbs-1 mbe-0.5 type-body-medium font-semibold text-primary'
+            )}
+          >
+            {title}
+          </div>
+          {description && (
+            <div className={tw('mbe-0.5 type-body-medium text-primary')}>
+              {unescape(description)}
+            </div>
+          )}
+          <div className={tw('type-body-small text-secondary')}>{domain}</div>
+        </div>
+      );
+    } else if (!title && !description) {
+      // No title, no description - display only domain
       maybeContent = (
         <div
           className={classNames(
-            getClassName('__content'),
-            getClassName('__content--only-url')
+            'module-staged-link-preview__content',
+            'module-staged-link-preview__content--only-url'
           )}
         >
-          <div className={getClassName('__title')}>{domain}</div>
+          <div className="module-staged-link-preview__title">{domain}</div>
         </div>
       );
     } else {
       maybeContent = (
-        <div className={getClassName('__content')}>
-          <div className={getClassName('__title')}>{title}</div>
+        <div className="module-staged-link-preview__content">
+          <div className="module-staged-link-preview__title">{title}</div>
           {description && (
-            <div className={getClassName('__description')}>
+            <div className="module-staged-link-preview__description">
               {unescape(description)}
             </div>
           )}
-          <div className={getClassName('__footer')}>
-            <div className={getClassName('__location')}>{domain}</div>
-            <LinkPreviewDate date={date} className={getClassName('__date')} />
+          <div className="module-staged-link-preview__footer">
+            <div className="module-staged-link-preview__location">{domain}</div>
+            <LinkPreviewDate date={date} />
           </div>
         </div>
       );
     }
   }
 
+  if (isStickerPack) {
+    return (
+      <div
+        dir="auto"
+        className={tw('m-1.5 flex rounded-xl bg-surface-primary py-2')}
+      >
+        <Thumbnail {...props} />
+        {maybeContent}
+        {onClose && (
+          <div className={tw('me-2 flex flex-col')}>
+            <AxoIconButton.Root
+              size="sm"
+              variant="strong-secondary"
+              symbol="x"
+              label={i18n('icu:close')}
+              tooltip={false}
+              onClick={onClose}
+            />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       dir="auto"
       className={classNames(
-        getClassName(''),
-        !isLoaded ? getClassName('--is-loading') : null
+        'module-staged-link-preview',
+        !isLoaded ? 'module-staged-link-preview--is-loading' : null,
+        className
       )}
     >
       <Thumbnail {...props} />
@@ -81,7 +130,7 @@ export function StagedLinkPreview(props: Props): JSX.Element {
       {onClose && (
         <button
           aria-label={i18n('icu:close')}
-          className={getClassName('__close-button')}
+          className="module-staged-link-preview__close-button"
           onClick={onClose}
           type="button"
         />
@@ -90,33 +139,23 @@ export function StagedLinkPreview(props: Props): JSX.Element {
   );
 }
 
-export function Thumbnail({
+function Thumbnail({
   domain,
   i18n,
   image,
   imageSize,
-  moduleClassName,
+  isStickerPack,
   title,
   url,
 }: Pick<
   Props,
-  | 'domain'
-  | 'i18n'
-  | 'image'
-  | 'imageSize'
-  | 'moduleClassName'
-  | 'title'
-  | 'url'
+  'domain' | 'i18n' | 'image' | 'imageSize' | 'isStickerPack' | 'title' | 'url'
 >): JSX.Element {
   const isImage = isImageAttachment(image);
-  const getClassName = getClassNamesFor(
-    'module-staged-link-preview',
-    moduleClassName
-  );
 
   if (!domain) {
     return (
-      <div className={getClassName('__loading')}>
+      <div className="module-staged-link-preview__loading">
         {i18n('icu:loadingPreview')}
       </div>
     );
@@ -124,13 +163,12 @@ export function Thumbnail({
 
   if (isCallLink(url)) {
     return (
-      <div className={getClassName('__icon-container-call-link')}>
+      <div className="module-staged-link-preview__icon-container-call-link">
         <Avatar
           badge={undefined}
           color={getColorForCallLink(getKeyFromCallLink(url))}
           conversationType="callLink"
           i18n={i18n}
-          sharedGroupNames={[]}
           size={64}
           title={title ?? i18n('icu:calling__call-link-default-title')}
         />
@@ -140,7 +178,7 @@ export function Thumbnail({
 
   if (image && isImage) {
     return (
-      <div className={getClassName('__icon-container')}>
+      <div className="module-staged-link-preview__icon-container">
         <Image
           alt={i18n('icu:stagedPreviewThumbnail', {
             domain,
@@ -150,14 +188,14 @@ export function Thumbnail({
           curveBottomRight={CurveType.Tiny}
           curveTopLeft={CurveType.Tiny}
           curveTopRight={CurveType.Tiny}
-          height={imageSize || 72}
           i18n={i18n}
           url={image.url}
-          width={imageSize || 72}
+          width={isStickerPack ? 64 : imageSize || 72}
+          height={isStickerPack ? 64 : imageSize || 72}
         />
       </div>
     );
   }
 
-  return <div className={getClassName('__no-image')} />;
+  return <div className="module-staged-link-preview__no-image" />;
 }

@@ -1,11 +1,10 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-import type { CSSProperties, ReactNode } from 'react';
-import React from 'react';
+import type { CSSProperties, ReactNode, JSX } from 'react';
 import { FocusScope } from 'react-aria';
 import classNames from 'classnames';
 import { Button, Dialog, Header, Popover } from 'react-aria-components';
-import { FunScrollerSection } from './FunScroller.dom.js';
+import { FunScrollerSection } from './FunScroller.dom.tsx';
 
 /**
  * Grid Container
@@ -160,12 +159,7 @@ export function FunGridHeaderPopover(
   props: FunGridHeaderPopoverProps
 ): JSX.Element {
   return (
-    <Popover
-      data-fun-overlay
-      className="FunGrid__HeaderPopover"
-      placement="bottom end"
-      offset={6}
-    >
+    <Popover data-fun-overlay placement="bottom end" offset={6}>
       <Dialog className="FunGrid__HeaderPopoverDialog">{props.children}</Dialog>
     </Popover>
   );

@@ -9,7 +9,8 @@ on:
       - '[0-9]+.[0-9]+.x'
 jobs:
   linux:
-    runs-on: ubuntu-latest
+    name: Commit Title Check
+    runs-on: ubuntu-slim
     if: ${{ github.repository == 'signalapp/Signal-Desktop-Private' }}
     steps:
       - uses: signalapp/Signal-Check-Commits-Action-Private@main
